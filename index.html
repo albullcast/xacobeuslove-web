@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XACOBEUS LOVE — The Pilgrims App · Próximamente</title>
+<meta name="description" content="XACOBEUS LOVE — The Pilgrims App. La app para peregrinos de todos los Caminos de Santiago. Lanzamiento en enero de 2027.">
+<meta name="theme-color" content="#0F4C81">
+<style>
+:root{--azul:#0F4C81;--verde:#1E7E58;--amarillo:#F5B800}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(160deg,var(--azul) 0%,#0b3a63 55%,var(--verde) 100%);color:#fff;display:flex;align-items:center;justify-content:center;padding:32px 20px;text-align:center}
+.card{max-width:560px;width:100%}
+.logo{width:132px;height:132px;margin:0 auto 22px}
+h1{font-size:clamp(30px,8vw,46px);letter-spacing:.06em;font-weight:800}
+h1 span{color:var(--amarillo)}
+.sub{margin-top:8px;font-size:17px;letter-spacing:.2em;text-transform:uppercase;opacity:.85}
+.badge{display:inline-block;margin:28px 0 18px;padding:10px 22px;border-radius:999px;background:var(--amarillo);color:#1a1a1a;font-weight:700}
+p{font-size:18px;line-height:1.55}
+.langs{display:flex;gap:8px;justify-content:center;margin-bottom:18px}
+.langs button{background:transparent;border:1px solid rgba(255,255,255,.5);color:#fff;padding:6px 12px;border-radius:8px;cursor:pointer}
+.langs button.on{background:#fff;color:var(--azul)}
+footer{margin-top:40px;font-size:13px;opacity:.75;line-height:1.7}
+footer a{color:#fff}
+</style>
+</head>
+<body>
+<main class="card">
+<div class="langs">
+<button id="b-es" class="on" onclick="setLang('es')">ES</button>
+<button id="b-en" onclick="setLang('en')">EN</button>
+<button id="b-pt" onclick="setLang('pt')">PT</button>
+</div>
+<svg class="logo" viewBox="0 0 120 120">
+<path d="M60 12 C28 12 10 38 12 62 C14 80 30 94 48 100 L54 112 H66 L72 100 C90 94 106 80 108 62 C110 38 92 12 60 12Z" fill="#F5B800"/>
+<g stroke="#B88700" stroke-width="2.4" fill="none" stroke-linecap="round">
+<path d="M60 104 L60 18"/><path d="M60 104 L40 22"/><path d="M60 104 L80 22"/><path d="M60 104 L24 34"/><path d="M60 104 L96 34"/><path d="M60 104 L15 52"/><path d="M60 104 L105 52"/>
+</g>
+<path d="M60 74 C48 64 42 58 42 51 C42 45 47 41 52 41 C56 41 58.5 43.5 60 46 C61.5 43.5 64 41 68 41 C73 41 78 45 78 51 C78 58 72 64 60 74Z" fill="#E0314B" stroke="#fff" stroke-width="2.5"/>
+</svg>
+<h1>XACOBEUS <span>LOVE</span></h1>
+<div class="sub">The Pilgrims App</div>
+<div class="badge" id="t-badge">Próximamente · Enero 2027</div>
+<p id="t-lead">La app para peregrinos de todos los Caminos de Santiago: rutas sin conexión, comunidad, seguridad y todo lo que necesitas en tu Camino.</p>
+<footer>
+<div id="t-contact">Contacto:</div>
+<a href="mailto:soporte@xacobeuslove.com">soporte@xacobeuslove.com</a>
+<div style="margin-top:10px">© 2026 Xacobeus Love</div>
+</footer>
+</main>
+<script>
+var T={es:{b:"Próximamente · Enero 2027",l:"La app para peregrinos de todos los Caminos de Santiago: rutas sin conexión, comunidad, seguridad y todo lo que necesitas en tu Camino.",c:"Contacto:"},
+en:{b:"Coming soon · January 2027",l:"The app for pilgrims on every Way of St. James: offline routes, community, safety and everything you need on your Camino.",c:"Contact:"},
+pt:{b:"Em breve · Janeiro 2027",l:"A app para peregrinos de todos os Caminhos de Santiago: rotas offline, comunidade, segurança e tudo o que precisa no seu Caminho.",c:"Contacto:"}};
+function setLang(k){var t=T[k];document.documentElement.lang=k;
+document.getElementById('t-badge').textContent=t.b;
+document.getElementById('t-lead').textContent=t.l;
+document.getElementById('t-contact').textContent=t.c;
+['es','en','pt'].forEach(function(x){document.getElementById('b-'+x).classList.toggle('on',x===k)});}
+var n=(navigator.language||'es').slice(0,2);if(T[n]&&n!=='es')setLang(n);
+</script>
+</body>
+</html>
