@@ -3,61 +3,186 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>XACOBEUS LOVE — The Pilgrims App · Próximamente</title>
-<meta name="description" content="XACOBEUS LOVE — The Pilgrims App. La app para peregrinos de todos los Caminos de Santiago. Lanzamiento en enero de 2027.">
+<title>XACOBEUS LOVE — The Pilgrims App</title>
+<meta name="description" content="XACOBEUS LOVE — The Pilgrims App. La app para peregrinos de todos los Caminos de Santiago: rutas sin conexión, seguridad, comunidad y diario. Lanzamiento previsto en enero de 2027.">
+<meta property="og:title" content="XACOBEUS LOVE — The Pilgrims App">
+<meta property="og:description" content="La app para peregrinos de todos los Caminos de Santiago. Próximamente.">
+<meta property="og:url" content="https://xacobeuslove.com/">
 <meta name="theme-color" content="#0F4C81">
 <style>
-:root{--azul:#0F4C81;--verde:#1E7E58;--amarillo:#F5B800}
+:root{--azul:#0F4C81;--azul2:#0b3a63;--verde:#1E7E58;--amarillo:#F5B800;--rojo:#E0314B;--crema:#FFF9EC;--texto:#1c2430;--gris:#5b6675}
 *{box-sizing:border-box;margin:0;padding:0}
-body{min-height:100vh;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(160deg,var(--azul) 0%,#0b3a63 55%,var(--verde) 100%);color:#fff;display:flex;align-items:center;justify-content:center;padding:32px 20px;text-align:center}
-.card{max-width:560px;width:100%}
-.logo{width:132px;height:132px;margin:0 auto 22px}
-h1{font-size:clamp(30px,8vw,46px);letter-spacing:.06em;font-weight:800}
-h1 span{color:var(--amarillo)}
-.sub{margin-top:8px;font-size:17px;letter-spacing:.2em;text-transform:uppercase;opacity:.85}
-.badge{display:inline-block;margin:28px 0 18px;padding:10px 22px;border-radius:999px;background:var(--amarillo);color:#1a1a1a;font-weight:700}
-p{font-size:18px;line-height:1.55}
-.langs{display:flex;gap:8px;justify-content:center;margin-bottom:18px}
-.langs button{background:transparent;border:1px solid rgba(255,255,255,.5);color:#fff;padding:6px 12px;border-radius:8px;cursor:pointer}
-.langs button.on{background:#fff;color:var(--azul)}
-footer{margin-top:40px;font-size:13px;opacity:.75;line-height:1.7}
-footer a{color:#fff}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;color:var(--texto);background:var(--crema);line-height:1.6}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:20;background:rgba(15,76,129,.96);color:#fff}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;letter-spacing:.05em}
+.brand svg{width:34px;height:34px}
+.brand span b{color:var(--amarillo)}
+nav{display:none;gap:22px;font-size:15px}
+nav a{text-decoration:none;opacity:.9}
+select.lang{background:#fff;color:var(--azul);border:0;border-radius:8px;padding:7px 8px;font-weight:700;font-size:14px}
+@media(min-width:900px){nav{display:flex}}
+.hero{background:linear-gradient(160deg,var(--azul) 0%,var(--azul2) 55%,var(--verde) 100%);color:#fff;padding:56px 0 72px;text-align:center;position:relative;overflow:hidden}
+.hero .logo{width:120px;height:120px;margin:0 auto 18px}
+.hero h1{font-size:clamp(34px,9vw,64px);line-height:1.05;letter-spacing:.05em;font-weight:900}
+.hero h1 b{color:var(--amarillo)}
+.hero .tag{margin-top:6px;letter-spacing:.25em;text-transform:uppercase;opacity:.85;font-size:clamp(13px,3.5vw,17px)}
+.pill{display:inline-block;margin:24px 0 16px;padding:9px 20px;border-radius:999px;background:var(--amarillo);color:#1a1a1a;font-weight:800}
+.hero p.lead{max-width:640px;margin:0 auto;font-size:clamp(17px,4.4vw,21px)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}
+.btn{display:inline-block;padding:13px 22px;border-radius:12px;font-weight:800;text-decoration:none;font-size:16px}
+.btn.pri{background:var(--amarillo);color:#1a1a1a}
+.btn.sec{border:2px solid rgba(255,255,255,.7);color:#fff}
+.arrows{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:10px}
+.arrows i{width:34px;height:8px;border-radius:4px;background:var(--amarillo);transform:skewX(-30deg)}
+section{padding:64px 0}
+h2{font-size:clamp(26px,6vw,38px);line-height:1.15;color:var(--azul);margin-bottom:10px}
+.sub{color:var(--gris);font-size:18px;max-width:720px;margin-bottom:30px}
+.grid{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:980px){.grid.g4{grid-template-columns:repeat(4,1fr)}.grid.g3{grid-template-columns:repeat(3,1fr)}}
+.card{background:#fff;border-radius:16px;padding:22px;box-shadow:0 2px 14px rgba(15,76,129,.08);border-top:4px solid var(--amarillo)}
+.card .ic{font-size:30px;line-height:1;margin-bottom:10px}
+.card h3{font-size:18px;color:var(--azul);margin-bottom:6px}
+.card p{color:var(--gris);font-size:15.5px}
+.band{background:var(--azul);color:#fff}
+.band h2{color:#fff}
+.band .sub{color:rgba(255,255,255,.85)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:8px 14px;border-radius:999px;font-weight:600}
+.note{margin-top:22px;font-size:15px;opacity:.85}
+.split{display:grid;gap:28px;align-items:center}
+@media(min-width:860px){.split{grid-template-columns:1.1fr .9fr}}
+ul.checks{list-style:none;display:grid;gap:12px;margin-top:10px}
+ul.checks li{padding-left:34px;position:relative;font-size:16.5px}
+ul.checks li:before{content:"✓";position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:var(--verde);color:#fff;font-weight:900;font-size:14px;display:flex;align-items:center;justify-content:center}
+.sos{background:#fff;border-radius:20px;padding:28px;text-align:center;box-shadow:0 2px 14px rgba(0,0,0,.06)}
+.sos .ring{width:120px;height:120px;border-radius:50%;margin:0 auto 14px;background:var(--rojo);color:#fff;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;box-shadow:0 0 0 12px rgba(224,49,75,.15),0 0 0 24px rgba(224,49,75,.07)}
+.sos p{color:var(--gris);font-size:15px}
+.green{background:var(--verde);color:#fff}
+.green h2{color:#fff}
+.green .sub{color:rgba(255,255,255,.88)}
+.green .card{background:rgba(255,255,255,.1);box-shadow:none}
+.green .card h3{color:#fff}
+.green .card p{color:rgba(255,255,255,.88)}
+.timeline{display:grid;gap:14px}
+.step{display:flex;gap:16px;align-items:flex-start;background:#fff;border-radius:14px;padding:18px;box-shadow:0 2px 12px rgba(15,76,129,.07)}
+.step b{flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:var(--amarillo);display:flex;align-items:center;justify-content:center;font-weight:900}
+.step h3{font-size:17px;color:var(--azul)}
+.step p{color:var(--gris);font-size:15px}
+details{background:#fff;border-radius:14px;padding:16px 18px;margin-bottom:12px;box-shadow:0 2px 10px rgba(15,76,129,.06)}
+summary{cursor:pointer;font-weight:700;color:var(--azul);font-size:16.5px}
+details p{margin-top:10px;color:var(--gris)}
+.contact{text-align:center}
+.mail{display:block;margin-top:14px;font-weight:700;color:var(--azul)}
+footer{background:#0a2540;color:rgba(255,255,255,.8);padding:34px 0;font-size:14px}
+footer .row{display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-between}
+footer small{display:block;margin-top:14px;opacity:.75}
 </style>
 </head>
 <body>
-<main class="card">
-<div class="langs">
-<button id="b-es" class="on" onclick="setLang('es')">ES</button>
-<button id="b-en" onclick="setLang('en')">EN</button>
-<button id="b-pt" onclick="setLang('pt')">PT</button>
+<header>
+<div class="wrap bar">
+<a class="brand" href="#top"><svg viewBox="0 0 120 120"><path d="M60 12C28 12 10 38 12 62c2 18 18 32 36 38l6 12h12l6-12c18-6 34-20 36-38 2-24-16-50-48-50z" fill="#F5B800"/><path d="M60 74C48 64 42 58 42 51c0-6 5-10 10-10 4 0 6.5 2.5 8 5 1.5-2.5 4-5 8-5 5 0 10 4 10 10 0 7-6 13-18 23z" fill="#E0314B"/></svg><span>XACOBEUS <b>LOVE</b></span></a>
+<nav><a href="#funciones" data-i="nav_feat"></a><a href="#caminos" data-i="nav_caminos"></a><a href="#seguridad" data-i="nav_safe"></a><a href="#negocios" data-i="nav_biz"></a><a href="#faq" data-i="nav_faq"></a></nav>
+<select class="lang" id="lang"><option value="es">ES</option><option value="en">EN</option><option value="pt">PT</option><option value="fr">FR</option><option value="de">DE</option><option value="it">IT</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="zh">中文</option></select>
 </div>
-<svg class="logo" viewBox="0 0 120 120">
-<path d="M60 12 C28 12 10 38 12 62 C14 80 30 94 48 100 L54 112 H66 L72 100 C90 94 106 80 108 62 C110 38 92 12 60 12Z" fill="#F5B800"/>
-<g stroke="#B88700" stroke-width="2.4" fill="none" stroke-linecap="round">
-<path d="M60 104 L60 18"/><path d="M60 104 L40 22"/><path d="M60 104 L80 22"/><path d="M60 104 L24 34"/><path d="M60 104 L96 34"/><path d="M60 104 L15 52"/><path d="M60 104 L105 52"/>
-</g>
-<path d="M60 74 C48 64 42 58 42 51 C42 45 47 41 52 41 C56 41 58.5 43.5 60 46 C61.5 43.5 64 41 68 41 C73 41 78 45 78 51 C78 58 72 64 60 74Z" fill="#E0314B" stroke="#fff" stroke-width="2.5"/>
-</svg>
-<h1>XACOBEUS <span>LOVE</span></h1>
-<div class="sub">The Pilgrims App</div>
-<div class="badge" id="t-badge">Próximamente · Enero 2027</div>
-<p id="t-lead">La app para peregrinos de todos los Caminos de Santiago: rutas sin conexión, comunidad, seguridad y todo lo que necesitas en tu Camino.</p>
-<footer>
-<div id="t-contact">Contacto:</div>
-<a href="mailto:soporte@xacobeuslove.com">soporte@xacobeuslove.com</a>
-<div style="margin-top:10px">© 2026 Xacobeus Love</div>
-</footer>
+</header>
+<main id="top">
+<section class="hero"><div class="wrap">
+<svg class="logo" viewBox="0 0 120 120"><path d="M60 12C28 12 10 38 12 62c2 18 18 32 36 38l6 12h12l6-12c18-6 34-20 36-38 2-24-16-50-48-50z" fill="#F5B800"/><g stroke="#B88700" stroke-width="2.4" fill="none" stroke-linecap="round"><path d="M60 104V18"/><path d="M60 104 40 22"/><path d="M60 104 80 22"/><path d="M60 104 24 34"/><path d="M60 104 96 34"/><path d="M60 104 15 52"/><path d="M60 104 105 52"/></g><path d="M60 74C48 64 42 58 42 51c0-6 5-10 10-10 4 0 6.5 2.5 8 5 1.5-2.5 4-5 8-5 5 0 10 4 10 10 0 7-6 13-18 23z" fill="#E0314B" stroke="#fff" stroke-width="2.5"/></svg>
+<h1>XACOBEUS <b>LOVE</b></h1><div class="tag">The Pilgrims App</div>
+<div class="pill" data-i="hero_pill"></div>
+<p class="lead" data-i="hero_lead"></p>
+<div class="ctas"><a class="btn pri" id="ctaMail" href="#contacto" data-i="hero_cta1"></a><a class="btn sec" href="#funciones" data-i="hero_cta2"></a></div>
+</div><div class="arrows"><i></i><i></i><i></i></div></section>
+<section id="funciones"><div class="wrap">
+<h2 data-i="feat_t"></h2><p class="sub" data-i="feat_s"></p>
+<div class="grid g4">
+<div class="card"><div class="ic">🗺️</div><h3 data-i="f1t"></h3><p data-i="f1d"></p></div>
+<div class="card"><div class="ic">📍</div><h3 data-i="f2t"></h3><p data-i="f2d"></p></div>
+<div class="card"><div class="ic">🆘</div><h3 data-i="f3t"></h3><p data-i="f3d"></p></div>
+<div class="card"><div class="ic">💛</div><h3 data-i="f4t"></h3><p data-i="f4d"></p></div>
+<div class="card"><div class="ic">📔</div><h3 data-i="f5t"></h3><p data-i="f5d"></p></div>
+<div class="card"><div class="ic">🏪</div><h3 data-i="f6t"></h3><p data-i="f6d"></p></div>
+<div class="card"><div class="ic">🌍</div><h3 data-i="f7t"></h3><p data-i="f7d"></p></div>
+<div class="card"><div class="ic">📲</div><h3 data-i="f8t"></h3><p data-i="f8d"></p></div>
+</div></div></section>
+<section id="caminos" class="band"><div class="wrap">
+<h2 data-i="cam_t"></h2><p class="sub" data-i="cam_s"></p>
+<div class="chips"><span>Camino Francés</span><span>Camino Portugués</span><span>Portugués por la Costa</span><span>Camino del Norte</span><span>Camino Primitivo</span><span>Camino Inglés</span><span>Vía de la Plata</span><span>Camino de Invierno</span><span>Camino Sanabrés</span><span>Fisterra – Muxía</span><span>Ruta del Mar de Arousa</span><span data-i="cam_more"></span></div>
+<p class="note" data-i="cam_note"></p>
+</div></section>
+<section id="seguridad"><div class="wrap split">
+<div><h2 data-i="safe_t"></h2><p class="sub" data-i="safe_s"></p>
+<ul class="checks"><li data-i="safe_1"></li><li data-i="safe_2"></li><li data-i="safe_3"></li><li data-i="safe_4"></li></ul></div>
+<div class="sos"><div class="ring">SOS</div><p data-i="safe_box"></p></div>
+</div></section>
+<section id="negocios" class="green"><div class="wrap">
+<h2 data-i="biz_t"></h2><p class="sub" data-i="biz_s"></p>
+<div class="grid g3">
+<div class="card"><div class="ic">🛏️</div><h3 data-i="b1t"></h3><p data-i="b1d"></p></div>
+<div class="card"><div class="ic">🏛️</div><h3 data-i="b2t"></h3><p data-i="b2d"></p></div>
+<div class="card"><div class="ic">🧭</div><h3 data-i="b3t"></h3><p data-i="b3d"></p></div>
+</div>
+<div class="ctas" style="justify-content:flex-start"><a class="btn pri" id="ctaBiz" href="#contacto" data-i="biz_cta"></a></div>
+</div></section>
+<section id="lanzamiento"><div class="wrap">
+<h2 data-i="lau_t"></h2><p class="sub" data-i="lau_s"></p>
+<div class="timeline">
+<div class="step"><b>1</b><div><h3 data-i="l1t"></h3><p data-i="l1d"></p></div></div>
+<div class="step"><b>2</b><div><h3 data-i="l2t"></h3><p data-i="l2d"></p></div></div>
+<div class="step"><b>3</b><div><h3 data-i="l3t"></h3><p data-i="l3d"></p></div></div>
+</div></div></section>
+<section id="faq" style="padding-top:0"><div class="wrap">
+<h2 data-i="faq_t"></h2>
+<details><summary data-i="q1"></summary><p data-i="a1"></p></details>
+<details><summary data-i="q2"></summary><p data-i="a2"></p></details>
+<details><summary data-i="q3"></summary><p data-i="a3"></p></details>
+<details><summary data-i="q4"></summary><p data-i="a4"></p></details>
+<details><summary data-i="q5"></summary><p data-i="a5"></p></details>
+</div></section>
+<section id="contacto" class="contact" style="padding-top:0"><div class="wrap">
+<h2 data-i="con_t"></h2><p class="sub" style="margin:0 auto 12px" data-i="con_s"></p>
+<a class="btn pri" id="ctaContact" href="mailto:soporte@xacobeuslove.com" data-i="con_btn"></a>
+<a class="mail" href="mailto:soporte@xacobeuslove.com">soporte@xacobeuslove.com</a>
+</div></section>
 </main>
+<footer><div class="wrap">
+<div class="row"><div><b style="color:#fff">XACOBEUS <span style="color:#F5B800">LOVE</span></b> — The Pilgrims App</div><div><a href="mailto:privacidad@xacobeuslove.com">privacidad@xacobeuslove.com</a></div></div>
+<small data-i="foot_priv"></small><small>© 2026 Xacobeus Love · xacobeuslove.com</small>
+</div></footer>
 <script>
-var T={es:{b:"Próximamente · Enero 2027",l:"La app para peregrinos de todos los Caminos de Santiago: rutas sin conexión, comunidad, seguridad y todo lo que necesitas en tu Camino.",c:"Contacto:"},
-en:{b:"Coming soon · January 2027",l:"The app for pilgrims on every Way of St. James: offline routes, community, safety and everything you need on your Camino.",c:"Contact:"},
-pt:{b:"Em breve · Janeiro 2027",l:"A app para peregrinos de todos os Caminhos de Santiago: rotas offline, comunidade, segurança e tudo o que precisa no seu Caminho.",c:"Contacto:"}};
-function setLang(k){var t=T[k];document.documentElement.lang=k;
-document.getElementById('t-badge').textContent=t.b;
-document.getElementById('t-lead').textContent=t.l;
-document.getElementById('t-contact').textContent=t.c;
-['es','en','pt'].forEach(function(x){document.getElementById('b-'+x).classList.toggle('on',x===k)});}
-var n=(navigator.language||'es').slice(0,2);if(T[n]&&n!=='es')setLang(n);
+var T={
+es:{nav_feat:"Funciones",nav_caminos:"Caminos",nav_safe:"Seguridad",nav_biz:"Negocios",nav_faq:"Preguntas",hero_pill:"Lanzamiento previsto · Enero 2027",hero_lead:"La app para peregrinos de todos los Caminos de Santiago: rutas sin conexión, seguridad, comunidad y tu diario del Camino, en tu idioma.",hero_cta1:"Avísame del lanzamiento",hero_cta2:"Ver funciones",feat_t:"Todo tu Camino en una app",feat_s:"Pensada para caminar tranquilo: funciona aunque no haya cobertura y te acompaña desde la primera etapa hasta Santiago.",f1t:"Rutas sin conexión",f1d:"Descarga las etapas y sigue el trazado aunque te quedes sin cobertura.",f2t:"Avisos por cercanía",f2d:"Elige un radio hacia delante y hacia atrás y recibe avisos de lo que tienes cerca, en un corredor de 4 km alrededor del Camino.",f3t:"Camino Alerta · SOS",f3d:"Botón de emergencia para llamar al 112 y compartir tu ubicación en segundos.",f4t:"Comunidad peregrina",f4d:"Conoce a otros peregrinos. Las conexiones personales serán solo para mayores de 18 años.",f5t:"Diario del Camino",f5d:"Guarda tus etapas, fotos y recuerdos en un diario personal.",f6t:"Servicios y tienda",f6d:"Albergues, hostelería y comercios locales a lo largo de la ruta.",f7t:"Nueve idiomas",f7d:"Español, inglés, portugués, francés, alemán, italiano, japonés, coreano y chino.",f8t:"Instálala en Android",f8d:"App web instalable desde el navegador, sin ocupar casi espacio.",cam_t:"Todos los Caminos de Santiago",cam_s:"No solo el Francés y el Portugués: Xacobeus Love quiere acompañarte por cualquier Camino que elijas.",cam_more:"y más…",cam_note:"Mapas basados en OpenStreetMap y trazados GPX autorizados.",safe_t:"Tu seguridad, primero",safe_s:"Caminar solo no significa estar solo. Camino Alerta está pensado para que pidas ayuda rápido si la necesitas.",safe_1:"Llamada al 112 con un solo gesto",safe_2:"Compartir tu ubicación con quien tú elijas",safe_3:"Funciones clave disponibles sin conexión",safe_4:"Verificación de edad para la comunidad +18",safe_box:"En una emergencia llama siempre al 112. La app te ayuda a hacerlo más rápido y a indicar dónde estás.",biz_t:"Para albergues, negocios y ayuntamientos",biz_s:"Llega a los peregrinos justo cuando pasan por tu puerta.",b1t:"Albergues y hostelería",b1d:"Aparece en la ruta de los peregrinos que se acercan a tu zona.",b2t:"Ayuntamientos",b2d:"Da a conocer tu patrimonio, servicios y avisos útiles para quien atraviesa tu municipio.",b3t:"Agencias y comercios",b3d:"Ofrece tus servicios a peregrinos de todo el mundo, en su idioma.",biz_cta:"Quiero información",lau_t:"Camino al lanzamiento",lau_s:"Estamos preparando la app con calma y cuidado. Este es el plan:",l1t:"Ahora",l1d:"Desarrollo y pruebas de la app.",l2t:"Enero de 2027",l2d:"Lanzamiento previsto de la app para Android.",l3t:"Después",l3d:"Presentación en albergues, negocios y ayuntamientos a lo largo de los Caminos.",faq_t:"Preguntas frecuentes",q1:"¿Cuándo estará disponible?",a1:"El lanzamiento está previsto para enero de 2027. Escríbenos y te avisaremos.",q2:"¿Funciona sin cobertura?",a2:"Sí: las rutas que descargues se podrán seguir sin conexión.",q3:"¿Qué Caminos incluye?",a3:"La idea es cubrir todos los Caminos de Santiago, empezando por los más transitados.",q4:"¿Quién puede usar la comunidad?",a4:"Las funciones de conexión entre personas serán solo para mayores de 18 años, con verificación de edad.",q5:"¿Qué hacéis con mis datos?",a5:"Tratamos los datos conforme al RGPD. Puedes escribir a privacidad@xacobeuslove.com para cualquier consulta.",con_t:"¿Hablamos?",con_s:"Si eres peregrino, negocio o ayuntamiento y quieres saber más, escríbenos.",con_btn:"Escríbenos",foot_priv:"Esta página no usa cookies ni herramientas de seguimiento.",mail_subj:"Quiero saber más de Xacobeus Love",biz_subj:"Información para negocios / ayuntamientos"},
+en:{nav_feat:"Features",nav_caminos:"Caminos",nav_safe:"Safety",nav_biz:"Business",nav_faq:"FAQ",hero_pill:"Planned launch · January 2027",hero_lead:"The app for pilgrims on every Way of St. James: offline routes, safety, community and your Camino diary, in your language.",hero_cta1:"Tell me when it launches",hero_cta2:"See features",feat_t:"Your whole Camino in one app",feat_s:"Built for walking with peace of mind: it works without signal and stays with you from the first stage to Santiago.",f1t:"Offline routes",f1d:"Download the stages and follow the route even with no signal.",f2t:"Nearby alerts",f2d:"Choose a radius ahead and behind you and get alerts about what's nearby, within a 4 km corridor around the Camino.",f3t:"Camino Alert · SOS",f3d:"Emergency button to call 112 and share your location in seconds.",f4t:"Pilgrim community",f4d:"Meet other pilgrims. Personal connections will be for adults 18+ only.",f5t:"Camino diary",f5d:"Keep your stages, photos and memories in a personal diary.",f6t:"Services & shop",f6d:"Hostels, food and local shops along the route.",f7t:"Nine languages",f7d:"Spanish, English, Portuguese, French, German, Italian, Japanese, Korean and Chinese.",f8t:"Install it on Android",f8d:"An installable web app straight from your browser, using almost no space.",cam_t:"Every Way of St. James",cam_s:"Not just the French and Portuguese Ways: Xacobeus Love aims to walk with you on whichever Camino you choose.",cam_more:"and more…",cam_note:"Maps based on OpenStreetMap and authorised GPX tracks.",safe_t:"Your safety first",safe_s:"Walking alone doesn't mean being alone. Camino Alert is designed so you can ask for help fast if you need it.",safe_1:"Call 112 with a single gesture",safe_2:"Share your location with people you choose",safe_3:"Key features available offline",safe_4:"Age verification for the 18+ community",safe_box:"In an emergency always call 112. The app helps you do it faster and tell them where you are.",biz_t:"For hostels, businesses and town councils",biz_s:"Reach pilgrims right as they pass your door.",b1t:"Hostels & hospitality",b1d:"Appear on the route of pilgrims approaching your area.",b2t:"Town councils",b2d:"Showcase your heritage, services and useful notices to those crossing your town.",b3t:"Agencies & shops",b3d:"Offer your services to pilgrims from all over the world, in their language.",biz_cta:"Request information",lau_t:"On the way to launch",lau_s:"We're building the app carefully. Here's the plan:",l1t:"Now",l1d:"Developing and testing the app.",l2t:"January 2027",l2d:"Planned launch of the Android app.",l3t:"Next",l3d:"Presenting it to hostels, businesses and town councils along the Caminos.",faq_t:"Frequently asked questions",q1:"When will it be available?",a1:"Launch is planned for January 2027. Write to us and we'll let you know.",q2:"Does it work without signal?",a2:"Yes: routes you download can be followed offline.",q3:"Which Caminos are included?",a3:"The goal is to cover every Way of St. James, starting with the busiest ones.",q4:"Who can use the community?",a4:"Person-to-person connection features will be for adults 18+ only, with age verification.",q5:"What do you do with my data?",a5:"We process data in line with the GDPR. Write to privacidad@xacobeuslove.com with any question.",con_t:"Let's talk",con_s:"Whether you're a pilgrim, a business or a town council, write to us to find out more.",con_btn:"Write to us",foot_priv:"This page uses no cookies or tracking tools.",mail_subj:"I'd like to know more about Xacobeus Love",biz_subj:"Information for businesses / town councils"},
+pt:{nav_feat:"Funções",nav_caminos:"Caminhos",nav_safe:"Segurança",nav_biz:"Negócios",nav_faq:"Perguntas",hero_pill:"Lançamento previsto · Janeiro 2027",hero_lead:"A app para peregrinos de todos os Caminhos de Santiago: rotas offline, segurança, comunidade e o seu diário do Caminho, na sua língua.",hero_cta1:"Avise-me do lançamento",hero_cta2:"Ver funções",feat_t:"Todo o seu Caminho numa app",feat_s:"Pensada para caminhar tranquilo: funciona sem rede e acompanha-o da primeira etapa até Santiago.",f1t:"Rotas offline",f1d:"Descarregue as etapas e siga o percurso mesmo sem rede.",f2t:"Alertas de proximidade",f2d:"Escolha um raio para a frente e para trás e receba alertas do que tem perto, num corredor de 4 km à volta do Caminho.",f3t:"Caminho Alerta · SOS",f3d:"Botão de emergência para ligar para o 112 e partilhar a sua localização em segundos.",f4t:"Comunidade peregrina",f4d:"Conheça outros peregrinos. As ligações pessoais serão apenas para maiores de 18 anos.",f5t:"Diário do Caminho",f5d:"Guarde as suas etapas, fotos e memórias num diário pessoal.",f6t:"Serviços e loja",f6d:"Albergues, restauração e comércio local ao longo do percurso.",f7t:"Nove línguas",f7d:"Espanhol, inglês, português, francês, alemão, italiano, japonês, coreano e chinês.",f8t:"Instale no Android",f8d:"App web instalável a partir do navegador, quase sem ocupar espaço.",cam_t:"Todos os Caminhos de Santiago",cam_s:"Não só o Francês e o Português: a Xacobeus Love quer acompanhá-lo em qualquer Caminho que escolher.",cam_more:"e mais…",cam_note:"Mapas baseados no OpenStreetMap e em traçados GPX autorizados.",safe_t:"A sua segurança primeiro",safe_s:"Caminhar sozinho não significa estar sozinho. O Caminho Alerta foi pensado para pedir ajuda depressa se precisar.",safe_1:"Ligação para o 112 com um só gesto",safe_2:"Partilhar a localização com quem escolher",safe_3:"Funções essenciais disponíveis offline",safe_4:"Verificação de idade para a comunidade +18",safe_box:"Numa emergência ligue sempre para o 112. A app ajuda-o a fazê-lo mais depressa e a indicar onde está.",biz_t:"Para albergues, negócios e câmaras municipais",biz_s:"Chegue aos peregrinos no momento em que passam à sua porta.",b1t:"Albergues e restauração",b1d:"Apareça na rota dos peregrinos que se aproximam da sua zona.",b2t:"Câmaras municipais",b2d:"Divulgue o seu património, serviços e avisos úteis a quem atravessa o concelho.",b3t:"Agências e comércio",b3d:"Ofereça os seus serviços a peregrinos de todo o mundo, na língua deles.",biz_cta:"Quero informação",lau_t:"A caminho do lançamento",lau_s:"Estamos a preparar a app com calma e cuidado. Este é o plano:",l1t:"Agora",l1d:"Desenvolvimento e testes da app.",l2t:"Janeiro de 2027",l2d:"Lançamento previsto da app para Android.",l3t:"Depois",l3d:"Apresentação a albergues, negócios e câmaras ao longo dos Caminhos.",faq_t:"Perguntas frequentes",q1:"Quando estará disponível?",a1:"O lançamento está previsto para janeiro de 2027. Escreva-nos e avisamos.",q2:"Funciona sem rede?",a2:"Sim: as rotas descarregadas poderão ser seguidas offline.",q3:"Que Caminhos inclui?",a3:"A ideia é cobrir todos os Caminhos de Santiago, começando pelos mais percorridos.",q4:"Quem pode usar a comunidade?",a4:"As funções de ligação entre pessoas serão apenas para maiores de 18 anos, com verificação de idade.",q5:"O que fazem com os meus dados?",a5:"Tratamos os dados de acordo com o RGPD. Escreva para privacidad@xacobeuslove.com com qualquer dúvida.",con_t:"Falamos?",con_s:"Seja peregrino, negócio ou câmara municipal, escreva-nos para saber mais.",con_btn:"Escreva-nos",foot_priv:"Esta página não usa cookies nem ferramentas de rastreio.",mail_subj:"Quero saber mais sobre a Xacobeus Love",biz_subj:"Informação para negócios / câmaras"},
+fr:{nav_feat:"Fonctions",nav_caminos:"Chemins",nav_safe:"Sécurité",nav_biz:"Professionnels",nav_faq:"FAQ",hero_pill:"Lancement prévu · Janvier 2027",hero_lead:"L'app des pèlerins sur tous les Chemins de Compostelle : itinéraires hors ligne, sécurité, communauté et votre carnet du Chemin, dans votre langue.",hero_cta1:"Prévenez-moi du lancement",hero_cta2:"Voir les fonctions",feat_t:"Tout votre Chemin dans une app",feat_s:"Conçue pour marcher l'esprit tranquille : elle fonctionne sans réseau et vous accompagne de la première étape jusqu'à Santiago.",f1t:"Itinéraires hors ligne",f1d:"Téléchargez les étapes et suivez le tracé même sans réseau.",f2t:"Alertes de proximité",f2d:"Choisissez un rayon devant et derrière vous et recevez des alertes sur ce qui est proche, dans un couloir de 4 km autour du Chemin.",f3t:"Camino Alerte · SOS",f3d:"Bouton d'urgence pour appeler le 112 et partager votre position en quelques secondes.",f4t:"Communauté pèlerine",f4d:"Rencontrez d'autres pèlerins. Les rencontres personnelles seront réservées aux plus de 18 ans.",f5t:"Carnet du Chemin",f5d:"Gardez vos étapes, photos et souvenirs dans un carnet personnel.",f6t:"Services et boutique",f6d:"Gîtes, restauration et commerces locaux tout au long du parcours.",f7t:"Neuf langues",f7d:"Espagnol, anglais, portugais, français, allemand, italien, japonais, coréen et chinois.",f8t:"À installer sur Android",f8d:"Une app web installable depuis le navigateur, qui prend très peu de place.",cam_t:"Tous les Chemins de Compostelle",cam_s:"Pas seulement le Chemin Français et le Portugais : Xacobeus Love veut vous accompagner sur le Chemin de votre choix.",cam_more:"et plus…",cam_note:"Cartes basées sur OpenStreetMap et tracés GPX autorisés.",safe_t:"Votre sécurité d'abord",safe_s:"Marcher seul ne veut pas dire être seul. Camino Alerte est conçu pour demander de l'aide rapidement si besoin.",safe_1:"Appel au 112 en un seul geste",safe_2:"Partage de votre position avec qui vous voulez",safe_3:"Fonctions essentielles disponibles hors ligne",safe_4:"Vérification de l'âge pour la communauté 18+",safe_box:"En cas d'urgence, appelez toujours le 112. L'app vous aide à le faire plus vite et à indiquer où vous êtes.",biz_t:"Pour gîtes, commerces et mairies",biz_s:"Touchez les pèlerins au moment où ils passent devant chez vous.",b1t:"Gîtes et restauration",b1d:"Apparaissez sur l'itinéraire des pèlerins qui approchent de votre zone.",b2t:"Mairies",b2d:"Faites connaître votre patrimoine, vos services et des informations utiles à ceux qui traversent votre commune.",b3t:"Agences et commerces",b3d:"Proposez vos services aux pèlerins du monde entier, dans leur langue.",biz_cta:"Demander des informations",lau_t:"En route vers le lancement",lau_s:"Nous préparons l'app avec soin. Voici le plan :",l1t:"Maintenant",l1d:"Développement et tests de l'app.",l2t:"Janvier 2027",l2d:"Lancement prévu de l'app Android.",l3t:"Ensuite",l3d:"Présentation aux gîtes, commerces et mairies le long des Chemins.",faq_t:"Questions fréquentes",q1:"Quand sera-t-elle disponible ?",a1:"Le lancement est prévu pour janvier 2027. Écrivez-nous et nous vous préviendrons.",q2:"Fonctionne-t-elle sans réseau ?",a2:"Oui : les itinéraires téléchargés pourront être suivis hors ligne.",q3:"Quels Chemins sont inclus ?",a3:"L'objectif est de couvrir tous les Chemins de Compostelle, en commençant par les plus fréquentés.",q4:"Qui peut utiliser la communauté ?",a4:"Les fonctions de mise en relation seront réservées aux plus de 18 ans, avec vérification de l'âge.",q5:"Que faites-vous de mes données ?",a5:"Nous traitons les données conformément au RGPD. Écrivez à privacidad@xacobeuslove.com pour toute question.",con_t:"On en parle ?",con_s:"Pèlerin, commerce ou mairie : écrivez-nous pour en savoir plus.",con_btn:"Nous écrire",foot_priv:"Cette page n'utilise ni cookies ni outils de suivi.",mail_subj:"Je veux en savoir plus sur Xacobeus Love",biz_subj:"Informations pour professionnels / mairies"},
+de:{nav_feat:"Funktionen",nav_caminos:"Wege",nav_safe:"Sicherheit",nav_biz:"Partner",nav_faq:"FAQ",hero_pill:"Geplanter Start · Januar 2027",hero_lead:"Die App für Pilger auf allen Jakobswegen: Offline-Routen, Sicherheit, Gemeinschaft und dein Pilgertagebuch – in deiner Sprache.",hero_cta1:"Zum Start benachrichtigen",hero_cta2:"Funktionen ansehen",feat_t:"Dein ganzer Camino in einer App",feat_s:"Für entspanntes Pilgern: Sie funktioniert ohne Empfang und begleitet dich von der ersten Etappe bis Santiago.",f1t:"Offline-Routen",f1d:"Lade die Etappen herunter und folge dem Weg auch ohne Empfang.",f2t:"Hinweise in der Nähe",f2d:"Wähle einen Radius vor und hinter dir und erhalte Hinweise zu allem in der Nähe – in einem 4-km-Korridor rund um den Weg.",f3t:"Camino-Alarm · SOS",f3d:"Notfallknopf, um die 112 anzurufen und deinen Standort in Sekunden zu teilen.",f4t:"Pilger-Community",f4d:"Lerne andere Pilger kennen. Persönliche Kontakte nur für Erwachsene ab 18.",f5t:"Pilgertagebuch",f5d:"Halte Etappen, Fotos und Erinnerungen in einem persönlichen Tagebuch fest.",f6t:"Services & Shop",f6d:"Herbergen, Gastronomie und lokale Geschäfte entlang des Weges.",f7t:"Neun Sprachen",f7d:"Spanisch, Englisch, Portugiesisch, Französisch, Deutsch, Italienisch, Japanisch, Koreanisch und Chinesisch.",f8t:"Auf Android installieren",f8d:"Installierbare Web-App direkt aus dem Browser, braucht kaum Speicher.",cam_t:"Alle Jakobswege",cam_s:"Nicht nur der Camino Francés und der Portugiesische Weg: Xacobeus Love will dich auf jedem Weg begleiten, den du wählst.",cam_more:"und mehr…",cam_note:"Karten auf Basis von OpenStreetMap und autorisierten GPX-Tracks.",safe_t:"Deine Sicherheit zuerst",safe_s:"Allein gehen heißt nicht allein sein. Der Camino-Alarm hilft dir, schnell Hilfe zu holen, wenn du sie brauchst.",safe_1:"Anruf bei der 112 mit einer Geste",safe_2:"Standort mit Personen deiner Wahl teilen",safe_3:"Wichtige Funktionen auch offline",safe_4:"Altersprüfung für die 18+-Community",safe_box:"Im Notfall immer die 112 anrufen. Die App hilft dir, schneller anzurufen und deinen Standort anzugeben.",biz_t:"Für Herbergen, Betriebe und Gemeinden",biz_s:"Erreiche Pilger genau dann, wenn sie an deiner Tür vorbeikommen.",b1t:"Herbergen & Gastronomie",b1d:"Erscheine auf der Route der Pilger, die sich deiner Gegend nähern.",b2t:"Gemeinden",b2d:"Zeige Kulturerbe, Services und nützliche Hinweise für alle, die durch deinen Ort kommen.",b3t:"Agenturen & Geschäfte",b3d:"Biete deine Leistungen Pilgern aus aller Welt in ihrer Sprache an.",biz_cta:"Infos anfordern",lau_t:"Auf dem Weg zum Start",lau_s:"Wir entwickeln die App mit Sorgfalt. Das ist der Plan:",l1t:"Jetzt",l1d:"Entwicklung und Tests der App.",l2t:"Januar 2027",l2d:"Geplanter Start der Android-App.",l3t:"Danach",l3d:"Vorstellung bei Herbergen, Betrieben und Gemeinden entlang der Wege.",faq_t:"Häufige Fragen",q1:"Wann ist die App verfügbar?",a1:"Der Start ist für Januar 2027 geplant. Schreib uns und wir sagen dir Bescheid.",q2:"Funktioniert sie ohne Empfang?",a2:"Ja: Heruntergeladene Routen kannst du offline folgen.",q3:"Welche Wege sind dabei?",a3:"Ziel ist es, alle Jakobswege abzudecken – beginnend mit den meistbegangenen.",q4:"Wer darf die Community nutzen?",a4:"Kontaktfunktionen zwischen Personen gibt es nur für Erwachsene ab 18, mit Altersprüfung.",q5:"Was passiert mit meinen Daten?",a5:"Wir verarbeiten Daten gemäß DSGVO. Fragen an privacidad@xacobeuslove.com.",con_t:"Kontakt",con_s:"Ob Pilger, Betrieb oder Gemeinde – schreib uns, um mehr zu erfahren.",con_btn:"Schreib uns",foot_priv:"Diese Seite verwendet keine Cookies und keine Tracking-Tools.",mail_subj:"Ich möchte mehr über Xacobeus Love erfahren",biz_subj:"Informationen für Betriebe / Gemeinden"},
+it:{nav_feat:"Funzioni",nav_caminos:"Cammini",nav_safe:"Sicurezza",nav_biz:"Attività",nav_faq:"FAQ",hero_pill:"Lancio previsto · Gennaio 2027",hero_lead:"L'app per i pellegrini su tutti i Cammini di Santiago: percorsi offline, sicurezza, comunità e il tuo diario del Cammino, nella tua lingua.",hero_cta1:"Avvisami al lancio",hero_cta2:"Scopri le funzioni",feat_t:"Tutto il tuo Cammino in un'app",feat_s:"Pensata per camminare sereni: funziona senza campo e ti accompagna dalla prima tappa fino a Santiago.",f1t:"Percorsi offline",f1d:"Scarica le tappe e segui il tracciato anche senza campo.",f2t:"Avvisi di vicinanza",f2d:"Scegli un raggio davanti e dietro di te e ricevi avvisi su ciò che hai vicino, in un corridoio di 4 km attorno al Cammino.",f3t:"Camino Allerta · SOS",f3d:"Pulsante di emergenza per chiamare il 112 e condividere la tua posizione in pochi secondi.",f4t:"Comunità di pellegrini",f4d:"Conosci altri pellegrini. Le connessioni personali saranno solo per maggiori di 18 anni.",f5t:"Diario del Cammino",f5d:"Conserva tappe, foto e ricordi in un diario personale.",f6t:"Servizi e negozio",f6d:"Ostelli, ristorazione e negozi locali lungo il percorso.",f7t:"Nove lingue",f7d:"Spagnolo, inglese, portoghese, francese, tedesco, italiano, giapponese, coreano e cinese.",f8t:"Installala su Android",f8d:"Web app installabile dal browser, occupa pochissimo spazio.",cam_t:"Tutti i Cammini di Santiago",cam_s:"Non solo il Francese e il Portoghese: Xacobeus Love vuole accompagnarti su qualsiasi Cammino tu scelga.",cam_more:"e altri…",cam_note:"Mappe basate su OpenStreetMap e tracce GPX autorizzate.",safe_t:"Prima di tutto la tua sicurezza",safe_s:"Camminare da soli non significa essere soli. Camino Allerta ti aiuta a chiedere aiuto in fretta se serve.",safe_1:"Chiamata al 112 con un solo gesto",safe_2:"Condivisione della posizione con chi scegli tu",safe_3:"Funzioni essenziali disponibili offline",safe_4:"Verifica dell'età per la comunità 18+",safe_box:"In caso di emergenza chiama sempre il 112. L'app ti aiuta a farlo più in fretta e a indicare dove sei.",biz_t:"Per ostelli, attività e comuni",biz_s:"Raggiungi i pellegrini proprio quando passano davanti alla tua porta.",b1t:"Ostelli e ristorazione",b1d:"Compari sul percorso dei pellegrini che si avvicinano alla tua zona.",b2t:"Comuni",b2d:"Fai conoscere patrimonio, servizi e avvisi utili a chi attraversa il tuo comune.",b3t:"Agenzie e negozi",b3d:"Offri i tuoi servizi a pellegrini di tutto il mondo, nella loro lingua.",biz_cta:"Richiedi informazioni",lau_t:"In cammino verso il lancio",lau_s:"Stiamo preparando l'app con cura. Ecco il piano:",l1t:"Ora",l1d:"Sviluppo e test dell'app.",l2t:"Gennaio 2027",l2d:"Lancio previsto dell'app per Android.",l3t:"Dopo",l3d:"Presentazione a ostelli, attività e comuni lungo i Cammini.",faq_t:"Domande frequenti",q1:"Quando sarà disponibile?",a1:"Il lancio è previsto per gennaio 2027. Scrivici e ti avviseremo.",q2:"Funziona senza campo?",a2:"Sì: i percorsi scaricati si potranno seguire offline.",q3:"Quali Cammini include?",a3:"L'obiettivo è coprire tutti i Cammini di Santiago, partendo dai più frequentati.",q4:"Chi può usare la comunità?",a4:"Le funzioni di connessione tra persone saranno solo per maggiori di 18 anni, con verifica dell'età.",q5:"Cosa fate con i miei dati?",a5:"Trattiamo i dati secondo il GDPR. Scrivi a privacidad@xacobeuslove.com per qualsiasi domanda.",con_t:"Parliamone",con_s:"Che tu sia pellegrino, attività o comune, scrivici per saperne di più.",con_btn:"Scrivici",foot_priv:"Questa pagina non usa cookie né strumenti di tracciamento.",mail_subj:"Vorrei sapere di più su Xacobeus Love",biz_subj:"Informazioni per attività / comuni"},
+ja:{nav_feat:"機能",nav_caminos:"巡礼路",nav_safe:"安全",nav_biz:"事業者向け",nav_faq:"よくある質問",hero_pill:"リリース予定・2027年1月",hero_lead:"サンティアゴ巡礼路すべてのための巡礼者アプリ。オフラインルート、安全機能、コミュニティ、巡礼日記をあなたの言語で。",hero_cta1:"リリースを知らせてほしい",hero_cta2:"機能を見る",feat_t:"巡礼のすべてをひとつのアプリに",feat_s:"安心して歩くために。電波がなくても使え、最初のステージからサンティアゴまで寄り添います。",f1t:"オフラインルート",f1d:"ステージをダウンロードすれば、電波がなくてもルートをたどれます。",f2t:"周辺のお知らせ",f2d:"前方・後方の範囲を選び、巡礼路の周囲4kmにある情報をお知らせします。",f3t:"カミーノ・アラート・SOS",f3d:"緊急ボタンで112に電話し、数秒で現在地を共有できます。",f4t:"巡礼者コミュニティ",f4d:"ほかの巡礼者と出会えます。個人的なつながり機能は18歳以上のみです。",f5t:"巡礼日記",f5d:"ステージ、写真、思い出を自分だけの日記に残せます。",f6t:"サービスとショップ",f6d:"ルート沿いのアルベルゲ、飲食店、地元のお店。",f7t:"9言語対応",f7d:"スペイン語、英語、ポルトガル語、フランス語、ドイツ語、イタリア語、日本語、韓国語、中国語。",f8t:"Androidにインストール",f8d:"ブラウザからインストールできるウェブアプリ。容量をほとんど使いません。",cam_t:"すべてのサンティアゴ巡礼路",cam_s:"フランス人の道やポルトガルの道だけではありません。どの道を選んでも、Xacobeus Loveがお供します。",cam_more:"ほか…",cam_note:"地図はOpenStreetMapと許可を得たGPXデータに基づいています。",safe_t:"安全を第一に",safe_s:"ひとりで歩いても、ひとりではありません。カミーノ・アラートは、必要なときにすぐ助けを求められるよう設計されています。",safe_1:"ワンアクションで112に発信",safe_2:"選んだ相手と現在地を共有",safe_3:"主要機能はオフラインでも利用可能",safe_4:"18歳以上コミュニティの年齢確認",safe_box:"緊急時は必ず112に電話してください。アプリはより早く電話し、居場所を伝える手助けをします。",biz_t:"アルベルゲ、事業者、自治体の皆さまへ",biz_s:"巡礼者があなたのお店の前を通るその瞬間に届きます。",b1t:"アルベルゲ・飲食店",b1d:"近くに来た巡礼者のルート上に表示されます。",b2t:"自治体",b2d:"町を通る人に、文化遺産やサービス、役立つお知らせを紹介できます。",b3t:"旅行会社・商店",b3d:"世界中の巡礼者に、その人の言語でサービスを届けられます。",biz_cta:"資料を請求する",lau_t:"リリースまでの道のり",lau_s:"丁寧にアプリを準備しています。予定は次のとおりです：",l1t:"現在",l1d:"アプリの開発とテスト。",l2t:"2027年1月",l2d:"Android版のリリース予定。",l3t:"その後",l3d:"巡礼路沿いのアルベルゲ、事業者、自治体へのご紹介。",faq_t:"よくある質問",q1:"いつ使えるようになりますか？",a1:"2027年1月のリリースを予定しています。ご連絡いただければお知らせします。",q2:"電波がなくても使えますか？",a2:"はい。ダウンロードしたルートはオフラインでたどれます。",q3:"どの巡礼路に対応していますか？",a3:"利用者の多い道から始めて、すべてのサンティアゴ巡礼路に対応することを目指しています。",q4:"コミュニティは誰が使えますか？",a4:"人と人をつなぐ機能は、年齢確認のうえ18歳以上の方のみ利用できます。",q5:"個人データはどう扱われますか？",a5:"GDPRに従って取り扱います。ご質問は privacidad@xacobeuslove.com まで。",con_t:"お問い合わせ",con_s:"巡礼者の方も、事業者や自治体の方も、お気軽にご連絡ください。",con_btn:"メールを送る",foot_priv:"このページはクッキーやトラッキングツールを使用していません。",mail_subj:"Xacobeus Loveについて知りたい",biz_subj:"事業者・自治体向けの情報"},
+ko:{nav_feat:"기능",nav_caminos:"순례길",nav_safe:"안전",nav_biz:"비즈니스",nav_faq:"자주 묻는 질문",hero_pill:"출시 예정 · 2027년 1월",hero_lead:"모든 산티아고 순례길을 위한 순례자 앱. 오프라인 경로, 안전, 커뮤니티, 순례 일기를 내 언어로.",hero_cta1:"출시 알림 받기",hero_cta2:"기능 보기",feat_t:"나의 순례길을 하나의 앱에",feat_s:"안심하고 걷도록 만들었습니다. 신호가 없어도 작동하며 첫 구간부터 산티아고까지 함께합니다.",f1t:"오프라인 경로",f1d:"구간을 내려받으면 신호가 없어도 경로를 따라갈 수 있습니다.",f2t:"주변 알림",f2d:"앞뒤 반경을 선택하면 순례길 주변 4km 안의 정보를 알려 드립니다.",f3t:"카미노 알림 · SOS",f3d:"긴급 버튼으로 112에 전화하고 몇 초 만에 위치를 공유하세요.",f4t:"순례자 커뮤니티",f4d:"다른 순례자를 만나 보세요. 개인적인 만남 기능은 만 18세 이상만 이용할 수 있습니다.",f5t:"순례 일기",f5d:"구간, 사진, 추억을 나만의 일기에 담으세요.",f6t:"서비스와 상점",f6d:"길을 따라 있는 알베르게, 식당, 지역 상점.",f7t:"9개 언어",f7d:"스페인어, 영어, 포르투갈어, 프랑스어, 독일어, 이탈리아어, 일본어, 한국어, 중국어.",f8t:"안드로이드에 설치",f8d:"브라우저에서 설치하는 웹 앱으로 공간을 거의 차지하지 않습니다.",cam_t:"모든 산티아고 순례길",cam_s:"프랑스 길과 포르투갈 길만이 아닙니다. 어떤 길을 선택하든 Xacobeus Love가 함께합니다.",cam_more:"그 외…",cam_note:"지도는 OpenStreetMap과 승인된 GPX 경로를 기반으로 합니다.",safe_t:"안전이 먼저",safe_s:"혼자 걸어도 혼자가 아닙니다. 카미노 알림은 필요할 때 빠르게 도움을 요청할 수 있도록 설계되었습니다.",safe_1:"한 번의 동작으로 112 연결",safe_2:"원하는 사람과 위치 공유",safe_3:"핵심 기능은 오프라인에서도 이용 가능",safe_4:"18세 이상 커뮤니티 연령 확인",safe_box:"긴급 상황에서는 항상 112에 전화하세요. 앱은 더 빨리 전화하고 위치를 알리도록 돕습니다.",biz_t:"알베르게, 사업자, 지자체를 위해",biz_s:"순례자가 가게 앞을 지나는 바로 그 순간에 닿으세요.",b1t:"알베르게와 요식업",b1d:"가까이 오는 순례자의 경로에 표시됩니다.",b2t:"지자체",b2d:"마을을 지나는 이들에게 문화유산, 서비스, 유용한 안내를 알리세요.",b3t:"여행사와 상점",b3d:"전 세계 순례자에게 그들의 언어로 서비스를 제공하세요.",biz_cta:"정보 요청",lau_t:"출시를 향한 길",lau_s:"앱을 정성껏 준비하고 있습니다. 계획은 다음과 같습니다:",l1t:"현재",l1d:"앱 개발 및 테스트.",l2t:"2027년 1월",l2d:"안드로이드 앱 출시 예정.",l3t:"이후",l3d:"순례길을 따라 알베르게, 사업자, 지자체에 소개.",faq_t:"자주 묻는 질문",q1:"언제 이용할 수 있나요?",a1:"2027년 1월 출시 예정입니다. 연락 주시면 알려 드리겠습니다.",q2:"신호 없이도 작동하나요?",a2:"네. 내려받은 경로는 오프라인으로 따라갈 수 있습니다.",q3:"어떤 순례길이 포함되나요?",a3:"많이 걷는 길부터 시작해 모든 산티아고 순례길을 다루는 것이 목표입니다.",q4:"커뮤니티는 누가 이용할 수 있나요?",a4:"사람 간 연결 기능은 연령 확인을 거친 만 18세 이상만 이용할 수 있습니다.",q5:"내 데이터는 어떻게 처리되나요?",a5:"GDPR에 따라 처리합니다. 문의는 privacidad@xacobeuslove.com 으로 보내 주세요.",con_t:"문의하기",con_s:"순례자, 사업자, 지자체 누구든 더 알고 싶다면 연락 주세요.",con_btn:"메일 보내기",foot_priv:"이 페이지는 쿠키나 추적 도구를 사용하지 않습니다.",mail_subj:"Xacobeus Love에 대해 알고 싶습니다",biz_subj:"사업자 / 지자체 정보"},
+zh:{nav_feat:"功能",nav_caminos:"朝圣之路",nav_safe:"安全",nav_biz:"商家合作",nav_faq:"常见问题",hero_pill:"预计上线 · 2027年1月",hero_lead:"为所有圣地亚哥朝圣之路打造的朝圣者应用：离线路线、安全保障、社区和你的朝圣日记，支持你的语言。",hero_cta1:"上线时通知我",hero_cta2:"查看功能",feat_t:"整段朝圣之路，一个应用搞定",feat_s:"让你安心行走：没有信号也能使用，从第一段一直陪你走到圣地亚哥。",f1t:"离线路线",f1d:"下载路段后，即使没有信号也能沿路线前行。",f2t:"附近提醒",f2d:"选择前后范围，接收朝圣之路两侧4公里内的周边信息提醒。",f3t:"朝圣警报 · SOS",f3d:"紧急按钮可拨打112，并在几秒内分享你的位置。",f4t:"朝圣者社区",f4d:"结识其他朝圣者。个人交友功能仅限18岁以上成年人。",f5t:"朝圣日记",f5d:"把路段、照片和回忆保存在个人日记中。",f6t:"服务与商店",f6d:"沿途的庇护所、餐饮和本地商店。",f7t:"九种语言",f7d:"西班牙语、英语、葡萄牙语、法语、德语、意大利语、日语、韩语和中文。",f8t:"安装到安卓手机",f8d:"可直接从浏览器安装的网页应用，几乎不占空间。",cam_t:"所有圣地亚哥朝圣之路",cam_s:"不只是法国之路和葡萄牙之路：无论你选择哪条路，Xacobeus Love 都想与你同行。",cam_more:"更多…",cam_note:"地图基于 OpenStreetMap 和经授权的 GPX 轨迹。",safe_t:"安全第一",safe_s:"独自行走并不代表孤单。朝圣警报让你在需要时快速求助。",safe_1:"一键拨打112",safe_2:"与你选择的人分享位置",safe_3:"核心功能可离线使用",safe_4:"18岁以上社区需年龄验证",safe_box:"遇到紧急情况请务必拨打112。应用可帮助你更快拨号并说明所在位置。",biz_t:"面向庇护所、商家和市政府",biz_s:"在朝圣者经过你门前的那一刻触达他们。",b1t:"庇护所与餐饮",b1d:"出现在正接近你所在区域的朝圣者路线上。",b2t:"市政府",b2d:"向途经的朝圣者介绍当地遗产、服务和实用信息。",b3t:"旅行社与商店",b3d:"用朝圣者的母语，向世界各地的朝圣者提供你的服务。",biz_cta:"获取资料",lau_t:"迈向上线",lau_s:"我们正在用心打造这款应用。计划如下：",l1t:"现在",l1d:"应用开发与测试。",l2t:"2027年1月",l2d:"安卓应用预计上线。",l3t:"之后",l3d:"向朝圣之路沿线的庇护所、商家和市政府推广。",faq_t:"常见问题",q1:"什么时候可以使用？",a1:"预计2027年1月上线。给我们写信，我们会通知你。",q2:"没有信号能用吗？",a2:"可以：下载的路线可以离线跟随。",q3:"包含哪些朝圣之路？",a3:"目标是覆盖所有圣地亚哥朝圣之路，先从最热门的路线开始。",q4:"谁可以使用社区？",a4:"人与人之间的交友功能仅限经过年龄验证的18岁以上成年人。",q5:"你们如何处理我的数据？",a5:"我们依照GDPR处理数据。如有疑问请写信至 privacidad@xacobeuslove.com。",con_t:"联系我们",con_s:"无论你是朝圣者、商家还是市政府，欢迎来信了解更多。",con_btn:"给我们写信",foot_priv:"本页面不使用 Cookie 或任何跟踪工具。",mail_subj:"我想了解更多关于 Xacobeus Love 的信息",biz_subj:"商家 / 市政府合作信息"}
+};
+var MAIL="soporte@xacobeuslove.com";
+function setLang(l){
+if(!T[l])l="es";
+var t=T[l];
+document.documentElement.lang=(l==="zh")?"zh-CN":l;
+var els=document.querySelectorAll("[data-i]");
+for(var i=0;i<els.length;i++){var k=els[i].getAttribute("data-i");if(t[k]!==undefined)els[i].textContent=t[k];}
+document.getElementById("lang").value=l;
+var m="mailto:"+MAIL+"?subject=";
+document.getElementById("ctaContact").href=m+encodeURIComponent(t.mail_subj);
+document.getElementById("ctaMail").href=m+encodeURIComponent(t.mail_subj);
+document.getElementById("ctaBiz").href=m+encodeURIComponent(t.biz_subj);
+}
+document.getElementById("lang").addEventListener("change",function(){setLang(this.value)});
+var nl=(navigator.language||"es").slice(0,2).toLowerCase();
+setLang(T[nl]?nl:"es");
 </script>
 </body>
 </html>
