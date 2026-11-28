@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#0F4C81">
 <script>
 /* FOTOS: escribe aquí el nombre exacto de cada foto subida al repositorio (entre comillas). Vacío = se usa el dibujo. */
-var FOTOS={logo:"",mascotas:"",madera:"",app:""};
+var FOTOS={logo:"",mascotas:"chat_image_1795829647514.jpg",madera:"",app:""};
 </script>
 <style>
 :root{--azul:#0F4C81;--azul2:#0a345a;--verde:#1E7E58;--oro:#D4A646;--amarillo:#F5B800;--rojo:#E0314B;--crema:#FBF5EA;--texto:#2a1d12;--gris:#6b5a49;--nogal:#4a2a12;--roble:#8a5a2b;--miel:#c08a4a}
@@ -125,6 +125,8 @@ details p{margin-top:10px;color:var(--gris)}
 footer{color:rgba(255,255,255,.88);padding:34px 0;font-size:14px;box-shadow:inset 0 3px 0 var(--oro)}
 footer .row{display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-between;align-items:center}
 footer small{display:block;margin-top:12px;opacity:.8}
+.hero h1,.tag{text-shadow:0 3px 14px rgba(0,0,0,.45)}
+.mband .frame{max-width:820px!important}
 </style>
 </head>
 <body>
@@ -177,6 +179,14 @@ footer small{display:block;margin-top:12px;opacity:.8}
 </div>
 </section>
 
+<section class="mband wood js-mband">
+<div class="wrap">
+<div class="sh"><h2 data-i="mas_t"></h2><p class="sub" data-i="mas_s"></p></div>
+<div class="frame wood" style="max-width:640px;margin:0 auto"><svg class="orn tl"><use href="#orn"/></svg><svg class="orn tr"><use href="#orn"/></svg><svg class="orn bl"><use href="#orn"/></svg><svg class="orn br"><use href="#orn"/></svg>
+<div class="in"><img class="mphoto js-mphoto" alt="Mascotas Xacobeus Love"></div></div>
+</div>
+</section>
+
 <section id="companeros">
 <div class="wrap">
 <div class="sh"><svg><use href="#crest"/></svg><h2 data-i="comp_t"></h2><p class="sub" data-i="comp_s"></p></div>
@@ -219,14 +229,6 @@ footer small{display:block;margin-top:12px;opacity:.8}
 <div><h2 data-i="safe_t"></h2><p class="sub" style="margin-left:0" data-i="safe_s"></p>
 <ul class="checks"><li data-i="safe_1"></li><li data-i="safe_2"></li><li data-i="safe_3"></li><li data-i="safe_4"></li></ul></div>
 <div class="frame wood"><svg class="orn tl"><use href="#orn"/></svg><svg class="orn tr"><use href="#orn"/></svg><svg class="orn bl"><use href="#orn"/></svg><svg class="orn br"><use href="#orn"/></svg><div class="in sos"><div class="ring">SOS</div><p data-i="safe_box"></p></div></div>
-</div>
-</section>
-
-<section class="mband wood js-mband">
-<div class="wrap">
-<div class="sh"><h2 data-i="mas_t"></h2><p class="sub" data-i="mas_s"></p></div>
-<div class="frame wood" style="max-width:640px;margin:0 auto"><svg class="orn tl"><use href="#orn"/></svg><svg class="orn tr"><use href="#orn"/></svg><svg class="orn bl"><use href="#orn"/></svg><svg class="orn br"><use href="#orn"/></svg>
-<div class="in"><img class="mphoto js-mphoto" alt="Mascotas Xacobeus Love"></div></div>
 </div>
 </section>
 
@@ -435,7 +437,7 @@ function fotos(){
 var i;
 if(FOTOS.logo){var a=q(".js-logoimg");for(i=0;i<a.length;i++){a[i].src=FOTOS.logo;a[i].style.display="block";}var b=q(".js-logo");for(i=0;i<b.length;i++)b[i].style.display="none";}
 if(FOTOS.madera){var c=q(".js-crestimg")[0];c.style.backgroundImage="url('"+FOTOS.madera+"')";c.style.display="block";q(".js-crest")[0].style.display="none";}
-if(FOTOS.mascotas){q(".js-mphoto")[0].src=FOTOS.mascotas;q(".js-mband")[0].style.display="block";}
+if(FOTOS.mascotas){q(".js-mphoto")[0].src=FOTOS.mascotas;q(".js-mband")[0].style.display="block";if(window.innerWidth>=900)q(".hero")[0].style.background="linear-gradient(180deg,rgba(10,52,90,.82) 0%,rgba(10,52,90,.6) 45%,rgba(10,40,70,.92) 100%),url('"+FOTOS.mascotas+"') center 35%/cover";}
 if(FOTOS.app){var s=q(".js-appsrc")[0];s.src=FOTOS.app;q(".js-appimg")[0].style.display="block";}
 }
 document.getElementById("lang").addEventListener("change",function(){setLang(this.value)});
