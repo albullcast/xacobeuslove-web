@@ -1,6 +1,6 @@
 /* XACOBEUS LOVE · v6.0 · leído y escribiendo, filtros, «les gustas», verificación con selfie,
    chat de grupo, fotos difuminadas, «¿seguro?», mascotas talladas, notificaciones e iPhone */
-(function(){var LG=["es","en","pt","fr","de","it","ja","ko","zh"];for(var k in V6T)LG.forEach(function(l,i){if(L[l])L[l][k]=V6T[k][i]})})();
+(function(){var LG=["es","en","pt","fr","de","it","ja","ko","zh","gl"];for(var k in V6T)LG.forEach(function(l,i){if(L[l])L[l][k]=V6T[k][i]})})();
 var IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 var STANDALONE=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;
 

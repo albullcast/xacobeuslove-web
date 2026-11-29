@@ -1,22 +1,22 @@
 /* XACOBEUS LOVE · v7: alojamientos y ocio con datos reales de la base de datos, fáciles de usar */
 var V7T={
-"t_ocio":["Ocio","Things to do","Lazer","Loisirs","Freizeit","Svago","レジャー","여가","休闲"],
-"aloj_s2":["Dónde dormir cerca de tu etapa. Toca «Llamar» o «Cómo llegar».","Where to sleep near your stage. Tap «Call» or «Directions».","Onde dormir perto da tua etapa. Toca «Ligar» ou «Como chegar».","Où dormir près de votre étape. Touchez « Appeler » ou « Itinéraire ».","Übernachten nahe deiner Etappe. Tippe auf «Anrufen» oder «Route».","Dove dormire vicino alla tua tappa. Tocca «Chiama» o «Indicazioni».","ステージ近くの宿。「電話」か「行き方」をタップ。","내 구간 근처 숙소. «전화» 또는 «길찾기»를 누르세요.","你这段路附近的住宿。点「打电话」或「路线」。"],
-"ocio_s":["Qué hacer al llegar: bares, vino, museos, actividades y descanso.","What to do when you arrive: bars, wine, museums, activities and rest.","O que fazer ao chegar: bares, vinho, museus, atividades e descanso.","Que faire à l'arrivée : bars, vin, musées, activités et repos.","Was tun nach der Ankunft: Bars, Wein, Museen, Aktivitäten und Erholung.","Cosa fare all'arrivo: bar, vino, musei, attività e relax.","到着後の過ごし方：バー、ワイン、博物館、アクティビティ、休息。","도착 후 할 일: 바, 와인, 박물관, 액티비티, 휴식.","到达后做什么：酒吧、葡萄酒、博物馆、活动和休息。"],
-"f_all":["Todo","All","Tudo","Tout","Alle","Tutto","すべて","전체","全部"],
-"aloj_hos":["Hostales","Hostels","Hostais","Hôtels simples","Hostals","Ostelli","オスタル","호스텔","旅舍"],
-"o_bar":["Bares y cafés","Bars & cafés","Bares e cafés","Bars et cafés","Bars & Cafés","Bar e caffè","バー・カフェ","바·카페","酒吧和咖啡馆"],
-"o_bodega":["Vino","Wine","Vinho","Vin","Wein","Vino","ワイン","와인","葡萄酒"],
-"o_museo":["Museos","Museums","Museus","Musées","Museen","Musei","博物館","박물관","博物馆"],
-"o_act":["Actividades","Activities","Atividades","Activités","Aktivitäten","Attività","アクティビティ","액티비티","活动"],
-"o_spa":["Masajes","Massages","Massagens","Massages","Massagen","Massaggi","マッサージ","마사지","按摩"],
-"o_tienda":["Tiendas","Shops","Lojas","Boutiques","Läden","Negozi","ショップ","상점","商店"],
-"call":["📞 Llamar","📞 Call","📞 Ligar","📞 Appeler","📞 Anrufen","📞 Chiama","📞 電話","📞 전화","📞 打电话"],
-"howto":["🗺️ Cómo llegar","🗺️ Directions","🗺️ Como chegar","🗺️ Itinéraire","🗺️ Route","🗺️ Indicazioni","🗺️ 行き方","🗺️ 길찾기","🗺️ 路线"],
-"from_eur":["desde {n} €","from €{n}","desde {n} €","dès {n} €","ab {n} €","da {n} €","{n}€〜","{n}€부터","{n} 欧元起"],
-"neg_none":["Aún no hay sitios de este tipo en tu Camino. Búscalos en Google Maps:","No places of this kind on your Camino yet. Search Google Maps:","Ainda não há sítios deste tipo no teu Caminho. Procura no Google Maps:","Pas encore de lieux de ce type sur votre Chemin. Cherchez sur Google Maps :","Noch keine Orte dieser Art auf deinem Camino. Suche in Google Maps:","Ancora nessun posto di questo tipo sul tuo Cammino. Cerca su Google Maps:","この種類の場所はまだありません。Google マップで探す：","아직 이 종류의 장소가 없어요. Google 지도에서 찾기:","你的路线上还没有这类地点。在 Google 地图搜索："],
-"more_maps":["🔎 Ver más en Google Maps","🔎 More on Google Maps","🔎 Ver mais no Google Maps","🔎 Plus sur Google Maps","🔎 Mehr in Google Maps","🔎 Altro su Google Maps","🔎 Google マップでもっと見る","🔎 Google 지도에서 더 보기","🔎 在 Google 地图查看更多"]};
-(function(){var LG=["es","en","pt","fr","de","it","ja","ko","zh"];for(var k in V7T)LG.forEach(function(l,i){if(L[l])L[l][k]=V7T[k][i]})})();
+"t_ocio":["Ocio","Things to do","Lazer","Loisirs","Freizeit","Svago","レジャー","여가","休闲","Lecer"],
+"aloj_s2":["Dónde dormir cerca de tu etapa. Toca «Llamar» o «Cómo llegar».","Where to sleep near your stage. Tap «Call» or «Directions».","Onde dormir perto da tua etapa. Toca «Ligar» ou «Como chegar».","Où dormir près de votre étape. Touchez « Appeler » ou « Itinéraire ».","Übernachten nahe deiner Etappe. Tippe auf «Anrufen» oder «Route».","Dove dormire vicino alla tua tappa. Tocca «Chiama» o «Indicazioni».","ステージ近くの宿。「電話」か「行き方」をタップ。","내 구간 근처 숙소. «전화» 또는 «길찾기»를 누르세요.","你这段路附近的住宿。点「打电话」或「路线」。","Onde durmir preto da túa etapa. Toca «Chamar» ou «Como chegar»."],
+"ocio_s":["Qué hacer al llegar: bares, vino, museos, actividades y descanso.","What to do when you arrive: bars, wine, museums, activities and rest.","O que fazer ao chegar: bares, vinho, museus, atividades e descanso.","Que faire à l'arrivée : bars, vin, musées, activités et repos.","Was tun nach der Ankunft: Bars, Wein, Museen, Aktivitäten und Erholung.","Cosa fare all'arrivo: bar, vino, musei, attività e relax.","到着後の過ごし方：バー、ワイン、博物館、アクティビティ、休息。","도착 후 할 일: 바, 와인, 박물관, 액티비티, 휴식.","到达后做什么：酒吧、葡萄酒、博物馆、活动和休息。","Que facer ao chegar: bares, viño, museos, actividades e descanso."],
+"f_all":["Todo","All","Tudo","Tout","Alle","Tutto","すべて","전체","全部","Todo"],
+"aloj_hos":["Hostales","Hostels","Hostais","Hôtels simples","Hostals","Ostelli","オスタル","호스텔","旅舍","Hostais"],
+"o_bar":["Bares y cafés","Bars & cafés","Bares e cafés","Bars et cafés","Bars & Cafés","Bar e caffè","バー・カフェ","바·카페","酒吧和咖啡馆","Bares e cafés"],
+"o_bodega":["Vino","Wine","Vinho","Vin","Wein","Vino","ワイン","와인","葡萄酒","Viño"],
+"o_museo":["Museos","Museums","Museus","Musées","Museen","Musei","博物館","박물관","博物馆","Museos"],
+"o_act":["Actividades","Activities","Atividades","Activités","Aktivitäten","Attività","アクティビティ","액티비티","活动","Actividades"],
+"o_spa":["Masajes","Massages","Massagens","Massages","Massagen","Massaggi","マッサージ","마사지","按摩","Masaxes"],
+"o_tienda":["Tiendas","Shops","Lojas","Boutiques","Läden","Negozi","ショップ","상점","商店","Tendas"],
+"call":["📞 Llamar","📞 Call","📞 Ligar","📞 Appeler","📞 Anrufen","📞 Chiama","📞 電話","📞 전화","📞 打电话","📞 Chamar"],
+"howto":["🗺️ Cómo llegar","🗺️ Directions","🗺️ Como chegar","🗺️ Itinéraire","🗺️ Route","🗺️ Indicazioni","🗺️ 行き方","🗺️ 길찾기","🗺️ 路线","🗺️ Como chegar"],
+"from_eur":["desde {n} €","from €{n}","desde {n} €","dès {n} €","ab {n} €","da {n} €","{n}€〜","{n}€부터","{n} 欧元起","desde {n} €"],
+"neg_none":["Aún no hay sitios de este tipo en tu Camino. Búscalos en Google Maps:","No places of this kind on your Camino yet. Search Google Maps:","Ainda não há sítios deste tipo no teu Caminho. Procura no Google Maps:","Pas encore de lieux de ce type sur votre Chemin. Cherchez sur Google Maps :","Noch keine Orte dieser Art auf deinem Camino. Suche in Google Maps:","Ancora nessun posto di questo tipo sul tuo Cammino. Cerca su Google Maps:","この種類の場所はまだありません。Google マップで探す：","아직 이 종류의 장소가 없어요. Google 지도에서 찾기:","你的路线上还没有这类地点。在 Google 地图搜索：","Aínda non hai sitios deste tipo no teu Camiño. Búscaos en Google Maps:"],
+"more_maps":["🔎 Ver más en Google Maps","🔎 More on Google Maps","🔎 Ver mais no Google Maps","🔎 Plus sur Google Maps","🔎 Mehr in Google Maps","🔎 Altro su Google Maps","🔎 Google マップでもっと見る","🔎 Google 지도에서 더 보기","🔎 在 Google 地图查看更多","🔎 Ver máis en Google Maps"]};
+(function(){var LG=["es","en","pt","fr","de","it","ja","ko","zh","gl"];for(var k in V7T)LG.forEach(function(l,i){if(L[l])L[l][k]=V7T[k][i]})})();
 
 var ALOJ_K=[["hotel","🏨","aloj_hot","hotel"],["rural","🏡","aloj_rur","casa rural"],["pension","🏠","aloj_pen","pensión"],["hostal","🛎️","aloj_hos","hostal"]];
 var OCIO_K=[["bar","🍺","o_bar","bar"],["bodega","🍷","o_bodega","bodega vino"],["museo","🏛️","o_museo","museo"],["act","🧭","o_act","actividades turismo"],["spa","💆","o_spa","masajes"],["tienda","🛍️","o_tienda","tienda"]];

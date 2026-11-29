@@ -1,5 +1,5 @@
 /* XACOBEUS LOVE · v5: fotos, tarjetas a pantalla completa, tutorial, seguridad, diario y alojamientos */
-(function(){var LG=["es","en","pt","fr","de","it","ja","ko","zh"];for(var k in V5T)LG.forEach(function(l,i){if(L[l])L[l][k]=V5T[k][i]})})();
+(function(){var LG=["es","en","pt","fr","de","it","ja","ko","zh","gl"];for(var k in V5T)LG.forEach(function(l,i){if(L[l])L[l][k]=V5T[k][i]})})();
 
 /* ---------- utilidades ---------- */
 function pickFiles(multi,cb){var i=document.createElement("input");i.type="file";i.accept="image/*";if(multi)i.multiple=true;
