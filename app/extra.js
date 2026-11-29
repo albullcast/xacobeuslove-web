@@ -114,10 +114,10 @@ function vVisits(head){var Lv=visList(),h=head+(cloud()?'':'<div class="demo">'+
  $("view").querySelectorAll("[data-vl]").forEach(function(b){b.onclick=async function(){var id=b.dataset.vl,p=person(id);if(S.chats[id]){go("conv",id);return}b.disabled=true;S.seen["date"+id]=1;save();
   if(p.remote&&cloud()){var m=await swipeRemote(id,1);if(m)matchWith(id);else toast(t("liked"));return}
   if(Math.random()<.6)matchWith(id);else toast(t("liked"))}});}
-function unreadOf(d){var n=0;for(var k in S.chats){var c=S.chats[k];if(c.unread&&!S.blocked[k]&&((c.mode==="date")===!!d))n++}return n}
+function unreadOf(d){var n=0;for(var k in S.chats){var c=S.chats[k];if((c.unread||c.un)&&!S.blocked[k]&&((c.mode==="date")===!!d))n+=c.un||1}return n}
 function subTabs(key,items,cur){return'<div class="seg">'+items.map(function(x){return'<button data-sub="'+key+'|'+x[0]+'" class="'+(x[0]===cur?"on":"")+'">'+x[1]+'</button>'}).join("")+'</div>'}
 function tabsList(){var a=[["comp","🧭","n_camino"],["map","🗺️","n_map"],["alb","🛏️","n_alb"]];if(S.me&&S.me.modes.indexOf("date")>-1)a.push(["date","💞","n_date"]);a.push(["chat","💬","n_chat"],["me","👤","n_me"]);return a}
-function badge(tab){if(tab==="chat")return unreadOf(0);if(tab==="date")return unreadOf(1)+newVis();if(tab==="map")return (R.giftsIn||[]).filter(function(g){return !g.picked}).length;return 0}
+function badge(tab){if(tab==="chat")return unreadOf(0)+unreadOf(1);if(tab==="date")return newVis();if(tab==="map")return (R.giftsIn||[]).filter(function(g){return !g.picked}).length;return 0}
 
 /* ========== MENSAJES: TRADUCIR, COPIAR, BORRAR ========== */
 function hhmm(a){var d=new Date(a);return isNaN(d)?"":("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)}
@@ -166,7 +166,10 @@ async function loadPeople(){
 async function loadMatches(){
  var q=await sb.from("matches").select("id,user_a,user_b,mode");if(q.error)throw q.error;var miss=[];
  (q.data||[]).forEach(function(m){var o=m.user_a===ME_ID?m.user_b:m.user_a;if(!S.chats[o])S.chats[o]={msgs:[],unread:true,mode:m.mode,mid:m.id};else S.chats[o].mid=m.id;if(!person(o))miss.push(o)});
- if(miss.length){var p=await sb.from("profiles").select(PCOLS).in("id",miss);(p.data||[]).forEach(function(r){R.people.push(mapProfile(r))})}}
+ if(miss.length){var p=await sb.from("profiles").select(PCOLS).in("id",miss);(p.data||[]).forEach(function(r){R.people.push(mapProfile(r))})}
+ miss.forEach(function(o){if(!person(o))R.people.push({id:o,n:t("someone"),age:"",c:"",country:"",langs:"",st:1,cam:S.me.camino,km:null,modes:[],pace:2,bio:"",g:"",sk:"a",seen:null,remote:true})})}
+async function loadUnread(){var q=await sb.from("messages").select("match_id").is("read_at",null).neq("sender_id",ME_ID).limit(1000);if(q.error)return;var cnt={};(q.data||[]).forEach(function(m){cnt[m.match_id]=(cnt[m.match_id]||0)+1});
+ for(var k in S.chats){var c=S.chats[k];if(!c.mid||(S.tab==="conv"&&curConv===k))continue;c.un=cnt[c.mid]||0;c.unread=c.un>0}}
 async function loadMsgs(oid){var c=S.chats[oid];if(!c||!c.mid||!cloud())return;
  var q=await sb.from("messages").select("id,sender_id,body,created_at,deleted").eq("match_id",c.mid).order("created_at").limit(300);if(q.error)q=await sb.from("messages").select("id,sender_id,body,created_at").eq("match_id",c.mid).order("created_at").limit(300);if(q.error)return;
  var old={};c.msgs.forEach(function(m){if(m.id&&m.tr)old[m.id]=m.tr});
@@ -182,7 +185,7 @@ async function loadBiz(){
  var m=await sb.from("menus").select("restaurant,town,price_eur,items").limit(100);
  if(!m.error&&m.data&&m.data.length)R.menus=m.data.map(function(x){return{n:x.restaurant,town:x.town,eur:x.price_eur,i:x.items||""}});}
 async function syncAll(){if(!cloud())return;
- try{await loadPeople();await loadMatches();await loadMeets();await loadBiz();await loadGifts();await loadVisits();await loadCheckins();save();
+ try{try{await loadPeople()}catch(e){console.warn(e)}await loadMatches();try{await loadUnread()}catch(e){}await loadMeets();await loadBiz();await loadGifts();await loadVisits();await loadCheckins();save();
   sb.from("profiles").update({last_seen:new Date().toISOString()}).eq("id",ME_ID).then(function(){});
   drawNav();if(!$("ov")&&["comp","date","map","alb","chat"].indexOf(S.tab)>-1){QUIET=1;go(S.tab);QUIET=0};}catch(e){console.warn(e)}}
 function listen(){if(!cloud()||listen.on)return;listen.on=1;
@@ -190,7 +193,7 @@ function listen(){if(!cloud()||listen.on)return;listen.on=1;
    for(var k in S.chats)if(S.chats[k].mid===m.match_id)oid=k;if(!oid)return;var c=S.chats[oid];
    if(c.msgs.some(function(x){return x.id===m.id}))return;
    if(m.sender_id===ME_ID){for(var i=0;i<c.msgs.length;i++)if(c.msgs[i].me&&!c.msgs[i].id&&c.msgs[i].t===m.body){c.msgs[i].id=m.id;save();return}}if(c.msgs.some(function(x){return x.id===m.id}))return;
-   c.msgs.push({id:m.id,me:m.sender_id===ME_ID?1:0,t:m.body,at:m.created_at});if(S.tab==="conv"&&curConv===oid)drawMsgs();else c.unread=true;save();drawNav();})
+   c.msgs.push({id:m.id,me:m.sender_id===ME_ID?1:0,t:m.body,at:m.created_at});if(S.tab==="conv"&&curConv===oid)drawMsgs();else if(m.sender_id!==ME_ID){c.unread=true;c.un=(c.un||0)+1}save();drawNav();if(S.tab==="chat")vChats()})
  .on("postgres_changes",{event:"UPDATE",schema:"public",table:"messages"},function(p){var m=p.new;if(!m||!m.deleted)return;for(var k in S.chats)S.chats[k].msgs.forEach(function(x){if(x.id===m.id){x.del=1;x.t="";x.tr=null}});save();if(S.tab==="conv")drawMsgs()})
  .on("postgres_changes",{event:"INSERT",schema:"public",table:"gifts"},function(p){var g=p.new;if(!g||g.to_id!==ME_ID)return;loadGifts().then(function(){var q=person(g.from_id);toast(t("gift_got").replace("{n}",q?q.n:t("someone")).replace("{m}",MASC[g.mascot]).replace("{t}",g.town));save();drawNav();if(S.tab==="map")vMap()})})
  .on("postgres_changes",{event:"INSERT",schema:"public",table:"matches"},function(){loadMatches().then(function(){save();drawNav();if(S.tab==="chat")vChats()})})
