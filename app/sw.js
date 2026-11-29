@@ -1,4 +1,4 @@
-var C="xl-app-v50",F=["./","index.html","textos.js?v=50","app.js?v=50","extra.js?v=50","v5t.js?v=50","v5.js?v=50","estilo1.css?v=50","estilo2.css?v=50","estilo3.css?v=50","manifest.webmanifest","icon.svg","privacidad.html","normas.html"];
+var C="xl-app-v60",F=["./","index.html","textos.js?v=60","app.js?v=60","extra.js?v=60","v5t.js?v=60","v5.js?v=60","v6t.js?v=60","v6.js?v=60","estilo4.css?v=60","icon-192.png","apple-touch-icon.png","estilo1.css?v=60","estilo2.css?v=60","estilo3.css?v=60","manifest.webmanifest","icon.svg","privacidad.html","normas.html"];
 self.addEventListener("install",function(e){e.waitUntil(caches.open(C).then(function(c){return c.addAll(F)}));self.skipWaiting()});
 self.addEventListener("activate",function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x!==C}).map(function(x){return caches.delete(x)}))}));self.clients.claim()});
 self.addEventListener("fetch",function(e){var r=e.request,u=new URL(r.url);
@@ -9,3 +9,9 @@ self.addEventListener("fetch",function(e){var r=e.request,u=new URL(r.url);
   e.respondWith(fetch(r).then(function(n){var cp=n.clone();caches.open(C).then(function(c){c.put(r,cp)});return n}).catch(function(){return caches.match(r).then(function(m){return m||caches.match("index.html")})}));return;}
  e.respondWith(caches.match(r).then(function(m){return m||fetch(r).then(function(n){var cp=n.clone();caches.open(C).then(function(c){c.put(r,cp)});return n})}));
 });
+
+/* notificaciones push */
+self.addEventListener("push",function(e){var d={};try{d=e.data?e.data.json():{}}catch(x){d={title:"XACOBEUS LOVE",body:e.data?e.data.text():""}}
+ e.waitUntil(self.registration.showNotification(d.title||"XACOBEUS LOVE",{body:d.body||"",tag:d.tag||"xl",renotify:true,icon:"icon-192.png",badge:"icon-192.png",vibrate:[80,40,80],data:{url:d.url||"./"}}))});
+self.addEventListener("notificationclick",function(e){e.notification.close();var u=new URL((e.notification.data&&e.notification.data.url)||"./",self.registration.scope).href;
+ e.waitUntil(clients.matchAll({type:"window",includeUncontrolled:true}).then(function(cs){for(var i=0;i<cs.length;i++){if(cs[i].url.indexOf(self.registration.scope)===0&&"focus"in cs[i])return cs[i].focus()}return clients.openWindow(u)}))});

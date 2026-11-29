@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>XACOBEUS LOVE · claves de notificaciones</title>
+<style>body{font:16px/1.5 system-ui,sans-serif;max-width:640px;margin:0 auto;padding:20px;background:#FBF6EA;color:#2B2116}h1{font-size:22px}
+.k{background:#fff;border:2px solid #C9A24B;border-radius:12px;padding:12px;margin:8px 0 18px;word-break:break-all;font:14px ui-monospace,monospace}
+button{font:700 16px system-ui;padding:12px 16px;border-radius:12px;border:0;background:#2E9E5B;color:#fff;margin:4px 0;width:100%}
+.c{background:#1F74B8}.w{background:#FFF4D6;border-left:4px solid #E0A526;padding:10px 12px;border-radius:8px}</style></head>
+<body><h1>🔔 Claves para las notificaciones</h1>
+<p class="w">Esta página crea las claves <b>en tu propio móvil</b>. No se envían a ningún sitio. Hazlo una sola vez y guárdalas solo en Supabase.</p>
+<button id="g">Generar claves</button>
+<div id="out" hidden>
+<p><b>1. VAPID_PUBLIC</b> (pública)</p><div class="k" id="pub"></div><button class="c" data-c="pub">Copiar VAPID_PUBLIC</button>
+<p><b>2. VAPID_PRIVATE</b> (secreta: no la compartas con nadie, tampoco en un chat)</p><div class="k" id="priv"></div><button class="c" data-c="priv">Copiar VAPID_PRIVATE</button>
+<p>Pégalas en Supabase › Edge Functions › Secrets, con esos nombres exactos.</p></div>
+<script>
+function b64u(buf){var s="",a=new Uint8Array(buf);for(var i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+document.getElementById("g").onclick=async function(){var k=await crypto.subtle.generateKey({name:"ECDSA",namedCurve:"P-256"},true,["sign","verify"]);
+ var raw=await crypto.subtle.exportKey("raw",k.publicKey),jwk=await crypto.subtle.exportKey("jwk",k.privateKey);
+ document.getElementById("pub").textContent=b64u(raw);document.getElementById("priv").textContent=jwk.d;document.getElementById("out").hidden=false;this.hidden=true};
+document.querySelectorAll("[data-c]").forEach(function(b){b.onclick=function(){var t=document.getElementById(b.dataset.c).textContent;navigator.clipboard.writeText(t).then(function(){b.textContent="Copiada ✓"})}});
+</script></body></html>
