@@ -113,7 +113,7 @@ ul.checks li:before{content:"✓";position:absolute;left:0;top:1px;width:25px;he
 .mrow{display:flex;justify-content:center;align-items:flex-end;gap:10px;padding:26px 10px 14px;background:linear-gradient(180deg,#cfe6d2,#9fcf9f 70%,#7bb37a)}
 .mrow svg{width:120px;height:auto}
 .mrow svg.f{transform:scaleX(-1)}
-.mphoto{display:block;width:100%;height:auto}
+.mphoto{display:block;width:100%;height:auto;aspect-ratio:1/1;background:#2a1a0c}
 .js-mband{display:none}
 .green{background:linear-gradient(180deg,var(--verde),#145c40);color:#fff}
 .green h2{color:#fff}
@@ -193,7 +193,7 @@ footer small{display:block;margin-top:12px;opacity:.8}
 <div class="wrap">
 <div class="sh"><h2 data-i="mas_t"></h2><p class="sub" data-i="mas_s"></p></div>
 <div class="frame wood" style="max-width:640px;margin:0 auto"><svg class="orn tl"><use href="#orn"/></svg><svg class="orn tr"><use href="#orn"/></svg><svg class="orn bl"><use href="#orn"/></svg><svg class="orn br"><use href="#orn"/></svg>
-<div class="in"><img class="mphoto js-mphoto" alt="Mascotas Xacobeus Love"></div></div>
+<div class="in"><video class="mphoto js-mphoto" src="app/media/intro.mp4" poster="app/media/intro-poster.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="Vídeo de presentación de Xacobeus Love"></video></div></div>
 </div>
 </section>
 
@@ -324,7 +324,7 @@ function fotos(){
 var i;
 if(FOTOS.logo){var a=q(".js-logoimg");for(i=0;i<a.length;i++){a[i].src=FOTOS.logo;a[i].style.display="block";}var b=q(".js-logo");for(i=0;i<b.length;i++)b[i].style.display="none";}
 if(FOTOS.madera){var c=q(".js-crestimg")[0];c.style.backgroundImage="url('"+FOTOS.madera+"')";c.style.display="block";q(".js-crest")[0].style.display="none";}
-if(FOTOS.mascotas){q(".js-mphoto")[0].src=FOTOS.mascotas;q(".js-mband")[0].style.display="block";if(window.innerWidth>=900)q(".hero")[0].style.background="linear-gradient(180deg,rgba(10,52,90,.82) 0%,rgba(10,52,90,.6) 45%,rgba(10,40,70,.92) 100%),url('"+FOTOS.mascotas+"') center 35%/cover";}
+if(FOTOS.mascotas){q(".js-mband")[0].style.display="block";if(window.innerWidth>=900)q(".hero")[0].style.background="linear-gradient(180deg,rgba(10,52,90,.82) 0%,rgba(10,52,90,.6) 45%,rgba(10,40,70,.92) 100%),url('"+FOTOS.mascotas+"') center 35%/cover";}
 if(FOTOS.app){var s=q(".js-appsrc")[0];s.src=FOTOS.app;q(".js-appimg")[0].style.display="block";}
 }
 document.getElementById("lang").addEventListener("change",function(){setLang(this.value)});

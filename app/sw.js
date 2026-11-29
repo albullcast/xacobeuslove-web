@@ -1,10 +1,11 @@
-var C="xl-app-v66",F=["./","index.html","textos.js?v=66","app.js?v=66","extra.js?v=63","v5t.js?v=66","v5.js?v=66","v6t.js?v=66","v6.js?v=66","v7.js?v=66","estilo4.css?v=62","icon-192.png","apple-touch-icon.png","estilo1.css?v=60","estilo2.css?v=60","estilo3.css?v=60","manifest.webmanifest","icon.svg","privacidad.html","normas.html"];
+var C="xl-app-v67",F=["./","index.html","textos.js?v=66","app.js?v=66","extra.js?v=63","v5t.js?v=66","v5.js?v=66","v6t.js?v=66","v6.js?v=66","v7.js?v=66","v8.js?v=67","estilo4.css?v=62","icon-192.png","apple-touch-icon.png","estilo1.css?v=60","estilo2.css?v=60","estilo3.css?v=60","manifest.webmanifest","icon.svg","privacidad.html","normas.html"];
 self.addEventListener("install",function(e){e.waitUntil(caches.open(C).then(function(c){return c.addAll(F)}));self.skipWaiting()});
 self.addEventListener("activate",function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x!==C}).map(function(x){return caches.delete(x)}))}));self.clients.claim()});
 self.addEventListener("fetch",function(e){var r=e.request,u=new URL(r.url);
  if(r.method!=="GET")return;
  var own=u.origin===location.origin,lib=u.hostname==="cdn.jsdelivr.net";
- if(!own&&!lib)return; /* Supabase y demás: siempre en directo, nunca de caché */
+ if(!own&&!lib)return;
+ if(own&&/\.mp4$/.test(u.pathname))return; /* vídeo: siempre de la red (admite saltos) */ /* Supabase y demás: siempre en directo, nunca de caché */
  if(own&&(r.mode==="navigate"||u.pathname.endsWith(".html"))){ /* páginas: primero red, si no hay conexión la copia guardada */
   e.respondWith(fetch(r).then(function(n){var cp=n.clone();caches.open(C).then(function(c){c.put(r,cp)});return n}).catch(function(){return caches.match(r).then(function(m){return m||caches.match("index.html")})}));return;}
  e.respondWith(caches.match(r).then(function(m){return m||fetch(r).then(function(n){var cp=n.clone();caches.open(C).then(function(c){c.put(r,cp)});return n})}));
