@@ -10,14 +10,15 @@ a.b{background:#1F74B8}textarea{width:100%;box-sizing:border-box;height:90px;fon
 <p>1) Pulsa <b>Copiar parte 1</b>. 2) Pulsa <b>Abrir Supabase</b>, pega en el cuadro negro y pulsa <b>Correr</b>. 3) Vuelve aquí y haz lo mismo con la parte 2.</p>
 <div class="box"><b>Parte 1</b><button id="c1">Copiar parte 1</button><textarea id="t1" readonly>Cargando…</textarea></div>
 <div class="box"><b>Parte 2</b><button id="c2">Copiar parte 2</button><textarea id="t2" readonly>Cargando…</textarea></div>
+<div class="box"><b>Parte 3 · Panel de moderación</b><button id="c4">Copiar parte 3</button><textarea id="t4" readonly>Cargando…</textarea><p>Después abre <a href="admin.html">xacobeuslove.com/app/admin.html</a> desde el mismo móvil donde tienes la app abierta con tu cuenta. El primero que entra se queda como administrador.</p></div>
 <div class="box"><b>Función de notificaciones (push)</b><button id="c3">Copiar función push</button><textarea id="t3" readonly>Cargando…</textarea><a class="b" href="https://supabase.com/dashboard/project/bvvtizzwafehrcmergrw/functions" target="_blank" rel="noopener">Abrir Edge Functions ↗</a><p>Ya no hacen falta claves ni secretos: se crean solas.</p></div>
 <a class="b" href="https://supabase.com/dashboard/project/bvvtizzwafehrcmergrw/sql/new" target="_blank" rel="noopener">Abrir Supabase (consulta nueva) ↗</a>
 <small>Si el botón de copiar no funciona: mantén pulsado dentro del cuadro de texto › Seleccionar todo › Copiar.</small>
 <script>
-function load(n){return fetch((n===3?"funcion-push.ts":"supabase-parte"+n+".sql")+"?"+Date.now()).then(function(r){return r.text()}).then(function(s){document.getElementById("t"+n).value=s})}
-load(1);load(2);load(3);
-[1,2,3].forEach(function(n){document.getElementById("c"+n).onclick=function(){var t=document.getElementById("t"+n),b=this;
- function done(){b.textContent=n===3?"✓ Función copiada":"✓ Copiada la parte "+n;b.classList.add("ok")}
+function load(n){return fetch((n===3?"funcion-push.ts":"supabase-parte"+(n===4?3:n)+".sql")+"?"+Date.now()).then(function(r){return r.text()}).then(function(s){document.getElementById("t"+n).value=s})}
+load(1);load(2);load(3);load(4);
+[1,2,3,4].forEach(function(n){document.getElementById("c"+n).onclick=function(){var t=document.getElementById("t"+n),b=this;
+ function done(){b.textContent=n===3?"✓ Función copiada":"✓ Copiada la parte "+(n===4?3:n);b.classList.add("ok")}
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t.value).then(done,function(){t.focus();t.select();document.execCommand("copy");done()});
  else{t.focus();t.select();document.execCommand("copy");done()}}});
 </script></body></html>

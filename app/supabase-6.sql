@@ -6,7 +6,7 @@ alter table public.profiles add column if not exists verified boolean not null d
 grant select (verified) on public.profiles to authenticated;
 create or replace function public.protect_verified() returns trigger language plpgsql as $$
 begin
-  if new.verified is distinct from old.verified and coalesce(nullif(current_setting('request.jwt.claims', true),'')::json->>'role','') in ('authenticated','anon') then
+  if new.verified is distinct from old.verified and current_user in ('authenticated','anon') then
     new.verified := old.verified;
   end if;
   return new;

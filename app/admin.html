@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<title>XACOBEUS LOVE · Moderación</title><meta name="theme-color" content="#3A2414"><link rel="icon" href="icon.svg">
+<style>
+:root{--g:#C9A24B;--ink:#2B2116;--mut:#7a6a50}
+*{box-sizing:border-box}body{margin:0;font:16px/1.45 system-ui,sans-serif;background:#F4EEDF;color:var(--ink)}
+header{position:sticky;top:0;z-index:5;padding:12px 16px;padding-top:max(12px,env(safe-area-inset-top));background:linear-gradient(180deg,#5a3a1a,#3a2414);color:#ffd76a;border-bottom:3px solid var(--g);display:flex;align-items:center;gap:10px}
+header b{font-family:Georgia,serif;letter-spacing:.1em;flex:1}header a{color:#f3e9d2;font-size:14px}
+main{max-width:720px;margin:0 auto;padding:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.stats div{background:#fff;border:1px solid #e3d5b4;border-radius:12px;padding:8px;text-align:center;font-size:12px;color:var(--mut)}.stats b{display:block;font-size:22px;color:#5a3a1a}
+.tabs{display:flex;gap:8px;margin-bottom:12px}.tabs button{flex:1;padding:11px;border-radius:12px;border:2px solid var(--g);background:#fff;font:700 15px system-ui;color:#5a3a1a}.tabs button.on{background:#5a3a1a;color:#ffd76a}
+.card{background:#fff;border:1px solid #e3d5b4;border-radius:16px;padding:12px;margin-bottom:12px;box-shadow:0 2px 8px rgba(90,58,26,.08)}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.pics figure{margin:0}.pics img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;background:#eee}.pics figcaption{font-size:12px;color:var(--mut);text-align:center}
+.row{display:flex;gap:8px}.row button{flex:1}
+button.b{padding:12px;border:0;border-radius:12px;font:800 15px system-ui;color:#fff;background:#2E9E5B}button.r{background:#C0392B}button.o{background:#fff;color:#5a3a1a;border:2px solid var(--g)}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:10px;background:#FFF4D6;color:#7a5b00;margin-right:4px}
+.empty{text-align:center;color:var(--mut);padding:30px 10px}.msg{background:#FFF4D6;border-left:4px solid #E0A526;padding:12px;border-radius:10px}
+</style></head><body>
+<header><b>🛡️ MODERACIÓN</b><a href="./">‹ App</a></header>
+<main id="m"><p class="empty">Cargando…</p></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+var sb=window.supabase.createClient("https://bvvtizzwafehrcmergrw.supabase.co","sb_publishable_rv392YkUvguImZMQBauYrQ_Cl61ClwL"),TAB="ver",ME=null;
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function when(d){try{return new Date(d).toLocaleString("es-ES",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"})}catch(e){return""}}
+async function init(){var s=await sb.auth.getSession();ME=s.data.session&&s.data.session.user;
+ if(!ME){$("m").innerHTML='<div class="msg">Abre primero la app en este mismo navegador e inicia sesión con tu cuenta. Después vuelve a esta página.<br><br><a href="./">Ir a la app ›</a></div>';return}
+ var c=await sb.rpc("claim_admin");if(c.error){$("m").innerHTML='<div class="msg">Falta ejecutar la <b>parte 3</b> del SQL en Supabase.<br><br><a href="sql.html">Abrir la página del SQL ›</a></div>';return}
+ if(!c.data){$("m").innerHTML='<div class="msg">Esta cuenta no es de administrador.</div>';return}
+ draw()}
+async function draw(){var st=(await sb.rpc("admin_stats")).data||{};
+ var h='<div class="stats"><div><b>'+(st.users||0)+'</b>peregrinos</div><div><b>'+(st.today||0)+'</b>activos hoy</div><div><b>'+(st.matches||0)+'</b>matches</div><div><b>'+(st.messages||0)+'</b>mensajes</div><div><b>'+(st.pending||0)+'</b>verificaciones</div><div><b>'+(st.reports||0)+'</b>denuncias</div></div>'+
+ '<div class="tabs"><button id="tV" class="'+(TAB==="ver"?"on":"")+'">✓ Verificar ('+(st.pending||0)+')</button><button id="tR" class="'+(TAB==="rep"?"on":"")+'">⚠️ Denuncias ('+(st.reports||0)+')</button></div><div id="list"><p class="empty">Cargando…</p></div>';
+ $("m").innerHTML=h;$("tV").onclick=function(){TAB="ver";draw()};$("tR").onclick=function(){TAB="rep";draw()};
+ if(TAB==="ver")drawVer();else drawRep()}
+async function profilesOf(ids){if(!ids.length)return{};var q=await sb.from("profiles").select("id,name,birth_year,country,photos").in("id",ids),o={};(q.data||[]).forEach(function(p){o[p.id]=p});return o}
+async function drawVer(){var q=await sb.from("verifications").select("user_id,pose,path,created_at").eq("status","pending").order("created_at");
+ var L=q.data||[],P=await profilesOf(L.map(function(x){return x.user_id})),h="";
+ if(!L.length){$("list").innerHTML='<p class="empty">No hay verificaciones pendientes. 🎉</p>';return}
+ var paths=L.map(function(x){return x.path}),sg=(await sb.storage.from("verif").createSignedUrls(paths,3600)).data||[],U={};sg.forEach(function(x){U[x.path]=x.signedUrl});
+ L.forEach(function(v,i){var p=P[v.user_id]||{},ph=(p.photos||[])[0];
+  h+='<div class="card"><b>'+esc(p.name||"¿?")+'</b>'+(p.birth_year?', '+(new Date().getFullYear()-p.birth_year):'')+' <span class="tag">'+esc(p.country||"")+'</span><div style="font-size:13px;color:var(--mut)">Pidió: <b>'+esc(v.pose)+'</b> · '+when(v.created_at)+'</div>'+
+   '<div class="pics"><figure><img src="'+esc(U[v.path]||"")+'" alt=""><figcaption>Selfie con el gesto</figcaption></figure><figure><img src="'+esc(ph||"")+'" alt=""><figcaption>Su foto de perfil</figcaption></figure></div>'+
+   '<p style="font-size:13px;margin:4px 0 10px">¿Es la misma persona y hace el gesto pedido?</p><div class="row"><button class="b r" data-no="'+i+'">✖ Rechazar</button><button class="b" data-ok="'+i+'">✓ Aprobar</button></div></div>'});
+ $("list").innerHTML=h;
+ function decide(i,ok){var v=L[i];return async function(){this.disabled=true;
+  var r=await sb.from("verifications").update({status:ok?"approved":"rejected"}).eq("user_id",v.user_id);if(r.error){alert("Error: "+r.error.message);this.disabled=false;return}
+  await sb.storage.from("verif").remove([v.path]);draw()}}
+ document.querySelectorAll("[data-ok]").forEach(function(b){b.onclick=decide(+b.dataset.ok,true)});
+ document.querySelectorAll("[data-no]").forEach(function(b){b.onclick=decide(+b.dataset.no,false)})}
+async function drawRep(){var q=await sb.from("reports").select("id,reporter_id,reported_id,reason,status,created_at").eq("status","pending").order("created_at",{ascending:false}).limit(100);
+ var L=q.data||[],ids=[];L.forEach(function(r){if(r.reporter_id)ids.push(r.reporter_id);if(r.reported_id)ids.push(r.reported_id)});var P=await profilesOf(ids),h="";
+ if(!L.length){$("list").innerHTML='<p class="empty">No hay denuncias pendientes. 🎉</p>';return}
+ var cnt={};L.forEach(function(r){cnt[r.reported_id]=(cnt[r.reported_id]||0)+1});
+ L.forEach(function(r,i){var a=P[r.reported_id]||{},b=P[r.reporter_id]||{},ph=(a.photos||[])[0];
+  h+='<div class="card"><div style="display:flex;gap:10px;align-items:center">'+(ph?'<img src="'+esc(ph)+'" alt="" style="width:56px;height:56px;border-radius:50%;object-fit:cover">':'')+'<div><b>'+esc(a.name||"(cuenta borrada)")+'</b>'+(cnt[r.reported_id]>1?' <span class="tag" style="background:#fde2df;color:#a12">'+cnt[r.reported_id]+' denuncias</span>':'')+'<div style="font-size:13px;color:var(--mut)">Denuncia de '+esc(b.name||"¿?")+' · '+when(r.created_at)+'</div></div></div>'+
+   '<p style="margin:10px 0">'+esc(r.reason||"")+'</p><div class="row"><button class="b o" data-rv="'+i+'">Revisada, sin más</button><button class="b r" data-ban="'+i+'">⛔ Expulsar</button></div></div>'});
+ $("list").innerHTML=h;
+ document.querySelectorAll("[data-rv]").forEach(function(b){b.onclick=async function(){var r=L[+b.dataset.rv];b.disabled=true;await sb.from("reports").update({status:"reviewed"}).eq("id",r.id);draw()}});
+ document.querySelectorAll("[data-ban]").forEach(function(b){b.onclick=async function(){var r=L[+b.dataset.ban],a=P[r.reported_id]||{};
+  if(!confirm("¿Expulsar a "+(a.name||"esta persona")+"? Se borra su cuenta con todos sus datos y no se puede deshacer."))return;b.disabled=true;
+  var x=await sb.rpc("admin_delete_user",{p_user:r.reported_id});if(x.error){alert("Error: "+x.error.message);b.disabled=false;return}
+  await sb.from("reports").update({status:"actioned"}).eq("reported_id",r.reported_id);draw()}})}
+init();
+</script></body></html>
