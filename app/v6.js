@@ -139,7 +139,7 @@ var _go6=go;go=function(tab,arg){if(tab!=="conv"){if(TYCH){try{sb.removeChannel(
 function markRead(c){if(!c||!c.mid||!cloud())return;if(!c.msgs.some(function(m){return!m.me&&!m.rd}))return;c.msgs.forEach(function(m){if(!m.me)m.rd=1});save();try{Promise.resolve(sb.rpc("mark_read",{p_match:c.mid})).catch(function(){})}catch(e){}}
 loadMsgs=async function(oid){var c=S.chats[oid];if(!c||!c.mid||!cloud())return;
  var cols=["id,sender_id,body,created_at,deleted,read_at,image","id,sender_id,body,created_at,deleted","id,sender_id,body,created_at"],q;
- for(var i=0;i<cols.length;i++){q=await sb.from("messages").select(cols[i]).eq("match_id",c.mid).order("created_at").limit(300);if(!q.error)break}if(q.error)return;
+ for(var i=0;i<cols.length;i++){q=await sb.from("messages").select(cols[i]).eq("match_id",c.mid).order("created_at",{ascending:false}).limit(300);if(!q.error)break}if(q.error)return;q.data=(q.data||[]).reverse();
  var old={};c.msgs.forEach(function(m){if(m.id)old[m.id]=m});
  c.msgs=(q.data||[]).map(function(m){var o=old[m.id]||{};return{id:m.id,me:m.sender_id===ME_ID?1:0,t:m.deleted?"":m.body,del:m.deleted?1:0,at:m.created_at,tr:o.tr||null,rd:m.read_at?1:0,img:m.image||null,src:o.src||null,shown:o.shown||0}});save();
  if(S.tab==="conv"&&curConv===oid)markRead(c)};
