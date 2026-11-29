@@ -1,0 +1,50 @@
+/* XACOBEUS LOVE · v5.0 · fotos, tutorial, diario, alojamientos */
+.pc.full .ph{height:100%;position:absolute;inset:0}
+.pc.full .ph .dist{top:20px;bottom:auto;left:12px}
+.pc.full .bd{position:absolute;left:0;right:0;bottom:0;z-index:2;padding-top:70px;background:linear-gradient(180deg,transparent,rgba(16,9,3,.82) 42%)}
+.pc.full .bd h3{color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.7);font-size:24px}
+.pc.full .bd p,.pc.full .bd .sub{color:#f3e9d2}
+.pc.full .stamp{z-index:4}
+.bars{position:absolute;top:8px;left:10px;right:10px;display:flex;gap:4px;z-index:3}
+.bars i{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.4)}
+.bars i.on{background:#fff;box-shadow:0 0 6px rgba(255,255,255,.7)}
+.pgal{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:-6px -6px 0;padding:6px}
+.pgal img,.pnoph{flex:0 0 100%;height:min(62vh,420px);object-fit:cover;border-radius:16px;scroll-snap-align:center}
+.pnoph{display:grid;place-items:center;font:700 90px Cinzel,serif;color:#fff}
+.phgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.phs{aspect-ratio:3/4;border-radius:12px;border:2px solid var(--gold,#C9A24B);background:#f4ecdc;position:relative;font-size:28px;color:#8a6d2f;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0}
+.phs small{font-size:11px;margin-top:4px}
+.phs.add{border-style:dashed}
+.phs em{position:absolute;top:4px;left:6px;font-style:normal;color:#ffd76a;text-shadow:0 1px 3px #000;font-size:16px}
+.tut{position:fixed;inset:0;z-index:9999;background:radial-gradient(circle at 50% 30%,#3a2a14,#0d0904 75%);display:grid;place-items:center;padding:24px;animation:fi .3s}
+.tbox{max-width:420px;text-align:center;color:#f3e9d2}
+.tbox h2{color:#ffd76a;font-family:Cinzel,serif;margin:14px 0 8px}
+.tbox p{font-size:17px;line-height:1.5;margin-bottom:18px}
+.tm{display:inline-block;filter:drop-shadow(0 10px 24px rgba(255,190,80,.35));animation:bob 2.4s ease-in-out infinite}
+.tdots{display:flex;gap:8px;justify-content:center;margin-bottom:18px}
+.tdots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.3)}
+.tdots i.on{background:#ffd76a;width:24px;border-radius:5px}
+.tskip{position:absolute;top:calc(14px + env(safe-area-inset-top));right:16px;background:none;border:1px solid rgba(255,255,255,.35);color:#f3e9d2;border-radius:20px;padding:6px 14px;font-size:14px}
+@keyframes bob{50%{transform:translateY(-10px)}}
+@keyframes fi{from{opacity:0}}
+.book{background:#fbf6ea;border:1px solid #d9c49a;border-radius:18px;padding:14px;box-shadow:inset 0 0 40px rgba(150,110,40,.15)}
+.bcover{text-align:center;padding:22px 10px;border-radius:14px;background:linear-gradient(160deg,#5a3a1a,#2c1a0a);color:#f3e9d2;border:2px solid #C9A24B}
+.bcover h2{color:#ffd76a;font-family:Cinzel,serif;margin:8px 0 4px}
+.dstats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+.dstats div{background:#fff;border:1px solid #e5d5b0;border-radius:12px;padding:8px 2px;text-align:center;font-size:11px;color:#7a6440}
+.dstats b{display:block;font:700 20px Cinzel,serif;color:#5a3a1a}
+.dpage{background:#fff;border:1px solid #eadcbc;border-radius:14px;padding:12px;margin-bottom:10px}
+.dpage.cur{border:2px solid #C9A24B;box-shadow:0 0 0 3px rgba(201,162,75,.18)}
+.dn{min-width:30px;height:30px;border-radius:50%;background:#5a3a1a;color:#ffd76a;display:grid;place-items:center;font:700 14px Cinzel,serif;margin-right:8px}
+.dempty{font-style:italic;margin:8px 0}
+.dent{border-top:1px dashed #e0cfa6;padding-top:8px;margin-top:8px}
+.dph{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:6px}
+.dph img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}
+.dmeta{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#998}
+.dx{background:none;border:0;font-size:16px;cursor:pointer}
+.dadd{margin-top:8px}
+.agrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.agrid a{text-decoration:none;text-align:center}
+@media print{body.printing>*:not(main):not(#view){display:none!important}
+ body.printing nav,body.printing header,body.printing .seg,body.printing .dadd,body.printing .dx,body.printing .dprint,body.printing #sendbar{display:none!important}
+ body.printing{background:#fff!important}body.printing .dpage{break-inside:avoid}}

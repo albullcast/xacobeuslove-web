@@ -73,4 +73,33 @@ nav .dot{background:linear-gradient(180deg,#D24A3F,#A52D24);box-shadow:0 0 0 1.5
 #view.anim{animation:vin .34s cubic-bezier(.2,.85,.25,1)}@keyframes vin{from{opacity:0;transform:translateY(10px)}}
 .card,.mi{animation:cin .4s cubic-bezier(.2,.85,.25,1) both}#view.quiet .card,#view.quiet .mi{animation:none}
 @keyframes cin{from{opacity:0;transform:translateY(8px)}}
-.card:nth-child(3){animation-delay:.03s}.card:nth-child(4){animatio
+.card:nth-child(3){animation-delay:.03s}.card:nth-child(4){animation-delay:.06s}.card:nth-child(5){animation-delay:.09s}.card:nth-child(6){animation-delay:.12s}.card:nth-child(n+7){animation-delay:.15s}
+/* etapas, mapa, mascotas */
+.stage .n{background:linear-gradient(180deg,#3E6690,#2C4A6B);box-shadow:0 0 0 2px var(--gold)}
+.stage.cur .n{background:linear-gradient(180deg,#E8C978,#C9A24A);color:#2A190C}
+.card.cp.cur,.card.stage.cur{box-shadow:0 0 0 2px var(--gold),0 10px 24px -14px rgba(43,33,24,.45)}
+.map{border-radius:12px;box-shadow:inset 0 0 0 1px #CDBF9F}
+.mi b{font-family:var(--serif);font-size:11px;letter-spacing:.03em}
+.bar{background:#E0D7C6;box-shadow:inset 0 1px 2px rgba(43,33,24,.2)}
+
+/* bienvenida */
+.onb{background:var(--noise),radial-gradient(120% 90% at 50% 0,#3A5675,#1E3047 60%,#141F2E)}
+.onb h1{font-family:var(--serif);letter-spacing:.18em;color:#F3DFA8;text-shadow:0 2px 0 #000,0 0 18px rgba(232,201,120,.35)}
+.onb .frame{background:var(--noise),linear-gradient(180deg,#FDFBF7,#F3EDE2);border:3px solid var(--gold);box-shadow:0 0 0 7px #5A391F,0 0 0 8px #2A190C,0 20px 50px rgba(0,0,0,.55)}
+/* citas +18: vino de Galicia y oro rosa */
+body.adult{background:linear-gradient(rgba(122,31,61,.07),rgba(122,31,61,.07)),var(--noise),var(--slabs),radial-gradient(120% 80% at 50% 0,#F1E6E4,#E4D6D2 70%);background-attachment:fixed}
+body.adult #view h2{color:var(--wine)}body.adult h2::after{filter:hue-rotate(-25deg) saturate(.9)}
+body.adult .seg button.on{color:var(--wine);box-shadow:0 1px 0 #fff inset,0 2px 6px rgba(43,33,24,.25),inset 0 -2px 0 #C98A8A}
+body.adult .chip.on{background:linear-gradient(180deg,var(--wine2),var(--wine));color:#FCE9EF;border-color:#4E1227}
+body.adult .pc{box-shadow:0 0 0 3px #D9A6A0,0 0 0 9px #5A1C2E,0 0 0 10px #2A0C16,0 18px 40px -12px rgba(60,10,25,.55)}
+/* confeti de conchas */
+.shell-fx{position:fixed;inset:0;pointer-events:none;z-index:70;overflow:hidden}
+.shell-fx span{position:absolute;top:-30px;font-size:22px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.2}}
+.ptr{position:fixed;left:50%;top:70px;transform:translate(-50%,-60px);z-index:25;background:linear-gradient(180deg,#5A391F,#3A2414);color:#F3DFA8;border:1px solid var(--gold);border-radius:20px;padding:6px 12px;font-size:13px;transition:transform .2s;pointer-events:none}
+main{padding-bottom:128px}.stack{height:462px}.pc .ph{height:52%}
+.onb p,.onb .lead{color:#E5D2AE}
+.sheet div[style*="text-align:center"] h2::after{left:50%;transform:translateX(-50%)}
+#view>.row:first-child .btn.s{padding:7px 9px}
+.shell-fx svg{display:block}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

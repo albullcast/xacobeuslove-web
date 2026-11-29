@@ -1,4 +1,4 @@
-/* XACOBEUS LOVE · textos en 9 idiomas · v4.1 */
+/* XACOBEUS LOVE · textos en 9 idiomas · v5.0 */
 "use strict";
 /* ========== TEXTOS (ES / EN) ========== */
 var L={

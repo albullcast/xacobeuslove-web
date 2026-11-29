@@ -1,4 +1,4 @@
-var C="xl-app-v4",F=["./","index.html","manifest.webmanifest","icon.svg","privacidad.html","normas.html"];
+var C="xl-app-v50",F=["./","index.html","textos.js?v=50","app.js?v=50","extra.js?v=50","v5t.js?v=50","v5.js?v=50","estilo1.css?v=50","estilo2.css?v=50","estilo3.css?v=50","manifest.webmanifest","icon.svg","privacidad.html","normas.html"];
 self.addEventListener("install",function(e){e.waitUntil(caches.open(C).then(function(c){return c.addAll(F)}));self.skipWaiting()});
 self.addEventListener("activate",function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x!==C}).map(function(x){return caches.delete(x)}))}));self.clients.claim()});
 self.addEventListener("fetch",function(e){var r=e.request,u=new URL(r.url);
