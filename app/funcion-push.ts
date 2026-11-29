@@ -1,14 +1,30 @@
 // XACOBEUS LOVE · Edge Function «push» · notificaciones al móvil
 // Supabase > Edge Functions > Deploy a new function > Via Editor. Nombre: push. Pega este código.
 // En los ajustes de la función, desactiva «Verify JWT» (la llama la base de datos).
-// Secretos necesarios (Edge Functions > Secrets): VAPID_PUBLIC y VAPID_PRIVATE (genéralos en xacobeuslove.com/app/claves.html).
+// No hace falta configurar nada más: las claves de notificación se crean solas la primera vez y se guardan en la base de datos.
 import webpush from "npm:web-push@3.6.7";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
-const PUB = Deno.env.get("VAPID_PUBLIC") ?? "";
-const PRIV = Deno.env.get("VAPID_PRIVATE") ?? "";
-if (PUB && PRIV) webpush.setVapidDetails("mailto:soporte@xacobeuslove.com", PUB, PRIV);
+const b64u = (a: ArrayBuffer) => btoa(String.fromCharCode(...new Uint8Array(a))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+let PUB = Deno.env.get("VAPID_PUBLIC") ?? "", PRIV = Deno.env.get("VAPID_PRIVATE") ?? "";
+let READY = false;
+async function keys() {
+  if (READY) return;
+  if (!PUB || !PRIV) {
+  const q = await sb.from("push_log").select("rid").eq("tbl", "vapid").order("at").limit(1);
+  let v = q.data?.[0]?.rid as string | undefined;
+  if (!v) {
+    const k = await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"]);
+    const pub = b64u(await crypto.subtle.exportKey("raw", k.publicKey)), jwk = await crypto.subtle.exportKey("jwk", k.privateKey);
+    await sb.from("push_log").insert({ tbl: "vapid", rid: pub + "|" + jwk.d });
+    v = ((await sb.from("push_log").select("rid").eq("tbl", "vapid").order("at").limit(1)).data?.[0]?.rid as string) ?? pub + "|" + jwk.d;
+  }
+  [PUB, PRIV] = v.split("|");
+  }
+  webpush.setVapidDetails("mailto:soporte@xacobeuslove.com", PUB, PRIV);
+  READY = true;
+}
 const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type" };
 
 const TX: Record<string, string[]> = {
@@ -45,8 +61,8 @@ async function sendTo(uid: string, make: (lang: string) => { title: string; body
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
+  await keys();
   if (req.method === "GET") return Response.json({ key: PUB }, { headers: CORS });
-  if (!PUB || !PRIV) return new Response("faltan claves", { status: 500 });
   let table = "", id = "";
   try { ({ table, id } = await req.json()); } catch { return new Response("bad", { status: 400 }); }
   if (!["messages", "matches", "gifts", "meetup_messages"].includes(table) || !id) return new Response("bad", { status: 400 });
