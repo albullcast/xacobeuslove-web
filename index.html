@@ -331,6 +331,23 @@ document.getElementById("lang").addEventListener("change",function(){setLang(thi
 var nl=(navigator.language||"es").slice(0,2).toLowerCase();
 setLang(T[nl]?nl:"es");
 fotos();
+/* Vídeo de presentación al entrar en la web (una vez por visita), con Saltar y Sonido */
+(function(){
+var W={skip:{es:"Saltar ›",gl:"Saltar ›",en:"Skip ›",pt:"Saltar ›",fr:"Passer ›",de:"Überspringen ›",it:"Salta ›",ja:"スキップ ›",ko:"건너뛰기 ›",zh:"跳过 ›"},
+snd:{es:"🔊 Sonido",gl:"🔊 Son",en:"🔊 Sound",pt:"🔊 Som",fr:"🔊 Son",de:"🔊 Ton",it:"🔊 Audio",ja:"🔊 音声",ko:"🔊 소리",zh:"🔊 声音"}};
+try{if(sessionStorage.getItem("xlWebIntro"))return}catch(e){}
+var l=document.getElementById("lang").value||"es";
+var st=document.createElement("style");st.textContent="#wIntro{position:fixed;inset:0;z-index:10000;background:#000;display:flex;align-items:center;justify-content:center;transition:opacity .4s}#wIntro.out{opacity:0}#wIntro video{width:100%;height:100%;object-fit:contain}#wIntro .b{position:absolute;left:0;right:0;bottom:calc(20px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;padding:0 18px}#wIntro button{font:600 16px system-ui,sans-serif;border:0;border-radius:999px;padding:12px 20px;min-width:120px;cursor:pointer}#wSnd{background:rgba(255,255,255,.92);color:#2b2116}#wSnd.on{background:#FFD76A}#wSkip{background:#1E7E58;color:#fff}";
+document.head.appendChild(st);
+var d=document.createElement("div");d.id="wIntro";
+d.innerHTML='<video id="wVid" src="app/media/intro.mp4?v=2" poster="app/media/intro-poster.jpg" autoplay muted playsinline preload="auto"></video><div class="b"><button id="wSnd">'+W.snd[l]+'</button><button id="wSkip">'+W.skip[l]+'</button></div>';
+document.body.appendChild(d);document.body.style.overflow="hidden";
+var v=document.getElementById("wVid");
+function end(){try{sessionStorage.setItem("xlWebIntro","1")}catch(e){}try{v.pause()}catch(e){}d.classList.add("out");document.body.style.overflow="";setTimeout(function(){d.remove()},400)}
+v.onended=end;v.onerror=end;document.getElementById("wSkip").onclick=end;
+document.getElementById("wSnd").onclick=function(){v.muted=!v.muted;if(!v.muted){v.volume=1;v.play().catch(function(){})}this.classList.toggle("on",!v.muted)};
+var p=v.play();if(p&&p.catch)p.catch(function(){});
+})();
 </script>
 </body>
 </html>
