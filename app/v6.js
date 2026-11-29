@@ -157,7 +157,7 @@ setInterval(function(){if(cloud())listen6()},2000);
 
 /* ---------- chat de grupo de las quedadas ---------- */
 var GCUR=null;
-var _vMeet6=vMeet;vMeet=function(head){GCUR=null;_vMeet6(head);document.querySelectorAll("#view [data-j]").forEach(function(b){if(!S.joined[b.dataset.j])return;
+var _vMeet6=vMeet;vMeet=function(head){GCUR=null;_vMeet6(head);document.querySelectorAll("#view [data-j]").forEach(function(b){if(!S.joined[b.dataset.j])return;var mt=meetOf(b.dataset.j);if(cloud()&&mt&&!mt.remote)return;
  var g=document.createElement("button");g.className="btn s g";g.style.marginLeft="6px";g.dataset.gc=b.dataset.j;g.textContent=t("grp_chat");b.parentNode.insertBefore(g,b.nextSibling);g.onclick=function(){vGroup(b.dataset.j)}})};
 function meetOf(id){return allMeets().filter(function(x){return x.id===id})[0]}
 async function vGroup(id){var m=meetOf(id);if(!m)return;GCUR=id;S.gchat=S.gchat||{};var g=S.gchat[id]=S.gchat[id]||[];
