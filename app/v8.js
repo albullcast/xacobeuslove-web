@@ -1,6 +1,8 @@
 /* XACOBEUS LOVE · v8: vídeo de presentación y las mascotas de madera de verdad */
 var V8T={
-"intro_sound":["🔊 Sonido","🔊 Sound","🔊 Som","🔊 Son","🔊 Ton","🔊 Audio","🔊 音声","🔊 소리","🔊 声音","🔊 Son"],
+"intro_sound":["🔊 Poner sonido", "🔊 Sound on", "🔊 Pôr som", "🔊 Activer le son", "🔊 Ton an", "🔊 Attiva audio", "🔊 音を出す", "🔊 소리 켜기", "🔊 打开声音", "🔊 Poñer son"],
+"intro_mute":["🔇 Quitar sonido", "🔇 Mute", "🔇 Tirar som", "🔇 Couper le son", "🔇 Ton aus", "🔇 Togli audio", "🔇 消音", "🔇 소리 끄기", "🔇 静音", "🔇 Quitar son"],
+"intro_go":["▶ Toca para empezar", "▶ Tap to start", "▶ Toca para começar", "▶ Touchez pour commencer", "▶ Tippen zum Starten", "▶ Tocca per iniziare", "▶ タップして開始", "▶ 눌러서 시작", "▶ 点击开始", "▶ Toca para comezar"],
 "intro_skip":["Saltar ›","Skip ›","Saltar ›","Passer ›","Überspringen ›","Salta ›","スキップ ›","건너뛰기 ›","跳过 ›","Saltar ›"],
 "intro_watch":["▶️ Ver el vídeo de presentación","▶️ Watch the intro video","▶️ Ver o vídeo de apresentação","▶️ Voir la vidéo de présentation","▶️ Vorstellungsvideo ansehen","▶️ Guarda il video di presentazione","▶️ 紹介動画を見る","▶️ 소개 영상 보기","▶️ 观看介绍视频","▶️ Ver o vídeo de presentación"]};
 (function(){var LG=["es","en","pt","fr","de","it","ja","ko","zh","gl"];for(var k in V8T)LG.forEach(function(l,i){if(L[l])L[l][k]=V8T[k][i]})})();
@@ -17,12 +19,13 @@ function showIntro(){if($("introV"))return;
  document.body.appendChild(d);
  var v=$("introVid");function end(){S.introSeen=1;save();try{sessionStorage.setItem("xlIntro","1")}catch(e){}try{v.pause()}catch(e){}d.classList.add("out");setTimeout(function(){d.remove()},350)}
  v.onended=end;
- $("ivSnd").onclick=function(){v.muted=!v.muted;if(!v.muted){v.volume=1;v.play().catch(function(){})}this.classList.toggle("on",!v.muted)};v.onerror=end;$("ivSkip").onclick=end;
- /* Intenta empezar con sonido; si el navegador no lo deja, empieza en silencio y el primer toque lo activa */
- function snd(on){v.muted=!on;$("ivSnd").classList.toggle("on",on)}
+v.onerror=end;$("ivSkip").onclick=end;
+ /* Suena siempre: si el navegador no deja arrancar con sonido, se pide un toque para empezar (con sonido) */
+ var sb=$("ivSnd");function snd(on){v.muted=!on;sb.textContent=t(on?"intro_mute":"intro_sound");sb.classList.toggle("on",!on)}
+ sb.onclick=function(){snd(v.muted);if(!v.muted)v.play().catch(function(){})};
  snd(true);v.volume=1;var p=v.play();
- if(p&&p.catch)p.catch(function(){snd(false);v.play().catch(function(){});
-  d.addEventListener("pointerdown",function f(e){if(e.target.id==="ivSkip")return;d.removeEventListener("pointerdown",f);if(e.target.id!=="ivSnd"){snd(true);v.play().catch(function(){})}},true)})}
+ if(p&&p.catch)p.catch(function(){d.insertAdjacentHTML("beforeend",'<button id="ivGo">'+t("intro_go")+'</button>');
+  $("ivGo").onclick=function(){this.remove();snd(true);v.play().catch(function(){snd(false);v.muted=true;v.play().catch(function(){})})}})}
 
 var _vMe8=vMe;vMe=function(){_vMe8();var x=$("view");if(!x||$("ivWatch"))return;
  x.insertAdjacentHTML("beforeend",'<button class="btn o full" id="ivWatch" style="margin-top:10px">'+t("intro_watch")+'</button>');$("ivWatch").onclick=showIntro};
@@ -33,7 +36,7 @@ var _vMe8=vMe;vMe=function(){_vMe8();var x=$("view");if(!x||$("ivWatch"))return;
  "#introV{position:fixed;inset:0;z-index:10050;background:#000;display:flex;align-items:center;justify-content:center;transition:opacity .35s}#introV.out{opacity:0}"+
  "#introV video{width:100%;height:100%;object-fit:contain;background:#000}"+
  ".ivbar{position:absolute;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;padding:0 16px;gap:10px}"+
- ".ivbar .btn{min-width:110px;font-size:16px;padding:12px 16px}#ivSnd{background:rgba(255,255,255,.92)}#ivSnd.on{background:#FFD76A}";
+ ".ivbar .btn{min-width:110px;font-size:16px;padding:12px 16px}#ivSnd{background:rgba(255,255,255,.92)}#ivSnd.on{background:#FFD76A}#ivGo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:22px;font-weight:700;padding:18px 30px;border:0;border-radius:999px;background:#F5B800;color:#2b2116;box-shadow:0 6px 24px rgba(0,0,0,.4);cursor:pointer}";
  document.head.appendChild(s)})();
 
 try{var seen=0;try{seen=sessionStorage.getItem("xlIntro")}catch(e){}if(!seen)showIntro();if(S&&S.me&&$("view")&&!$("app").classList.contains("hide")&&S.tab!=="conv")go(S.tab)}catch(e){}
