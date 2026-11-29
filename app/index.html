@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>XACOBEUS LOVE — App</title>
+<meta name="theme-color" content="#0F4C81">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<style>
+:root{--blue:#0F4C81;--blue2:#1F74B8;--green:#2E9E5B;--gold:#D4A63A;--gold2:#F5B800;--ink:#14283C;--mut:#5C6F82;--bg:#F4F1EA;--card:#fff;--line:#E3DDD0;--red:#D93A3A}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow-x:hidden;max-width:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.4}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+.wood{background:linear-gradient(90deg,rgba(0,0,0,.08),rgba(255,255,255,.05) 30%,rgba(0,0,0,.1) 60%,rgba(255,255,255,.04)),repeating-linear-gradient(92deg,#6B4423 0 3px,#7A4F2A 3px 7px,#5E3B1E 7px 9px,#835A32 9px 14px);color:#FBEFD6}
+.hide{display:none!important}
+/* header */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top));border-bottom:3px solid var(--gold);box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.top svg{width:34px;height:34px;flex:none;border-radius:9px;box-shadow:0 0 0 2px var(--gold)}
+.brand{flex:1;min-width:0}
+.brand b{display:block;font-family:Georgia,"Times New Roman",serif;letter-spacing:.12em;font-size:15px}
+.brand small{display:block;font-size:11px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sos{background:var(--red);color:#fff;font-weight:800;padding:8px 13px;border-radius:30px;box-shadow:0 0 0 2px #fff,0 3px 10px rgba(0,0,0,.3);letter-spacing:.05em}
+/* layout */
+main{padding:14px 14px 96px;max-width:560px;margin:0 auto}
+h2{font-family:Georgia,serif;font-size:21px;margin:4px 0 10px;color:var(--blue)}
+.sub{color:var(--mut);font-size:13px;margin:-6px 0 12px}
+.demo{background:#FFF7E0;border:1px solid #F0D98C;color:#7A5B00;font-size:12px;padding:7px 10px;border-radius:10px;margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px;margin-bottom:10px;box-shadow:0 2px 8px rgba(20,40,60,.06)}
+.row{display:flex;align-items:center;gap:10px}
+.row>.grow{flex:1;min-width:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 16px;border-radius:12px;font-weight:700;background:var(--blue);color:#fff}
+.btn.g{background:var(--green)}.btn.o{background:#fff;color:var(--blue);border:2px solid var(--blue)}.btn.r{background:var(--red)}.btn.s{padding:7px 12px;font-size:13px;border-radius:10px}
+.btn.full{width:100%}
+.btn:disabled{opacity:.5}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+.chip{padding:7px 12px;border-radius:20px;background:#fff;border:1px solid var(--line);font-size:13px;font-weight:600}
+.chip.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:3px 8px;border-radius:8px;background:#E8F1FA;color:var(--blue);margin:2px 3px 0 0}
+.tag.g{background:#E5F5EC;color:#1E7E58}.tag.p{background:#FCE8EE;color:#B02A55}
+.av{width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font-weight:800;font-size:17px;box-shadow:0 0 0 2px var(--gold)}
+label{display:block;font-size:13px;font-weight:700;margin:10px 0 4px;color:var(--mut)}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:#fff}
+textarea{min-height:70px;resize:vertical}
+.check{display:flex;gap:9px;align-items:flex-start;font-size:13px;margin:12px 0;font-weight:400;color:var(--ink)}
+.check input{width:20px;height:20px;flex:none;margin-top:1px}
+/* swipe */
+.stack{position:relative;height:430px;margin-bottom:12px}
+.pc{position:absolute;inset:0;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 8px 26px rgba(20,40,60,.18);border:3px solid var(--gold);touch-action:pan-y;user-select:none;transition:transform .25s}
+.pc .ph{height:56%;display:grid;place-items:center;font-size:84px;font-weight:800;color:#fff;font-family:Georgia,serif;position:relative}
+.pc .ph .dist{position:absolute;left:12px;bottom:10px;background:rgba(0,0,0,.45);color:#fff;font-size:12px;font-weight:700;padding:4px 9px;border-radius:9px;font-family:system-ui}
+.pc .bd{padding:12px 14px}
+.pc .bd h3{font-size:20px;font-family:Georgia,serif}
+.pc .bd p{font-size:13px;color:var(--mut);margin-top:6px}
+.stamp{position:absolute;top:22px;font-size:26px;font-weight:900;padding:4px 12px;border:4px solid;border-radius:10px;opacity:0;transform:rotate(-14deg);background:rgba(255,255,255,.85)}
+.stamp.l{left:18px;color:var(--green)}.stamp.n{right:18px;color:var(--red);transform:rotate(14deg)}
+.acts{display:flex;justify-content:center;gap:18px}
+.ab{width:60px;height:60px;border-radius:50%;background:#fff;box-shadow:0 4px 14px rgba(20,40,60,.18);font-size:26px;display:grid;place-items:center;border:2px solid var(--line)}
+.ab.big{width:70px;height:70px}
+.empty{text-align:center;padding:40px 16px;color:var(--mut)}
+/* nav */
+nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;border-top:3px solid var(--gold);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;padding:8px 2px 9px;color:#FBEFD6;font-size:11px;font-weight:700;opacity:.75;position:relative}
+nav button i{display:block;font-style:normal;font-size:21px;line-height:1.1}
+nav button.on{opacity:1;color:var(--gold2)}
+nav .dot{position:absolute;top:5px;right:calc(50% - 18px);background:var(--red);color:#fff;font-size:10px;min-width:17px;height:17px;border-radius:9px;display:grid;place-items:center}
+/* chat */
+.msgs{display:flex;flex-direction:column;gap:7px;padding:6px 0 80px}
+.m{max-width:80%;padding:9px 12px;border-radius:16px;font-size:14px;word-wrap:break-word}
+.m.me{align-self:flex-end;background:var(--blue);color:#fff;border-bottom-right-radius:4px}
+.m.them{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px}
+.send{position:fixed;left:0;right:0;bottom:62px;display:flex;gap:8px;padding:9px 12px;background:var(--bg);border-top:1px solid var(--line);max-width:560px;margin:0 auto;z-index:15}
+/* modal */
+.ov{position:fixed;inset:0;background:rgba(10,30,50,.6);z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:#fff;width:100%;max-width:560px;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));max-height:90vh;overflow:auto;border-top:4px solid var(--gold)}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:60;max-width:90vw;text-align:center}
+/* onboarding */
+.onb{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 20px;text-align:center;background:linear-gradient(180deg,#0F4C81,#0A345A)}
+.onb .frame{background:#fff;color:var(--ink);border-radius:22px;padding:22px 18px;width:100%;max-width:440px;text-align:left;border:4px solid var(--gold);box-shadow:0 0 0 6px #6B4423,0 14px 40px rgba(0,0,0,.4)}
+.onb h1{font-family:Georgia,serif;letter-spacing:.14em;color:#fff;font-size:24px;margin:14px 0 4px}
+.onb .lead{color:#D8E6F3;font-size:14px;margin-bottom:20px}
+.stage{display:flex;gap:12px;align-items:center}
+.stage .n{width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
+.stage.cur .n{background:var(--gold);color:var(--ink)}
+.bar{height:8px;border-radius:5px;background:#E8EEF4;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--green)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="lb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A9BDC"/><stop offset=".55" stop-color="#1F74B8"/><stop offset=".56" stop-color="#2E9E5B"/><stop offset="1" stop-color="#1E7E58"/></linearGradient><linearGradient id="lh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1F74B8"/><stop offset="1" stop-color="#2E9E5B"/></linearGradient><symbol id="logo" viewBox="0 0 120 120"><rect width="120" height="120" rx="26" fill="url(#lb)"/><path d="M0 68C28 58 48 76 70 68S104 56 120 62V92C120 107 107 120 92 120H28C13 120 0 107 0 92Z" fill="#2E9E5B"/><path d="M60 16C34 16 18 36 20 58c2 16 16 28 32 34l4 8h8l4-8c16-6 30-18 32-34 2-22-14-42-40-42z" fill="#fff"/><g stroke="#C9D6E2" stroke-width="2" fill="none" stroke-linecap="round"><path d="M60 94V22"/><path d="M60 94 44 25"/><path d="M60 94 76 25"/><path d="M60 94 31 34"/><path d="M60 94 89 34"/><path d="M60 94 23 50"/><path d="M60 94 97 50"/></g><path d="M60 84C42 70 34 62 34 51c0-9 7-15 15-15 5 0 9 3 11 7 2-4 6-7 11-7 8 0 15 6 15 15 0 11-8 19-26 33z" fill="url(#lh)" stroke="#fff" stroke-width="3.5"/><path d="M45 58H70" stroke="#F5B800" stroke-width="6" stroke-linecap="round"/><path d="M64 50l10 8-10 8" stroke="#F5B800" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+
+<div id="onb" class="onb hide"></div>
+
+<div id="app" class="hide">
+  <header class="top wood">
+    <svg><use href="#logo"/></svg>
+    <div class="brand"><b>XACOBEUS LOVE</b><small id="hdrsub"></small></div>
+    <button class="sos" id="sosBtn">SOS</button>
+  </header>
+  <main id="view"></main>
+  <div id="sendbar" class="send hide"><input id="msgIn" autocomplete="off"><button class="btn" id="msgSend">➤</button></div>
+  <nav class="wood" id="nav"></nav>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+"use strict";
+/* ========== TEXTOS (ES / EN) ========== */
+var L={
+es:{"tagline":"The Pilgrims App · Camino de Santiago","welcome":"Encuentra compañeros de Camino, cena con peregrinos, plazas en albergues y ayuda SOS.","start":"Empezar","f_name":"Tu nombre","f_birth":"Fecha de nacimiento","f_country":"País","f_langs":"Idiomas que hablas","f_camino":"Tu Camino","f_stage":"Etapa donde estás","f_modes":"¿Qué buscas?","f_bio":"Sobre ti (opcional)","f_pace":"Ritmo","f_emerg":"Contacto de emergencia (teléfono, opcional)","pace1":"Tranquilo","pace2":"Normal","pace3":"Rápido","terms":"Tengo 18 años o más y acepto las normas de respeto y seguridad de la comunidad.","create":"Crear mi perfil","err_name":"Escribe tu nombre.","err_age":"La app es solo para mayores de 18 años.","err_terms":"Debes aceptar las normas.","err_modes":"Elige al menos un modo.","walk":"Caminar","dine":"Cenar","date":"Citas +18","n_comp":"Compañeros","n_meet":"Quedadas","n_alb":"Albergues","n_chat":"Chats","n_me":"Perfil","comp_t":"Compañeros cerca","comp_s":"Desliza a la derecha si te apetece conocerle, a la izquierda para pasar.","demo":"Vista de prueba: los perfiles, albergues y menús son de ejemplo hasta que conectemos la base de datos.","none":"No hay más peregrinos en este modo por ahora. Vuelve más tarde o cambia de modo.","reset":"Volver a ver perfiles","match":"¡Coincidencia!","match_s":"Os habéis gustado. Saluda y quedad en el Camino.","say_hi":"Enviar mensaje","keep":"Seguir mirando","km":"km","stage_lbl":"Etapa","meet_t":"Quedadas","meet_s":"Caminar juntos, cenar, tomar algo al llegar.","new_meet":"+ Crear quedada","join":"Unirme","joined":"Apuntado ✓","people":"personas","m_title":"Título","m_type":"Tipo","m_place":"Lugar","m_when":"Fecha y hora","m_save":"Publicar quedada","m_cancel":"Cancelar","alb_t":"Albergues y menús","alb_s":"Plazas libres hoy, menú del peregrino y etapas.","t_alb":"Albergues","t_menu":"Menús","t_stage":"Etapas","free":"plazas libres","full":"Completo","book":"Reservar","per_night":"/noche","menu_lbl":"Menú del peregrino","stage_here":"Estoy aquí","stage_now":"Estás aquí","offline":"Las etapas funcionan sin conexión.","chat_t":"Chats","chat_none":"Aún no tienes conversaciones. Cuando coincidas con alguien aparecerá aquí.","write":"Escribe un mensaje…","report":"Denunciar","block":"Bloquear","blocked":"Usuario bloqueado. No volverá a verte.","reported":"Denuncia enviada. Gracias por cuidar la comunidad.","back":"‹ Volver","me_t":"Mi perfil","edit":"Guardar cambios","saved":"Guardado ✓","lang":"Idioma","logout":"Borrar mis datos de este móvil","logout_q":"¿Borrar tu perfil y chats de este móvil?","sos_t":"Emergencia","sos_s":"Si estás en peligro llama al 112. Funciona en toda Europa y es gratuito.","call112":"Llamar al 112","share_loc":"Compartir mi ubicación","call_contact":"Llamar a mi contacto","loc_wait":"Buscando tu ubicación…","loc_err":"No se pudo obtener la ubicación. Activa el GPS.","loc_ok":"Ubicación copiada para compartir:","close":"Cerrar","soon":"Disponible cuando conectemos con los albergues.","install":"Instalar app","safety":"Consejo: queda siempre en sitios públicos y avisa a alguien de tu ruta.","privacy":"Privacidad","rules":"Normas de la comunidad","login_t":"Entra con tu email","login_s":"Te enviaremos un enlace para entrar. Sin contraseñas.","email":"Tu email","send_link":"Enviarme el enlace","link_sent":"✅ Enlace enviado a {e}. Ábrelo desde este móvil para entrar (mira también en Spam).","err_email":"Escribe un email válido.","err_net":"No se pudo conectar. Inténtalo de nuevo.","sign_out":"Cerrar sesión","del_acc":"Borrar mi cuenta para siempre","del_q":"¿Seguro? Se borrarán tu perfil, coincidencias y mensajes. No se puede deshacer.","sample":"Ejemplo"},
+en:{"tagline":"The Pilgrims App · Way of St James","welcome":"Find Camino companions, dine with pilgrims, free albergue beds and SOS help.","start":"Start","f_name":"Your name","f_birth":"Date of birth","f_country":"Country","f_langs":"Languages you speak","f_camino":"Your Camino","f_stage":"Current stage","f_modes":"What are you looking for?","f_bio":"About you (optional)","f_pace":"Pace","f_emerg":"Emergency contact (phone, optional)","pace1":"Relaxed","pace2":"Normal","pace3":"Fast","terms":"I am 18 or older and accept the community's respect and safety rules.","create":"Create my profile","err_name":"Enter your name.","err_age":"This app is for adults 18+ only.","err_terms":"You must accept the rules.","err_modes":"Choose at least one mode.","walk":"Walk","dine":"Dine","date":"Dating 18+","n_comp":"Pilgrims","n_meet":"Meetups","n_alb":"Albergues","n_chat":"Chats","n_me":"Profile","comp_t":"Pilgrims nearby","comp_s":"Swipe right to connect, left to pass.","demo":"Preview: profiles, albergues and menus are sample data until the database is connected.","none":"No more pilgrims in this mode right now. Come back later or switch mode.","reset":"See profiles again","match":"It's a match!","match_s":"You like each other. Say hi and meet on the Camino.","say_hi":"Send message","keep":"Keep looking","km":"km","stage_lbl":"Stage","meet_t":"Meetups","meet_s":"Walk together, dinner, drinks on arrival.","new_meet":"+ Create meetup","join":"Join","joined":"Joined ✓","people":"people","m_title":"Title","m_type":"Type","m_place":"Place","m_when":"Date & time","m_save":"Publish meetup","m_cancel":"Cancel","alb_t":"Albergues & menus","alb_s":"Free beds today, pilgrim menus and stages.","t_alb":"Albergues","t_menu":"Menus","t_stage":"Stages","free":"beds free","full":"Full","book":"Book","per_night":"/night","menu_lbl":"Pilgrim menu","stage_here":"I'm here","stage_now":"You are here","offline":"Stages work offline.","chat_t":"Chats","chat_none":"No conversations yet. When you match with someone they'll appear here.","write":"Write a message…","report":"Report","block":"Block","blocked":"User blocked. They won't see you again.","reported":"Report sent. Thanks for keeping the community safe.","back":"‹ Back","me_t":"My profile","edit":"Save changes","saved":"Saved ✓","lang":"Language","logout":"Delete my data from this phone","logout_q":"Delete your profile and chats from this phone?","sos_t":"Emergency","sos_s":"If you are in danger call 112. It works across Europe and is free.","call112":"Call 112","share_loc":"Share my location","call_contact":"Call my contact","loc_wait":"Getting your location…","loc_err":"Couldn't get your location. Turn on GPS.","loc_ok":"Location ready to share:","close":"Close","soon":"Available once albergues are connected.","install":"Install app","safety":"Tip: always meet in public places and tell someone your route.","privacy":"Privacy","rules":"Community rules","login_t":"Sign in with your email","login_s":"We'll send you a sign-in link. No passwords.","email":"Your email","send_link":"Send me the link","link_sent":"✅ Link sent to {e}. Open it on this phone to sign in (check Spam too).","err_email":"Enter a valid email.","err_net":"Couldn't connect. Please try again.","sign_out":"Sign out","del_acc":"Delete my account forever","del_q":"Are you sure? Your profile, matches and messages will be deleted. This can't be undone.","sample":"Sample"},
+pt:{"tagline":"The Pilgrims App · Caminho de Santiago","welcome":"Encontre companheiros de Caminho, jante com peregrinos, vagas em albergues e ajuda SOS.","start":"Começar","f_name":"O seu nome","f_birth":"Data de nascimento","f_country":"País","f_langs":"Idiomas que fala","f_camino":"O seu Caminho","f_stage":"Etapa onde está","f_modes":"O que procura?","f_bio":"Sobre si (opcional)","f_pace":"Ritmo","f_emerg":"Contacto de emergência (telefone, opcional)","pace1":"Tranquilo","pace2":"Normal","pace3":"Rápido","terms":"Tenho 18 anos ou mais e aceito as normas de respeito e segurança da comunidade.","create":"Criar o meu perfil","err_name":"Escreva o seu nome.","err_age":"A app é só para maiores de 18 anos.","err_terms":"Tem de aceitar as normas.","err_modes":"Escolha pelo menos um modo.","walk":"Caminhar","dine":"Jantar","date":"Namoro 18+","n_comp":"Companheiros","n_meet":"Encontros","n_alb":"Albergues","n_chat":"Chats","n_me":"Perfil","comp_t":"Companheiros perto","comp_s":"Deslize para a direita para conhecer, para a esquerda para passar.","demo":"Pré-visualização: perfis, albergues e menus são exemplos até ligarmos a base de dados.","none":"Não há mais peregrinos neste modo por agora. Volte mais tarde ou mude de modo.","reset":"Ver perfis outra vez","match":"É um match!","match_s":"Gostaram um do outro. Diga olá e combinem no Caminho.","say_hi":"Enviar mensagem","keep":"Continuar a ver","km":"km","stage_lbl":"Etapa","meet_t":"Encontros","meet_s":"Caminhar juntos, jantar, beber algo à chegada.","new_meet":"+ Criar encontro","join":"Juntar-me","joined":"Inscrito ✓","people":"pessoas","m_title":"Título","m_type":"Tipo","m_place":"Local","m_when":"Data e hora","m_save":"Publicar encontro","m_cancel":"Cancelar","alb_t":"Albergues e menus","alb_s":"Vagas livres hoje, menu do peregrino e etapas.","t_alb":"Albergues","t_menu":"Menus","t_stage":"Etapas","free":"vagas livres","full":"Completo","book":"Reservar","per_night":"/noite","menu_lbl":"Menu do peregrino","stage_here":"Estou aqui","stage_now":"Está aqui","offline":"As etapas funcionam sem ligação.","chat_t":"Chats","chat_none":"Ainda não tem conversas. Quando fizer match aparecerão aqui.","write":"Escreva uma mensagem…","report":"Denunciar","block":"Bloquear","blocked":"Utilizador bloqueado. Não voltará a vê-lo.","reported":"Denúncia enviada. Obrigado por cuidar da comunidade.","back":"‹ Voltar","me_t":"O meu perfil","edit":"Guardar alterações","saved":"Guardado ✓","lang":"Idioma","logout":"Apagar os meus dados deste telemóvel","logout_q":"Apagar o seu perfil e chats deste telemóvel?","sos_t":"Emergência","sos_s":"Se estiver em perigo ligue 112. Funciona em toda a Europa e é gratuito.","call112":"Ligar 112","share_loc":"Partilhar a minha localização","call_contact":"Ligar ao meu contacto","loc_wait":"A procurar a sua localização…","loc_err":"Não foi possível obter a localização. Ative o GPS.","loc_ok":"Localização pronta para partilhar:","close":"Fechar","soon":"Disponível quando ligarmos os albergues.","install":"Instalar app","safety":"Dica: encontre-se sempre em locais públicos e avise alguém da sua rota.","privacy":"Privacidade","rules":"Normas da comunidade","login_t":"Entre com o seu email","login_s":"Enviamos-lhe um link para entrar. Sem palavras-passe.","email":"O seu email","send_link":"Enviar-me o link","link_sent":"✅ Link enviado para {e}. Abra-o neste telemóvel para entrar (veja também o Spam).","err_email":"Escreva um email válido.","err_net":"Não foi possível ligar. Tente novamente.","sign_out":"Terminar sessão","del_acc":"Apagar a minha conta para sempre","del_q":"Tem a certeza? O seu perfil, matches e mensagens serão apagados. Não pode ser desfeito.","sample":"Exemplo"},
+fr:{"tagline":"The Pilgrims App · Chemin de Compostelle","welcome":"Trouvez des compagnons de Chemin, dînez avec des pèlerins, des lits libres en gîte et une aide SOS.","start":"Commencer","f_name":"Votre prénom","f_birth":"Date de naissance","f_country":"Pays","f_langs":"Langues parlées","f_camino":"Votre Chemin","f_stage":"Étape actuelle","f_modes":"Que cherchez-vous ?","f_bio":"À propos de vous (facultatif)","f_pace":"Rythme","f_emerg":"Contact d'urgence (téléphone, facultatif)","pace1":"Tranquille","pace2":"Normal","pace3":"Rapide","terms":"J'ai 18 ans ou plus et j'accepte les règles de respect et de sécurité de la communauté.","create":"Créer mon profil","err_name":"Écrivez votre prénom.","err_age":"L'app est réservée aux plus de 18 ans.","err_terms":"Vous devez accepter les règles.","err_modes":"Choisissez au moins un mode.","walk":"Marcher","dine":"Dîner","date":"Rencontres 18+","n_comp":"Pèlerins","n_meet":"Sorties","n_alb":"Gîtes","n_chat":"Chats","n_me":"Profil","comp_t":"Pèlerins à proximité","comp_s":"Glissez à droite pour faire connaissance, à gauche pour passer.","demo":"Aperçu : profils, gîtes et menus sont des exemples jusqu'à la connexion de la base de données.","none":"Plus de pèlerins dans ce mode pour l'instant. Revenez plus tard ou changez de mode.","reset":"Revoir les profils","match":"C'est un match !","match_s":"Vous vous plaisez. Dites bonjour et retrouvez-vous sur le Chemin.","say_hi":"Envoyer un message","keep":"Continuer","km":"km","stage_lbl":"Étape","meet_t":"Sorties","meet_s":"Marcher ensemble, dîner, boire un verre à l'arrivée.","new_meet":"+ Créer une sortie","join":"Rejoindre","joined":"Inscrit ✓","people":"personnes","m_title":"Titre","m_type":"Type","m_place":"Lieu","m_when":"Date et heure","m_save":"Publier la sortie","m_cancel":"Annuler","alb_t":"Gîtes et menus","alb_s":"Lits libres aujourd'hui, menu du pèlerin et étapes.","t_alb":"Gîtes","t_menu":"Menus","t_stage":"Étapes","free":"lits libres","full":"Complet","book":"Réserver","per_night":"/nuit","menu_lbl":"Menu du pèlerin","stage_here":"Je suis ici","stage_now":"Vous êtes ici","offline":"Les étapes fonctionnent hors ligne.","chat_t":"Chats","chat_none":"Pas encore de conversations. Vos matchs apparaîtront ici.","write":"Écrivez un message…","report":"Signaler","block":"Bloquer","blocked":"Utilisateur bloqué. Il ne vous verra plus.","reported":"Signalement envoyé. Merci de protéger la communauté.","back":"‹ Retour","me_t":"Mon profil","edit":"Enregistrer","saved":"Enregistré ✓","lang":"Langue","logout":"Effacer mes données de ce téléphone","logout_q":"Effacer votre profil et vos chats de ce téléphone ?","sos_t":"Urgence","sos_s":"En cas de danger, appelez le 112. Il fonctionne dans toute l'Europe et il est gratuit.","call112":"Appeler le 112","share_loc":"Partager ma position","call_contact":"Appeler mon contact","loc_wait":"Recherche de votre position…","loc_err":"Position introuvable. Activez le GPS.","loc_ok":"Position prête à partager :","close":"Fermer","soon":"Disponible dès que les gîtes seront connectés.","install":"Installer l'app","safety":"Conseil : retrouvez-vous toujours dans des lieux publics et prévenez quelqu'un de votre itinéraire.","privacy":"Confidentialité","rules":"Règles de la communauté","login_t":"Connectez-vous avec votre email","login_s":"Nous vous envoyons un lien de connexion. Sans mot de passe.","email":"Votre email","send_link":"M'envoyer le lien","link_sent":"✅ Lien envoyé à {e}. Ouvrez-le sur ce téléphone pour vous connecter (vérifiez aussi les spams).","err_email":"Saisissez un email valide.","err_net":"Connexion impossible. Réessayez.","sign_out":"Se déconnecter","del_acc":"Supprimer mon compte définitivement","del_q":"Vous êtes sûr ? Votre profil, vos matchs et vos messages seront supprimés. Action irréversible.","sample":"Exemple"},
+de:{"tagline":"The Pilgrims App · Jakobsweg","welcome":"Finde Wegbegleiter, iss mit Pilgern zu Abend, freie Herbergsbetten und SOS-Hilfe.","start":"Los geht's","f_name":"Dein Name","f_birth":"Geburtsdatum","f_country":"Land","f_langs":"Sprachen, die du sprichst","f_camino":"Dein Camino","f_stage":"Aktuelle Etappe","f_modes":"Was suchst du?","f_bio":"Über dich (optional)","f_pace":"Tempo","f_emerg":"Notfallkontakt (Telefon, optional)","pace1":"Gemütlich","pace2":"Normal","pace3":"Schnell","terms":"Ich bin mindestens 18 Jahre alt und akzeptiere die Regeln für Respekt und Sicherheit der Community.","create":"Profil erstellen","err_name":"Gib deinen Namen ein.","err_age":"Die App ist nur für Erwachsene ab 18.","err_terms":"Du musst die Regeln akzeptieren.","err_modes":"Wähle mindestens einen Modus.","walk":"Wandern","dine":"Essen","date":"Dating 18+","n_comp":"Pilger","n_meet":"Treffen","n_alb":"Herbergen","n_chat":"Chats","n_me":"Profil","comp_t":"Pilger in der Nähe","comp_s":"Nach rechts wischen zum Kennenlernen, nach links zum Überspringen.","demo":"Vorschau: Profile, Herbergen und Menüs sind Beispiele, bis die Datenbank verbunden ist.","none":"Gerade keine weiteren Pilger in diesem Modus. Schau später wieder vorbei oder wechsle den Modus.","reset":"Profile erneut ansehen","match":"Es ist ein Match!","match_s":"Ihr mögt euch. Sag Hallo und trefft euch auf dem Camino.","say_hi":"Nachricht senden","keep":"Weiter ansehen","km":"km","stage_lbl":"Etappe","meet_t":"Treffen","meet_s":"Gemeinsam wandern, essen, bei Ankunft etwas trinken.","new_meet":"+ Treffen erstellen","join":"Mitmachen","joined":"Dabei ✓","people":"Personen","m_title":"Titel","m_type":"Art","m_place":"Ort","m_when":"Datum und Uhrzeit","m_save":"Treffen veröffentlichen","m_cancel":"Abbrechen","alb_t":"Herbergen und Menüs","alb_s":"Freie Betten heute, Pilgermenü und Etappen.","t_alb":"Herbergen","t_menu":"Menüs","t_stage":"Etappen","free":"Betten frei","full":"Voll","book":"Reservieren","per_night":"/Nacht","menu_lbl":"Pilgermenü","stage_here":"Ich bin hier","stage_now":"Du bist hier","offline":"Etappen funktionieren offline.","chat_t":"Chats","chat_none":"Noch keine Unterhaltungen. Deine Matches erscheinen hier.","write":"Nachricht schreiben…","report":"Melden","block":"Blockieren","blocked":"Nutzer blockiert. Er sieht dich nicht mehr.","reported":"Meldung gesendet. Danke, dass du die Community schützt.","back":"‹ Zurück","me_t":"Mein Profil","edit":"Änderungen speichern","saved":"Gespeichert ✓","lang":"Sprache","logout":"Meine Daten von diesem Handy löschen","logout_q":"Profil und Chats von diesem Handy löschen?","sos_t":"Notfall","sos_s":"Wenn du in Gefahr bist, ruf 112 an. Die Nummer funktioniert in ganz Europa und ist kostenlos.","call112":"112 anrufen","share_loc":"Meinen Standort teilen","call_contact":"Meinen Kontakt anrufen","loc_wait":"Standort wird gesucht…","loc_err":"Standort nicht verfügbar. Schalte GPS ein.","loc_ok":"Standort bereit zum Teilen:","close":"Schließen","soon":"Verfügbar, sobald die Herbergen verbunden sind.","install":"App installieren","safety":"Tipp: Triff dich immer an öffentlichen Orten und sag jemandem Bescheid, wo du unterwegs bist.","privacy":"Datenschutz","rules":"Community-Regeln","login_t":"Mit E-Mail anmelden","login_s":"Wir schicken dir einen Anmeldelink. Ohne Passwort.","email":"Deine E-Mail","send_link":"Link senden","link_sent":"✅ Link an {e} gesendet. Öffne ihn auf diesem Handy, um dich anzumelden (schau auch im Spam nach).","err_email":"Gib eine gültige E-Mail ein.","err_net":"Keine Verbindung. Bitte erneut versuchen.","sign_out":"Abmelden","del_acc":"Mein Konto endgültig löschen","del_q":"Sicher? Profil, Matches und Nachrichten werden gelöscht. Das kann nicht rückgängig gemacht werden.","sample":"Beispiel"},
+it:{"tagline":"The Pilgrims App · Cammino di Santiago","welcome":"Trova compagni di Cammino, cena con i pellegrini, posti liberi negli ostelli e aiuto SOS.","start":"Inizia","f_name":"Il tuo nome","f_birth":"Data di nascita","f_country":"Paese","f_langs":"Lingue che parli","f_camino":"Il tuo Cammino","f_stage":"Tappa attuale","f_modes":"Cosa cerchi?","f_bio":"Su di te (facoltativo)","f_pace":"Ritmo","f_emerg":"Contatto di emergenza (telefono, facoltativo)","pace1":"Tranquillo","pace2":"Normale","pace3":"Veloce","terms":"Ho almeno 18 anni e accetto le regole di rispetto e sicurezza della comunità.","create":"Crea il mio profilo","err_name":"Scrivi il tuo nome.","err_age":"L'app è solo per maggiori di 18 anni.","err_terms":"Devi accettare le regole.","err_modes":"Scegli almeno una modalità.","walk":"Camminare","dine":"Cenare","date":"Incontri 18+","n_comp":"Compagni","n_meet":"Ritrovi","n_alb":"Ostelli","n_chat":"Chat","n_me":"Profilo","comp_t":"Compagni vicini","comp_s":"Scorri a destra per conoscere, a sinistra per passare.","demo":"Anteprima: profili, ostelli e menù sono esempi finché non colleghiamo il database.","none":"Per ora non ci sono altri pellegrini in questa modalità. Torna più tardi o cambia modalità.","reset":"Rivedi i profili","match":"È un match!","match_s":"Vi piacete. Saluta e incontratevi sul Cammino.","say_hi":"Invia messaggio","keep":"Continua a guardare","km":"km","stage_lbl":"Tappa","meet_t":"Ritrovi","meet_s":"Camminare insieme, cenare, bere qualcosa all'arrivo.","new_meet":"+ Crea ritrovo","join":"Partecipa","joined":"Iscritto ✓","people":"persone","m_title":"Titolo","m_type":"Tipo","m_place":"Luogo","m_when":"Data e ora","m_save":"Pubblica ritrovo","m_cancel":"Annulla","alb_t":"Ostelli e menù","alb_s":"Posti liberi oggi, menù del pellegrino e tappe.","t_alb":"Ostelli","t_menu":"Menù","t_stage":"Tappe","free":"posti liberi","full":"Completo","book":"Prenota","per_night":"/notte","menu_lbl":"Menù del pellegrino","stage_here":"Sono qui","stage_now":"Sei qui","offline":"Le tappe funzionano offline.","chat_t":"Chat","chat_none":"Ancora nessuna conversazione. I tuoi match appariranno qui.","write":"Scrivi un messaggio…","report":"Segnala","block":"Blocca","blocked":"Utente bloccato. Non ti vedrà più.","reported":"Segnalazione inviata. Grazie per proteggere la comunità.","back":"‹ Indietro","me_t":"Il mio profilo","edit":"Salva modifiche","saved":"Salvato ✓","lang":"Lingua","logout":"Cancella i miei dati da questo telefono","logout_q":"Cancellare profilo e chat da questo telefono?","sos_t":"Emergenza","sos_s":"Se sei in pericolo chiama il 112. Funziona in tutta Europa ed è gratuito.","call112":"Chiama il 112","share_loc":"Condividi la mia posizione","call_contact":"Chiama il mio contatto","loc_wait":"Ricerca della posizione…","loc_err":"Impossibile ottenere la posizione. Attiva il GPS.","loc_ok":"Posizione pronta da condividere:","close":"Chiudi","soon":"Disponibile quando collegheremo gli ostelli.","install":"Installa app","safety":"Consiglio: incontratevi sempre in luoghi pubblici e avvisa qualcuno del tuo percorso.","privacy":"Privacy","rules":"Regole della comunità","login_t":"Accedi con la tua email","login_s":"Ti inviamo un link per accedere. Senza password.","email":"La tua email","send_link":"Inviami il link","link_sent":"✅ Link inviato a {e}. Aprilo su questo telefono per accedere (controlla anche lo spam).","err_email":"Scrivi un'email valida.","err_net":"Impossibile connettersi. Riprova.","sign_out":"Esci","del_acc":"Elimina il mio account per sempre","del_q":"Sei sicuro? Profilo, match e messaggi verranno eliminati. Non si può annullare.","sample":"Esempio"},
+ja:{"tagline":"The Pilgrims App · サンティアゴ巡礼路","welcome":"巡礼仲間探し、巡礼者との夕食、アルベルゲの空きベッド、SOS支援。","start":"はじめる","f_name":"お名前","f_birth":"生年月日","f_country":"国","f_langs":"話せる言語","f_camino":"あなたの巡礼路","f_stage":"現在のステージ","f_modes":"何を探していますか？","f_bio":"自己紹介（任意）","f_pace":"ペース","f_emerg":"緊急連絡先（電話・任意）","pace1":"ゆっくり","pace2":"ふつう","pace3":"速い","terms":"18歳以上であり、コミュニティの尊重と安全のルールに同意します。","create":"プロフィールを作成","err_name":"お名前を入力してください。","err_age":"このアプリは18歳以上専用です。","err_terms":"ルールに同意してください。","err_modes":"モードを1つ以上選んでください。","walk":"歩く","dine":"食事","date":"デート 18+","n_comp":"仲間","n_meet":"集まり","n_alb":"アルベルゲ","n_chat":"チャット","n_me":"プロフィール","comp_t":"近くの巡礼者","comp_s":"知り合いたい人は右へ、パスは左へスワイプ。","demo":"プレビュー：データベース接続までプロフィール・宿・メニューはサンプルです。","none":"このモードの巡礼者は今はいません。後でまた見るかモードを変えてください。","reset":"もう一度見る","match":"マッチしました！","match_s":"お互いに「いいね」しました。挨拶して巡礼路で会いましょう。","say_hi":"メッセージを送る","keep":"続けて見る","km":"km","stage_lbl":"ステージ","meet_t":"集まり","meet_s":"一緒に歩く、夕食、到着後に一杯。","new_meet":"+ 集まりを作る","join":"参加","joined":"参加中 ✓","people":"人","m_title":"タイトル","m_type":"種類","m_place":"場所","m_when":"日時","m_save":"集まりを公開","m_cancel":"キャンセル","alb_t":"アルベルゲとメニュー","alb_s":"本日の空きベッド、巡礼者メニュー、ステージ。","t_alb":"アルベルゲ","t_menu":"メニュー","t_stage":"ステージ","free":"空きベッド","full":"満室","book":"予約","per_night":"/泊","menu_lbl":"巡礼者メニュー","stage_here":"ここにいる","stage_now":"現在地","offline":"ステージはオフラインでも使えます。","chat_t":"チャット","chat_none":"まだ会話はありません。マッチするとここに表示されます。","write":"メッセージを入力…","report":"通報","block":"ブロック","blocked":"ブロックしました。相手からあなたは見えなくなります。","reported":"通報を送信しました。コミュニティを守ってくれてありがとう。","back":"‹ 戻る","me_t":"マイプロフィール","edit":"変更を保存","saved":"保存しました ✓","lang":"言語","logout":"この端末からデータを削除","logout_q":"この端末からプロフィールとチャットを削除しますか？","sos_t":"緊急","sos_s":"危険な場合は112に電話してください。ヨーロッパ全域で無料で使えます。","call112":"112に電話","share_loc":"現在地を共有","call_contact":"緊急連絡先に電話","loc_wait":"現在地を取得中…","loc_err":"現在地を取得できません。GPSをオンにしてください。","loc_ok":"共有できる現在地：","close":"閉じる","soon":"アルベルゲ接続後に利用できます。","install":"アプリをインストール","safety":"ヒント：必ず人目のある場所で会い、誰かにルートを伝えましょう。","privacy":"プライバシー","rules":"コミュニティルール","login_t":"メールでログイン","login_s":"ログイン用のリンクをお送りします。パスワードは不要です。","email":"メールアドレス","send_link":"リンクを送る","link_sent":"✅ {e} にリンクを送りました。この端末で開いてログインしてください（迷惑メールもご確認ください）。","err_email":"正しいメールアドレスを入力してください。","err_net":"接続できませんでした。もう一度お試しください。","sign_out":"ログアウト","del_acc":"アカウントを完全に削除","del_q":"本当によろしいですか？プロフィール、マッチ、メッセージが削除され、元に戻せません。","sample":"サンプル"},
+ko:{"tagline":"The Pilgrims App · 산티아고 순례길","welcome":"순례길 동행 찾기, 순례자와 저녁 식사, 알베르게 빈 침대, SOS 도움.","start":"시작하기","f_name":"이름","f_birth":"생년월일","f_country":"국가","f_langs":"사용 언어","f_camino":"나의 순례길","f_stage":"현재 구간","f_modes":"무엇을 찾나요?","f_bio":"자기소개 (선택)","f_pace":"속도","f_emerg":"비상 연락처 (전화, 선택)","pace1":"여유롭게","pace2":"보통","pace3":"빠르게","terms":"만 18세 이상이며 커뮤니티의 존중과 안전 규칙에 동의합니다.","create":"프로필 만들기","err_name":"이름을 입력하세요.","err_age":"이 앱은 18세 이상만 이용할 수 있습니다.","err_terms":"규칙에 동의해야 합니다.","err_modes":"모드를 하나 이상 선택하세요.","walk":"걷기","dine":"식사","date":"데이트 18+","n_comp":"동행","n_meet":"모임","n_alb":"알베르게","n_chat":"채팅","n_me":"프로필","comp_t":"근처 순례자","comp_s":"알고 싶으면 오른쪽, 넘기려면 왼쪽으로 스와이프하세요.","demo":"미리보기: 데이터베이스 연결 전까지 프로필, 숙소, 메뉴는 예시입니다.","none":"지금은 이 모드에 순례자가 더 없습니다. 나중에 다시 보거나 모드를 바꾸세요.","reset":"프로필 다시 보기","match":"매치되었어요!","match_s":"서로 마음에 들어 했어요. 인사하고 순례길에서 만나세요.","say_hi":"메시지 보내기","keep":"계속 보기","km":"km","stage_lbl":"구간","meet_t":"모임","meet_s":"함께 걷기, 저녁 식사, 도착 후 한잔.","new_meet":"+ 모임 만들기","join":"참여","joined":"참여함 ✓","people":"명","m_title":"제목","m_type":"종류","m_place":"장소","m_when":"날짜와 시간","m_save":"모임 게시","m_cancel":"취소","alb_t":"알베르게와 메뉴","alb_s":"오늘 빈 침대, 순례자 메뉴, 구간.","t_alb":"알베르게","t_menu":"메뉴","t_stage":"구간","free":"빈 침대","full":"만실","book":"예약","per_night":"/박","menu_lbl":"순례자 메뉴","stage_here":"여기 있어요","stage_now":"현재 위치","offline":"구간 정보는 오프라인에서도 작동합니다.","chat_t":"채팅","chat_none":"아직 대화가 없습니다. 매치되면 여기에 표시됩니다.","write":"메시지 입력…","report":"신고","block":"차단","blocked":"사용자를 차단했습니다. 더 이상 당신을 볼 수 없습니다.","reported":"신고가 접수되었습니다. 커뮤니티를 지켜 주셔서 감사합니다.","back":"‹ 뒤로","me_t":"내 프로필","edit":"변경 사항 저장","saved":"저장됨 ✓","lang":"언어","logout":"이 휴대폰에서 내 데이터 삭제","logout_q":"이 휴대폰에서 프로필과 채팅을 삭제할까요?","sos_t":"긴급","sos_s":"위험하면 112에 전화하세요. 유럽 전역에서 무료로 작동합니다.","call112":"112에 전화","share_loc":"내 위치 공유","call_contact":"비상 연락처에 전화","loc_wait":"위치를 찾는 중…","loc_err":"위치를 가져올 수 없습니다. GPS를 켜세요.","loc_ok":"공유할 위치:","close":"닫기","soon":"알베르게 연결 후 이용 가능합니다.","install":"앱 설치","safety":"팁: 항상 공공장소에서 만나고 누군가에게 경로를 알려 주세요.","privacy":"개인정보","rules":"커뮤니티 규칙","login_t":"이메일로 로그인","login_s":"로그인 링크를 보내 드립니다. 비밀번호는 필요 없어요.","email":"이메일","send_link":"링크 받기","link_sent":"✅ {e}(으)로 링크를 보냈어요. 이 휴대폰에서 열어 로그인하세요 (스팸함도 확인하세요).","err_email":"올바른 이메일을 입력하세요.","err_net":"연결할 수 없습니다. 다시 시도하세요.","sign_out":"로그아웃","del_acc":"내 계정 영구 삭제","del_q":"정말 삭제할까요? 프로필, 매치, 메시지가 삭제되며 되돌릴 수 없습니다.","sample":"예시"},
+zh:{"tagline":"The Pilgrims App · 圣地亚哥朝圣之路","welcome":"寻找朝圣同伴、与朝圣者共进晚餐、查看庇护所空床位并获得SOS帮助。","start":"开始","f_name":"你的名字","f_birth":"出生日期","f_country":"国家","f_langs":"会说的语言","f_camino":"你的朝圣之路","f_stage":"当前路段","f_modes":"你在寻找什么？","f_bio":"关于你（可选）","f_pace":"步速","f_emerg":"紧急联系人（电话，可选）","pace1":"悠闲","pace2":"正常","pace3":"快速","terms":"我已年满18岁，并接受社区的尊重与安全规则。","create":"创建我的资料","err_name":"请输入你的名字。","err_age":"本应用仅限18岁以上成年人使用。","err_terms":"你必须接受规则。","err_modes":"请至少选择一种模式。","walk":"同行","dine":"晚餐","date":"约会 18+","n_comp":"同伴","n_meet":"聚会","n_alb":"庇护所","n_chat":"聊天","n_me":"我的","comp_t":"附近的朝圣者","comp_s":"向右滑想认识，向左滑跳过。","demo":"预览：连接数据库前，资料、庇护所和菜单均为示例。","none":"此模式下暂时没有更多朝圣者。稍后再来或切换模式。","reset":"重新查看资料","match":"配对成功！","match_s":"你们互相喜欢。打个招呼，在朝圣路上见面吧。","say_hi":"发送消息","keep":"继续浏览","km":"公里","stage_lbl":"路段","meet_t":"聚会","meet_s":"一起走路、吃晚餐、到达后喝一杯。","new_meet":"+ 创建聚会","join":"加入","joined":"已加入 ✓","people":"人","m_title":"标题","m_type":"类型","m_place":"地点","m_when":"日期和时间","m_save":"发布聚会","m_cancel":"取消","alb_t":"庇护所和菜单","alb_s":"今日空床位、朝圣者套餐和路段。","t_alb":"庇护所","t_menu":"菜单","t_stage":"路段","free":"个空床位","full":"已满","book":"预订","per_night":"/晚","menu_lbl":"朝圣者套餐","stage_here":"我在这里","stage_now":"你在这里","offline":"路段信息可离线使用。","chat_t":"聊天","chat_none":"还没有对话。配对成功后会显示在这里。","write":"输入消息…","report":"举报","block":"屏蔽","blocked":"已屏蔽该用户，对方将无法再看到你。","reported":"举报已发送。感谢你守护社区。","back":"‹ 返回","me_t":"我的资料","edit":"保存更改","saved":"已保存 ✓","lang":"语言","logout":"从此手机删除我的数据","logout_q":"从此手机删除你的资料和聊天记录？","sos_t":"紧急情况","sos_s":"如遇危险请拨打112。全欧洲通用且免费。","call112":"拨打112","share_loc":"分享我的位置","call_contact":"呼叫我的联系人","loc_wait":"正在获取位置…","loc_err":"无法获取位置，请打开GPS。","loc_ok":"可分享的位置：","close":"关闭","soon":"连接庇护所后即可使用。","install":"安装应用","safety":"提示：务必在公共场所见面，并告诉他人你的路线。","privacy":"隐私","rules":"社区规则","login_t":"使用邮箱登录","login_s":"我们会发送登录链接给你，无需密码。","email":"你的邮箱","send_link":"发送链接","link_sent":"✅ 链接已发送至 {e}。请在此手机上打开以登录（也请查看垃圾邮件）。","err_email":"请输入有效的邮箱。","err_net":"无法连接，请重试。","sign_out":"退出登录","del_acc":"永久删除我的账户","del_q":"确定吗？你的资料、配对和消息将被删除，且无法恢复。","sample":"示例"}
+};
+var LANGS=[["es","Español"],["en","English"],["pt","Português"],["fr","Français"],["de","Deutsch"],["it","Italiano"],["ja","日本語"],["ko","한국어"],["zh","中文"]];
+/* ========== DATOS DE EJEMPLO ========== */
+var STAGES=[
+{id:1,a:"Sarria",b:"Portomarín",km:22},
+{id:2,a:"Portomarín",b:"Palas de Rei",km:25},
+{id:3,a:"Palas de Rei",b:"Arzúa",km:29},
+{id:4,a:"Arzúa",b:"O Pedrouzo",km:19},
+{id:5,a:"O Pedrouzo",b:"Santiago de Compostela",km:20}];
+var CAMINOS=["Camino Francés","Camino Portugués","Portugués por la Costa","Camino del Norte","Camino Primitivo","Camino Inglés","Vía de la Plata","Camino de Invierno","Camino Sanabrés","Fisterra – Muxía","Ruta del Mar de Arousa"];
+var CAMINOS_T={"es":["Camino Francés","Camino Portugués","Portugués por la Costa","Camino del Norte","Camino Primitivo","Camino Inglés","Vía de la Plata","Camino de Invierno","Camino Sanabrés","Fisterra – Muxía","Ruta del Mar de Arousa"],"en":["French Way","Portuguese Way","Portuguese Coastal Way","Northern Way","Primitive Way","English Way","Vía de la Plata","Winter Way","Sanabrés Way","Fisterra – Muxía","Sea of Arousa Route"],"pt":["Caminho Francês","Caminho Português","Caminho Português da Costa","Caminho do Norte","Caminho Primitivo","Caminho Inglês","Via da Prata","Caminho de Inverno","Caminho Sanabrês","Fisterra – Muxía","Rota do Mar de Arousa"],"fr":["Chemin Français","Chemin Portugais","Chemin Portugais de la Côte","Chemin du Nord","Chemin Primitif","Chemin Anglais","Via de la Plata","Chemin d'Hiver","Chemin Sanabrés","Fisterra – Muxía","Route de la Mer d'Arousa"],"de":["Camino Francés","Portugiesischer Weg","Portugiesischer Küstenweg","Küstenweg (Camino del Norte)","Camino Primitivo","Englischer Weg","Vía de la Plata","Winterweg","Camino Sanabrés","Fisterra – Muxía","Meeresroute von Arousa"],"it":["Cammino Francese","Cammino Portoghese","Cammino Portoghese della Costa","Cammino del Nord","Cammino Primitivo","Cammino Inglese","Via de la Plata","Cammino d'Inverno","Cammino Sanabrese","Fisterra – Muxía","Rotta del Mare di Arousa"],"ja":["フランス人の道","ポルトガルの道","ポルトガルの道（海岸ルート）","北の道","プリミティボの道","イギリス人の道","銀の道","冬の道","サナブレスの道","フィステーラ〜ムシア","アロウサ海の道"],"ko":["프랑스 길","포르투갈 길","포르투갈 해안길","북쪽 길","프리미티보 길","영국 길","은의 길","겨울 길","사나브레스 길","피스테라–무시아","아로우사 바다 길"],"zh":["法国之路","葡萄牙之路","葡萄牙海岸之路","北方之路","原始之路","英国之路","白银之路","冬季之路","萨纳布雷斯之路","菲斯特拉–穆希亚","阿罗萨海之路"]};
+function camName(c){var i=CAMINOS.indexOf(c);if(i<0){var o={"Francés":0,"Portugués":1,"Portugués de la Costa":2,"del Norte":3,"Primitivo":4,"Inglés":5,"Vía de la Plata":6};i=o[c]==null?-1:o[c]}return i<0?c:(CAMINOS_T[S.lang]||CAMINOS_T.en)[i]}
+var COLORS=["#1F74B8","#2E9E5B","#B5651D","#7B4FA0","#C0392B","#16A085","#D4A63A","#34495E"];
+var PEOPLE=[{"id":"p1","n":"Lucía","age":29,"c":"🇪🇸","langs":"ES · EN","st":2,"km":1.2,"modes":["walk","dine","date"],"pace":2,"bio":{"es":"Enfermera de Valencia. Madrugo y me encantan las tortillas de los bares del Camino.","en":"Nurse from Valencia. Early riser, loves Camino tortillas.","pt":"Enfermeira de Valência. Acordo cedo e adoro as tortilhas dos bares do Caminho.","fr":"Infirmière de Valence. Lève-tôt, fan des tortillas des bars du Chemin.","de":"Krankenschwester aus Valencia. Frühaufsteherin, liebe die Tortillas in den Bars am Camino.","it":"Infermiera di Valencia. Mi alzo presto e adoro le tortillas dei bar del Cammino.","ja":"バレンシア出身の看護師。早起きで、巡礼路のバルのトルティーヤが大好き。","ko":"발렌시아 출신 간호사. 아침형 인간이고 순례길 바의 토르티야를 좋아해요.","zh":"来自瓦伦西亚的护士。早起型，最爱朝圣路上酒吧的西班牙土豆饼。"}},{"id":"p2","n":"Tom","age":34,"c":"🇬🇧","langs":"EN · ES","st":2,"km":0.6,"modes":["walk","dine"],"pace":3,"bio":{"es":"Primer Camino. Busco grupo para salir a las 7:00 hacia Palas.","en":"First Camino. Looking for a group leaving at 7:00 to Palas.","pt":"Primeiro Caminho. Procuro grupo para sair às 7:00 rumo a Palas.","fr":"Premier Chemin. Je cherche un groupe pour partir à 7h vers Palas.","de":"Erster Camino. Suche eine Gruppe für den Start um 7:00 nach Palas.","it":"Primo Cammino. Cerco un gruppo per partire alle 7:00 verso Palas.","ja":"初めての巡礼。7時にパラスへ出発する仲間を探しています。","ko":"첫 순례길이에요. 7시에 팔라스로 출발할 그룹을 찾아요.","zh":"第一次走朝圣之路。想找7点出发去帕拉斯的同伴。"}},{"id":"p3","n":"Mariana","age":41,"c":"🇧🇷","langs":"PT · ES","st":3,"km":3.4,"modes":["dine","date"],"pace":1,"bio":{"es":"Fotógrafa. Cena tranquila y buena conversación.","en":"Photographer. Quiet dinners and good conversation.","pt":"Fotógrafa. Jantares tranquilos e boa conversa.","fr":"Photographe. Dîners tranquilles et bonne conversation.","de":"Fotografin. Ruhige Abendessen und gute Gespräche.","it":"Fotografa. Cene tranquille e buona conversazione.","ja":"写真家。静かな夕食と楽しい会話が好き。","ko":"사진작가. 조용한 저녁과 좋은 대화를 좋아해요.","zh":"摄影师。喜欢安静的晚餐和愉快的聊天。"}},{"id":"p4","n":"Kenji","age":27,"c":"🇯🇵","langs":"JA · EN","st":2,"km":2.1,"modes":["walk"],"pace":3,"bio":{"es":"Caminante rápido, pero paro en todas las iglesias.","en":"Fast walker, but I stop at every church.","pt":"Caminho depressa, mas paro em todas as igrejas.","fr":"Marcheur rapide, mais je m'arrête à chaque église.","de":"Schneller Geher, aber ich halte an jeder Kirche.","it":"Cammino veloce, ma mi fermo in ogni chiesa.","ja":"歩くのは速いけど、教会があれば必ず立ち寄ります。","ko":"빨리 걷지만 성당마다 꼭 들러요.","zh":"走得快，但每座教堂都会停下来看看。"}},{"id":"p5","n":"Sophie","age":31,"c":"🇫🇷","langs":"FR · EN · ES","st":1,"km":4.8,"modes":["walk","dine","date"],"pace":2,"bio":{"es":"Profesora de yoga. Estiramientos al llegar al albergue, ¿te apuntas?","en":"Yoga teacher. Stretching at the albergue, join me?","pt":"Professora de ioga. Alongamentos ao chegar ao albergue, alinha?","fr":"Prof de yoga. Étirements à l'arrivée au gîte, ça vous dit ?","de":"Yogalehrerin. Dehnen bei der Ankunft in der Herberge – machst du mit?","it":"Insegnante di yoga. Stretching all'arrivo in ostello, ti unisci?","ja":"ヨガ講師。アルベルゲに着いたらストレッチ、一緒にどう？","ko":"요가 강사. 알베르게에 도착하면 스트레칭, 같이 할래요?","zh":"瑜伽老师。到庇护所后一起拉伸，要来吗？"}},{"id":"p6","n":"Marco","age":38,"c":"🇮🇹","langs":"IT · EN","st":3,"km":2.9,"modes":["dine"],"pace":2,"bio":{"es":"Cocinero en Bolonia. Busco el mejor pulpo del Camino.","en":"Chef from Bologna. Hunting the best pulpo on the Camino.","pt":"Cozinheiro de Bolonha. Procuro o melhor polvo do Caminho.","fr":"Cuisinier à Bologne. Je cherche le meilleur poulpe du Chemin.","de":"Koch aus Bologna. Auf der Suche nach dem besten Pulpo am Camino.","it":"Cuoco di Bologna. Cerco il miglior polpo del Cammino.","ja":"ボローニャの料理人。巡礼路で一番のタコ料理を探しています。","ko":"볼로냐의 요리사. 순례길 최고의 문어 요리를 찾고 있어요.","zh":"来自博洛尼亚的厨师。正在寻找朝圣路上最好吃的章鱼。"}},{"id":"p7","n":"Hannah","age":26,"c":"🇩🇪","langs":"DE · EN","st":2,"km":1.7,"modes":["walk","date"],"pace":2,"bio":{"es":"Camino Francés desde Saint-Jean. Me quedan 4 etapas.","en":"Francés from Saint-Jean. 4 stages to go.","pt":"Caminho Francês desde Saint-Jean. Faltam-me 4 etapas.","fr":"Chemin Français depuis Saint-Jean. Il me reste 4 étapes.","de":"Camino Francés ab Saint-Jean. Noch 4 Etappen.","it":"Cammino Francese da Saint-Jean. Mi mancano 4 tappe.","ja":"サン＝ジャンからフランス人の道を歩いています。残り4ステージ。","ko":"생장에서 출발한 프랑스 길. 4구간 남았어요.","zh":"从圣让出发走法国之路，还剩4段。"}},{"id":"p8","n":"Min-jun","age":33,"c":"🇰🇷","langs":"KO · EN","st":4,"km":6,"modes":["walk","dine"],"pace":1,"bio":{"es":"Voy despacio, disfrutando. Siempre con café.","en":"Taking it slow and enjoying it. Always with coffee.","pt":"Vou devagar, a aproveitar. Sempre com café.","fr":"Je prends mon temps et j'en profite. Toujours avec un café.","de":"Ich gehe langsam und genieße es. Immer mit Kaffee.","it":"Vado piano, godendomela. Sempre con un caffè.","ja":"ゆっくり楽しみながら歩いています。コーヒーは欠かせません。","ko":"천천히 즐기며 걷는 중. 커피는 항상 함께.","zh":"慢慢走，好好享受。咖啡不离手。"}}];
+var ALB=[
+{id:"a1",n:"Albergue O Camiño",town:"Portomarín",st:1,beds:6,tot:40,eur:15},
+{id:"a2",n:"Albergue Ribeira Sacra",town:"Portomarín",st:1,beds:0,tot:28,eur:14},
+{id:"a3",n:"Albergue Casa da Ponte",town:"Palas de Rei",st:2,beds:11,tot:50,eur:13},
+{id:"a4",n:"Albergue Peregrinos de Ulloa",town:"Palas de Rei",st:2,beds:3,tot:22,eur:16},
+{id:"a5",n:"Albergue A Fonte",town:"Arzúa",st:3,beds:18,tot:60,eur:12},
+{id:"a6",n:"Albergue Camiño do Bosque",town:"O Pedrouzo",st:4,beds:2,tot:30,eur:15},
+{id:"a7",n:"Albergue Praza do Obradoiro",town:"Santiago",st:5,beds:24,tot:90,eur:18}];
+var MENUS=[{"n":"Casa Lola","town":"Portomarín","eur":12,"i":{"es":"Caldo gallego · Merluza a la gallega · Tarta de Santiago · Vino o agua","en":"Galician broth · Hake Galician style · Santiago cake · Wine or water","pt":"Caldo galego · Pescada à galega · Tarte de Santiago · Vinho ou água","fr":"Bouillon galicien · Merlu à la galicienne · Tarte de Santiago · Vin ou eau","de":"Galicische Brühe · Seehecht nach galicischer Art · Santiago-Torte · Wein oder Wasser","it":"Brodo galiziano · Nasello alla galiziana · Torta di Santiago · Vino o acqua","ja":"ガリシア風スープ · メルルーサのガリシア風 · サンティアゴのタルト · ワインまたは水","ko":"갈리시아 수프 · 갈리시아식 대구 요리 · 산티아고 케이크 · 와인 또는 물","zh":"加利西亚浓汤 · 加利西亚式无须鳕 · 圣地亚哥蛋糕 · 葡萄酒或水"}},{"n":"Mesón do Polbo","town":"Palas de Rei","eur":14,"i":{"es":"Pulpo á feira · Raxo con patatas · Filloas · Vino","en":"Pulpo á feira · Raxo with potatoes · Filloas · Wine","pt":"Polvo à feira · Raxo com batatas · Filloas · Vinho","fr":"Poulpe à la galicienne · Raxo et pommes de terre · Filloas · Vin","de":"Pulpo á feira · Raxo mit Kartoffeln · Filloas · Wein","it":"Polpo alla galiziana · Raxo con patate · Filloas · Vino","ja":"プルポ・ア・フェイラ · ラショとポテト · フィジョアス · ワイン","ko":"갈리시아식 문어 · 라쇼와 감자 · 피요아스 · 와인","zh":"加利西亚章鱼 · 腌猪肉配土豆 · 加利西亚薄饼 · 葡萄酒"}},{"n":"O Lar do Peregrino","town":"Arzúa","eur":11,"i":{"es":"Ensalada · Lacón con grelos · Queso de Arzúa con membrillo","en":"Salad · Lacón with turnip greens · Arzúa cheese with quince","pt":"Salada · Lacão com grelos · Queijo de Arzúa com marmelada","fr":"Salade · Lacón aux feuilles de navet · Fromage d'Arzúa et pâte de coing","de":"Salat · Lacón mit Rübstiel · Arzúa-Käse mit Quittenbrot","it":"Insalata · Lacón con cime di rapa · Formaggio di Arzúa con cotognata","ja":"サラダ · ラコンと菜の花 · アルスアのチーズとマルメロ","ko":"샐러드 · 라콘과 순무잎 · 아르수아 치즈와 모과 젤리","zh":"沙拉 · 腌猪肘配芜菁叶 · 阿尔苏阿奶酪配榅桲酱"}},{"n":"Taberna A Fonte","town":"O Pedrouzo","eur":13,"i":{"es":"Empanada · Churrasco · Flan casero · Vino o agua","en":"Empanada · Churrasco · Homemade flan · Wine or water","pt":"Empada · Churrasco · Pudim caseiro · Vinho ou água","fr":"Empanada · Churrasco · Flan maison · Vin ou eau","de":"Empanada · Churrasco · Hausgemachter Flan · Wein oder Wasser","it":"Empanada · Churrasco · Flan fatto in casa · Vino o acqua","ja":"エンパナーダ · チュラスコ · 自家製プリン · ワインまたは水","ko":"엠파나다 · 추라스코 · 수제 푸딩 · 와인 또는 물","zh":"馅饼 · 烤肉 · 自制布丁 · 葡萄酒或水"}}];
+var MEET0=[{"id":"m1","title":{"es":"Salida en grupo a Palas de Rei","en":"Group walk to Palas de Rei","pt":"Saída em grupo para Palas de Rei","fr":"Départ en groupe vers Palas de Rei","de":"Gemeinsamer Start nach Palas de Rei","it":"Partenza di gruppo per Palas de Rei","ja":"パラス・デ・レイへ一緒に出発","ko":"팔라스 데 레이까지 함께 출발","zh":"结伴出发前往帕拉斯德雷"},"type":"walk","place":"Puente de Portomarín","when":"07:00","n":5,"by":"Tom"},{"id":"m2","title":{"es":"Cena de peregrinos: pulpo y vino","en":"Pilgrim dinner: pulpo and wine","pt":"Jantar de peregrinos: polvo e vinho","fr":"Dîner de pèlerins : poulpe et vin","de":"Pilgeressen: Pulpo und Wein","it":"Cena di pellegrini: polpo e vino","ja":"巡礼者ディナー：タコとワイン","ko":"순례자 저녁: 문어와 와인","zh":"朝圣者晚餐：章鱼和葡萄酒"},"type":"dine","place":"Mesón do Polbo, Palas de Rei","when":"20:30","n":8,"by":"Marco"},{"id":"m3","title":{"es":"Estiramientos y café al llegar","en":"Stretching and coffee on arrival","pt":"Alongamentos e café à chegada","fr":"Étirements et café à l'arrivée","de":"Dehnen und Kaffee bei Ankunft","it":"Stretching e caffè all'arrivo","ja":"到着後にストレッチとコーヒー","ko":"도착 후 스트레칭과 커피","zh":"到达后拉伸和喝咖啡"},"type":"walk","place":"Plaza del Concello, Arzúa","when":"16:00","n":3,"by":"Sophie"}];
+var REPLIES={"es":["¡Hola! ¿En qué etapa vas mañana?","¡Qué bien! Yo salgo sobre las 7:30 😊","¿Cenamos en el pueblo al llegar?","Buen Camino 🐚"],"en":["Hi! Which stage are you doing tomorrow?","Nice! I'm leaving around 7:30 😊","Dinner in town when we arrive?","Buen Camino 🐚"],"pt":["Olá! Que etapa fazes amanhã?","Boa! Eu saio por volta das 7:30 😊","Jantamos na vila quando chegarmos?","Bom Caminho 🐚"],"fr":["Salut ! Quelle étape fais-tu demain ?","Super ! Je pars vers 7h30 😊","On dîne au village en arrivant ?","Buen Camino 🐚"],"de":["Hallo! Welche Etappe gehst du morgen?","Super! Ich starte gegen 7:30 😊","Essen wir im Ort, wenn wir ankommen?","Buen Camino 🐚"],"it":["Ciao! Che tappa fai domani?","Bene! Io parto verso le 7:30 😊","Ceniamo in paese quando arriviamo?","Buen Camino 🐚"],"ja":["こんにちは！明日はどのステージを歩きますか？","いいですね！私は7時半ごろ出発します😊","着いたら町で一緒に夕食しませんか？","ブエン・カミーノ🐚"],"ko":["안녕하세요! 내일은 어느 구간을 걸어요?","좋아요! 저는 7시 반쯤 출발해요 😊","도착하면 마을에서 같이 저녁 먹을까요?","부엔 카미노 🐚"],"zh":["你好！明天走哪一段？","太好了！我大概7点半出发 😊","到了以后一起在镇上吃晚饭吗？","一路顺风 Buen Camino 🐚"]};
+
+/* ========== ESTADO ========== */
+var KEY="xl_app_v1",S;
+function load(){try{S=JSON.parse(localStorage.getItem(KEY))||null}catch(e){S=null}
+ if(!S)S={me:null,lang:(navigator.language||"es").slice(0,2),mode:"walk",seen:{},chats:{},blocked:{},meet:[],joined:{},tab:"comp",albTab:"alb"};
+ if(!L[S.lang])S.lang="en";}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function t(k){return (L[S.lang]&&L[S.lang][k])||L.en[k]||k}
+function tx(o){return typeof o==="string"?o:(o&&(o[S.lang]||o.en||o.es))||""}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function $(id){return document.getElementById(id)}
+function toast(m){var d=document.createElement("div");d.className="toast";d.textContent=m;document.body.appendChild(d);setTimeout(function(){d.remove()},2600)}
+function col(id){var h=0;for(var i=0;i<id.length;i++)h=(h*31+id.charCodeAt(i))>>>0;return COLORS[h%COLORS.length]}
+function person(id){var a=R.people.concat(PEOPLE);for(var i=0;i<a.length;i++)if(a[i].id===id)return a[i];return null}
+function ageOf(d){var b=new Date(d);if(isNaN(b))return 0;var n=new Date(),a=n.getFullYear()-b.getFullYear();if(n.getMonth()<b.getMonth()||(n.getMonth()===b.getMonth()&&n.getDate()<b.getDate()))a--;return a}
+
+/* ========== ONBOARDING ========== */
+function onboarding(step){
+ var o=$("onb");o.classList.remove("hide");$("app").classList.add("hide");
+ if(!step){
+  o.innerHTML='<svg width="96" height="96" style="border-radius:24px;box-shadow:0 0 0 4px #D4A63A,0 0 0 9px #6B4423"><use href="#logo"/></svg><h1>XACOBEUS LOVE</h1><p class="lead">'+t("welcome")+'</p>'+
+  '<div class="chips" style="justify-content:center;max-width:420px">'+LANGS.map(function(x){return'<button class="chip'+(S.lang===x[0]?" on":"")+'" data-l="'+x[0]+'">'+x[1]+'</button>'}).join("")+'</div>'+legal()+
+  '<button class="btn g" id="go" style="min-width:200px;font-size:17px">'+t("start")+'</button>';
+  o.querySelectorAll("[data-l]").forEach(function(b){b.onclick=function(){S.lang=b.dataset.l;save();onboarding()}});
+  $("go").onclick=function(){if(sb&&!ME_ID)loginScreen();else onboarding(1)};return;}
+ o.innerHTML='<div class="frame">'+profileForm(null)+'<label class="check"><input type="checkbox" id="fTerms"> <span>'+t("terms")+'</span></label>'+legal(1)+'<button class="btn g full" id="fSave">'+t("create")+'</button></div>';
+ bindModes();
+ $("fSave").onclick=async function(){var p=readForm();if(!p)return;if(!$("fTerms").checked){toast(t("err_terms"));return}
+ if(cloud()){var row=meToRow(p);row.id=ME_ID;var r=await sb.from("profiles").insert(row);if(r.error){toast(t("err_net")+" "+r.error.message);return}S.me=p;save();start();listen();syncAll();return}
+ S.me=p;save();start()};
+}
+function profileForm(p){
+ p=p||{name:"",birth:"",country:"",langs:"",camino:"Camino Francés",stage:2,modes:["walk"],bio:"",pace:2,emerg:""};
+ var opts=CAMINOS.map(function(c){return'<option value="'+c+'"'+(c===p.camino||camName(c)===camName(p.camino)?" selected":"")+'>'+camName(c)+'</option>'}).join("");
+ var st=STAGES.map(function(s){return'<option value="'+s.id+'"'+(s.id==p.stage?" selected":"")+'>'+s.id+'. '+s.a+' → '+s.b+'</option>'}).join("");
+ var md=["walk","dine","date"].map(function(m){return'<button type="button" class="chip'+(p.modes.indexOf(m)>-1?" on":"")+'" data-m="'+m+'">'+t(m)+'</button>'}).join("");
+ var pc=[1,2,3].map(function(n){return'<option value="'+n+'"'+(n==p.pace?" selected":"")+'>'+t("pace"+n)+'</option>'}).join("");
+ return '<label>'+t("f_name")+'</label><input id="fName" maxlength="30" value="'+esc(p.name)+'">'+
+ (p.birth?'':'<label>'+t("f_birth")+'</label><input id="fBirth" type="date">')+
+ '<label>'+t("f_country")+'</label><input id="fCountry" maxlength="30" value="'+esc(p.country)+'">'+
+ '<label>'+t("f_langs")+'</label><input id="fLangs" maxlength="40" placeholder="ES, EN…" value="'+esc(p.langs)+'">'+
+ '<label>'+t("f_camino")+'</label><select id="fCamino">'+opts+'</select>'+
+ '<label>'+t("f_stage")+'</label><select id="fStage">'+st+'</select>'+
+ '<label>'+t("f_pace")+'</label><select id="fPace">'+pc+'</select>'+
+ '<label>'+t("f_modes")+'</label><div class="chips" id="fModes">'+md+'</div>'+
+ '<label>'+t("f_bio")+'</label><textarea id="fBio" maxlength="200">'+esc(p.bio)+'</textarea>'+
+ '<label>'+t("f_emerg")+'</label><input id="fEmerg" type="tel" maxlength="20" value="'+esc(p.emerg)+'">';
+}
+function bindModes(){document.querySelectorAll("#fModes .chip").forEach(function(b){b.onclick=function(){b.classList.toggle("on")}})}
+function readForm(){
+ var name=$("fName").value.trim();if(!name){toast(t("err_name"));return null}
+ var birth=$("fBirth")?$("fBirth").value:S.me.birth;
+ if(ageOf(birth)<18){toast(t("err_age"));return null}
+ var modes=[];document.querySelectorAll("#fModes .chip.on").forEach(function(b){modes.push(b.dataset.m)});
+ if(!modes.length){toast(t("err_modes"));return null}
+ return{name:name,birth:birth,country:$("fCountry").value.trim(),langs:$("fLangs").value.trim(),camino:$("fCamino").value,stage:+$("fStage").value,pace:+$("fPace").value,modes:modes,bio:$("fBio").value.trim(),emerg:$("fEmerg").value.trim()};
+}
+
+/* ========== APP ========== */
+function start(){
+ $("onb").classList.add("hide");$("onb").innerHTML="";$("app").classList.remove("hide");
+ if(S.me.modes.indexOf(S.mode)<0)S.mode=S.me.modes[0];
+ document.documentElement.lang=S.lang;go(S.tab&&S.tab!=="conv"?S.tab:"comp");
+}
+var TABS=[["comp","🧭"],["meet","🍷"],["alb","🛏️"],["chat","💬"],["me","👤"]];
+function unread(){var n=0;for(var k in S.chats)if(S.chats[k].unread)n++;return n}
+function drawNav(){
+ $("nav").innerHTML=TABS.map(function(x){var u=x[0]==="chat"&&unread()?'<span class="dot">'+unread()+'</span>':"";return'<button data-t="'+x[0]+'" class="'+(S.tab===x[0]?"on":"")+'"><i>'+x[1]+'</i>'+t("n_"+x[0])+u+'</button>'}).join("");
+ $("nav").querySelectorAll("button").forEach(function(b){b.onclick=function(){go(b.dataset.t)}});
+ var s=STAGES[S.me.stage-1];$("hdrsub").textContent=t("stage_lbl")+" "+s.id+" · "+s.a+" → "+s.b;
+}
+function go(tab,arg){S.tab=tab;save();$("sendbar").classList.add("hide");window.scrollTo(0,0);drawNav();
+ ({comp:vComp,meet:vMeet,alb:vAlb,chat:vChats,me:vMe,conv:vConv})[tab](arg);}
+
+/* --- Compañeros (swipe) --- */
+function deck(){return R.people.concat(PEOPLE).filter(function(p){return p.modes.indexOf(S.mode)>-1&&!S.seen[S.mode+p.id]&&!S.blocked[p.id]})}
+function vComp(){
+ var modes=S.me.modes.map(function(m){return'<button class="chip'+(S.mode===m?" on":"")+'" data-m="'+m+'">'+t(m)+'</button>'}).join("");
+ var d=deck(),h='<h2>'+t("comp_t")+'</h2><p class="sub">'+t("comp_s")+'</p>'+(cloud()?'':'<div class="demo">'+t("demo")+'</div>')+'<div class="chips" id="modeChips">'+modes+'</div>';
+ if(!d.length){h+='<div class="card empty">🐚<br><br>'+t("none")+'<br><br><button class="btn o s" id="rst">'+t("reset")+'</button></div>';}
+ else{h+='<div class="stack" id="stack">';
+  for(var i=Math.min(d.length,3)-1;i>=0;i--){var p=d[i],s=STAGES[p.st-1];
+   h+='<div class="pc" data-id="'+p.id+'" style="transform:scale('+(1-i*.04)+') translateY('+(i*10)+'px);z-index:'+(10-i)+'"><div class="ph" style="background:linear-gradient(160deg,'+col(p.id)+',#0A345A)">'+p.n.charAt(0)+'<span class="dist">'+(p.km!=null?'📍 '+p.km.toFixed(1)+' '+t("km"):'🥾 '+t("stage_lbl")+' '+p.st)+'</span></div><span class="stamp l">LIKE</span><span class="stamp n">PASS</span><div class="bd"><h3>'+esc(p.n)+(p.age?', '+p.age:'')+' '+(p.c||esc(p.country))+'</h3><div>'+(!p.remote&&cloud()?'<span class="tag" style="background:#FFF7E0;color:#7A5B00">'+t("sample")+'</span>':'')+p.modes.map(function(m){return'<span class="tag'+(m==="dine"?" g":m==="date"?" p":"")+'">'+t(m)+'</span>'}).join("")+'<span class="tag">'+esc(p.langs)+'</span></div><p>'+esc(tx(p.bio))+'</p><p>🥾 '+t("stage_lbl")+' '+s.id+': '+s.a+' → '+s.b+' · '+t("pace"+p.pace)+'</p></div></div>';}
+  h+='</div><div class="acts"><button class="ab" id="bNo" aria-label="Pass">✖️</button><button class="ab big" id="bSup" aria-label="Super">⭐</button><button class="ab" id="bYes" aria-label="Like">💚</button></div>';}
+ h+='<p class="sub" style="text-align:center;margin-top:14px">'+t("safety")+'</p>';
+ $("view").innerHTML=h;
+ $("modeChips").querySelectorAll(".chip").forEach(function(b){b.onclick=function(){S.mode=b.dataset.m;save();vComp()}});
+ if(!d.length){$("rst").onclick=function(){for(var k in S.seen)if(k.indexOf(S.mode)===0)delete S.seen[k];save();vComp()};return}
+ $("bNo").onclick=function(){fling(-1)};$("bYes").onclick=function(){fling(1)};$("bSup").onclick=function(){fling(2)};
+ drag();
+}
+function topCard(){var c=document.querySelectorAll("#stack .pc");return c[c.length-1]}
+function fling(dir){var c=topCard();if(!c||c.dataset.gone)return;c.dataset.gone=1;
+ c.style.transition="transform .35s,opacity .35s";c.style.transform=dir===2?"translateY(-130%) scale(.9)":"translateX("+(dir*140)+"%) rotate("+(dir*24)+"deg)";c.style.opacity="0";
+ var id=c.dataset.id,pp=person(id);S.seen[S.mode+id]=1;save();
+ if(pp&&pp.remote){swipeRemote(id,dir).then(function(m){setTimeout(function(){if(m)matchWith(id);else vComp()},330)});return}
+ setTimeout(function(){if(dir!==-1&&(dir===2||Math.random()<.6))matchWith(id);else vComp()},330);}
+function drag(){var c=topCard();if(!c)return;var x0=0,dx=0,on=false;
+ c.addEventListener("pointerdown",function(e){on=true;x0=e.clientX;dx=0;c.style.transition="none";c.setPointerCapture(e.pointerId)});
+ c.addEventListener("pointermove",function(e){if(!on)return;dx=e.clientX-x0;c.style.transform="translateX("+dx+"px) rotate("+(dx/18)+"deg)";
+  c.querySelector(".stamp.l").style.opacity=Math.max(0,dx/90);c.querySelector(".stamp.n").style.opacity=Math.max(0,-dx/90)});
+ function end(){if(!on)return;on=false;if(dx>90)fling(1);else if(dx<-90)fling(-1);else{c.style.transition="transform .25s";c.style.transform="";c.querySelectorAll(".stamp").forEach(function(s){s.style.opacity=0})}}
+ c.addEventListener("pointerup",end);c.addEventListener("pointercancel",end);}
+function matchWith(id){var p=person(id);
+ if(!S.chats[id])S.chats[id]={msgs:[],unread:true,mode:S.mode};save();drawNav();
+ modal('<div style="text-align:center"><div style="font-size:54px">💚🐚</div><h2 style="margin-top:6px">'+t("match")+'</h2><p class="sub" style="margin:0 0 14px">'+t("match_s")+'</p><div class="av" style="width:84px;height:84px;font-size:34px;margin:0 auto 10px;background:'+col(id)+'">'+p.n.charAt(0)+'</div><b>'+esc(p.n)+' '+(p.c||esc(p.country))+'</b><br><br><button class="btn g full" id="mHi">'+t("say_hi")+'</button><br><br><button class="btn o full" id="mKeep">'+t("keep")+'</button></div>');
+ $("mHi").onclick=function(){closeModal();go("conv",id)};$("mKeep").onclick=function(){closeModal();vComp()};}
+
+/* --- Quedadas --- */
+function allMeets(){if(cloud())return (R.meets&&R.meets.length)?R.meets:MEET0;return S.meet.concat(MEET0)}
+function vMeet(){
+ var h='<h2>'+t("meet_t")+'</h2><p class="sub">'+t("meet_s")+'</p><button class="btn g full" id="nm" style="margin-bottom:12px">'+t("new_meet")+'</button>';
+ allMeets().forEach(function(m){var j=!!S.joined[m.id];
+  h+='<div class="card"><div class="row"><div class="av" style="background:'+(m.type==="dine"?"var(--green)":"var(--blue2)")+'">'+(m.type==="dine"?"🍷":"🥾")+'</div><div class="grow"><b>'+esc(tx(m.title))+'</b><div style="font-size:13px;color:var(--mut)">📍 '+esc(m.place)+' · 🕖 '+esc(m.when)+'</div><div style="font-size:12px;color:var(--mut)">👥 '+(m.n+(j?1:0))+' '+t("people")+' · '+esc(m.by)+'</div></div><button class="btn s '+(j?"o":"")+'" data-j="'+m.id+'">'+(j?t("joined"):t("join"))+'</button></div></div>';});
+ $("view").innerHTML=h;
+ $("view").querySelectorAll("[data-j]").forEach(function(b){b.onclick=async function(){var id=b.dataset.j,m=allMeets().filter(function(x){return x.id===id})[0];
+  if(m&&m.remote){b.disabled=true;var r=S.joined[id]?await sb.from("meetup_members").delete().eq("meetup_id",id).eq("user_id",ME_ID):await sb.from("meetup_members").insert({meetup_id:id,user_id:ME_ID});if(r.error)toast(t("err_net"));await loadMeets();save();vMeet();return}
+  if(S.joined[id])delete S.joined[id];else S.joined[id]=1;save();vMeet()}});
+ $("nm").onclick=newMeet;}
+function newMeet(){
+ modal('<h2>'+t("new_meet").replace("+ ","")+'</h2><label>'+t("m_title")+'</label><input id="qT" maxlength="60"><label>'+t("m_type")+'</label><select id="qY"><option value="walk">'+t("walk")+'</option><option value="dine">'+t("dine")+'</option></select><label>'+t("m_place")+'</label><input id="qP" maxlength="60"><label>'+t("m_when")+'</label><input id="qW" type="datetime-local"><br><br><button class="btn g full" id="qS">'+t("m_save")+'</button><br><br><button class="btn o full" id="qC">'+t("m_cancel")+'</button>');
+ $("qC").onclick=closeModal;
+ $("qS").onclick=async function(){var ti=$("qT").value.trim(),pl=$("qP").value.trim();if(!ti||!pl){toast("✏️ "+t("m_title")+" / "+t("m_place"));return}
+  if(cloud()){var r=await sb.from("meetups").insert({creator_id:ME_ID,title:ti,type:$("qY").value,place:pl,starts_at:$("qW").value?new Date($("qW").value).toISOString():null,stage:S.me.stage}).select("id").single();
+   if(r.error){toast(t("err_net"));return}await sb.from("meetup_members").insert({meetup_id:r.data.id,user_id:ME_ID});await loadMeets();save();closeModal();vMeet();return}
+  var w=$("qW").value?$("qW").value.replace("T"," "):"—",id="u"+Date.now();
+  S.meet.unshift({id:id,title:ti,type:$("qY").value,place:pl,when:w,n:0,by:S.me.name});S.joined[id]=1;save();closeModal();vMeet();}}
+
+/* --- Albergues / menús / etapas --- */
+function vAlb(){
+ var tb=["alb","menu","stage"].map(function(x){return'<button class="chip'+(S.albTab===x?" on":"")+'" data-a="'+x+'">'+t("t_"+x)+'</button>'}).join("");
+ var h='<h2>'+t("alb_t")+'</h2><p class="sub">'+t("alb_s")+'</p><div class="chips">'+tb+'</div>';
+ if(S.albTab==="alb"){if(!R.alb)h+='<div class="demo">'+t("demo")+'</div>';
+  (R.alb||ALB).slice().sort(function(a,b){return Math.abs(a.st-S.me.stage)-Math.abs(b.st-S.me.stage)}).forEach(function(a){var pct=Math.round((a.tot-a.beds)/a.tot*100);
+   h+='<div class="card"><div class="row"><div class="grow"><b>'+esc(a.n)+'</b><div style="font-size:13px;color:var(--mut)">📍 '+esc(a.town)+' · '+esc(a.eur)+' €'+t("per_night")+'</div></div><div style="text-align:right">'+(a.beds?'<b style="color:var(--green);font-size:20px">'+a.beds+'</b><div style="font-size:11px;color:var(--mut)">'+t("free")+'</div>':'<b style="color:var(--red)">'+t("full")+'</b>')+'</div></div><div class="bar"><i style="width:'+pct+'%;background:'+(a.beds?"var(--green)":"var(--red)")+'"></i></div>'+(a.beds?'<button class="btn s" style="margin-top:10px" data-book>'+t("book")+'</button>':'')+'</div>';});}
+ else if(S.albTab==="menu"){if(!R.menus)h+='<div class="demo">'+t("demo")+'</div>';
+  (R.menus||MENUS).forEach(function(m){h+='<div class="card"><div class="row"><div class="av" style="background:var(--gold)">🍽️</div><div class="grow"><b>'+esc(m.n)+'</b><div style="font-size:13px;color:var(--mut)">📍 '+esc(m.town)+' · '+t("menu_lbl")+'</div></div><b style="font-size:18px;color:var(--blue)">'+esc(m.eur)+' €</b></div><p style="font-size:13px;margin-top:8px">'+esc(tx(m.i))+'</p></div>'});}
+ else{var tot=0;STAGES.forEach(function(s){tot+=s.km});
+  h+='<p class="sub">'+camName("Camino Francés")+' · Sarria → Santiago · '+tot+' km · '+t("offline")+'</p>';
+  STAGES.forEach(function(s){var cur=s.id===S.me.stage;
+   h+='<div class="card stage'+(cur?" cur":"")+'"><span class="n">'+s.id+'</span><div class="grow" style="flex:1;min-width:0"><b>'+s.a+' → '+s.b+'</b><div style="font-size:13px;color:var(--mut)">'+s.km+' '+t("km")+'</div></div>'+(cur?'<span class="tag g">'+t("stage_now")+'</span>':'<button class="btn s o" data-st="'+s.id+'">'+t("stage_here")+'</button>')+'</div>'});}
+ $("view").innerHTML=h;
+ $("view").querySelectorAll("[data-a]").forEach(function(b){b.onclick=function(){S.albTab=b.dataset.a;save();vAlb()}});
+ $("view").querySelectorAll("[data-book]").forEach(function(b){b.onclick=function(){toast(t("soon"))}});
+ $("view").querySelectorAll("[data-st]").forEach(function(b){b.onclick=function(){S.me.stage=+b.dataset.st;save();drawNav();vAlb()}});}
+
+/* --- Chats --- */
+function vChats(){
+ var ids=Object.keys(S.chats).filter(function(id){return !S.blocked[id]});
+ var h='<h2>'+t("chat_t")+'</h2>';
+ if(!ids.length)h+='<div class="card empty">💬<br><br>'+t("chat_none")+'</div>';
+ ids=ids.filter(function(id){return person(id)});
+ ids.forEach(function(id){var p=person(id),c=S.chats[id],last=c.msgs.length?c.msgs[c.msgs.length-1].t:t("match")+" 💚";
+  h+='<div class="card row" data-c="'+id+'" style="cursor:pointer"><div class="av" style="background:'+col(id)+'">'+p.n.charAt(0)+'</div><div class="grow"><b>'+esc(p.n)+' '+(p.c||esc(p.country))+'</b> <span class="tag'+(c.mode==="dine"?" g":c.mode==="date"?" p":"")+'">'+t(c.mode)+'</span><div style="font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(last)+'</div></div>'+(c.unread?'<span class="dot" style="position:static;background:var(--red);color:#fff;font-size:11px;min-width:20px;height:20px;border-radius:10px;display:grid;place-items:center">1</span>':'')+'</div>'});
+ $("view").innerHTML=h;
+ $("view").querySelectorAll("[data-c]").forEach(function(b){b.onclick=function(){go("conv",b.dataset.c)}});}
+var curConv=null;
+function vConv(id){curConv=id;var p=person(id),c=S.chats[id];c.unread=false;save();drawNav();
+ document.querySelectorAll("nav button").forEach(function(b){b.classList.toggle("on",b.dataset.t==="chat")});
+ var h='<div class="row" style="margin-bottom:10px"><button class="btn s o" id="cb">'+t("back")+'</button><div class="av" style="width:38px;height:38px;font-size:15px;background:'+col(id)+'">'+p.n.charAt(0)+'</div><div class="grow"><b>'+esc(p.n)+' '+(p.c||esc(p.country))+'</b></div><button class="btn s o" id="cr" title="'+t("report")+'">⚠️</button><button class="btn s r" id="ck" title="'+t("block")+'">⛔</button></div><div class="demo">'+t("safety")+'</div><div class="msgs" id="msgs"></div>';
+ $("view").innerHTML=h;drawMsgs();
+ if(c.mid&&cloud())loadMsgs(id).then(function(){if(curConv===id&&S.tab==="conv")drawMsgs()});
+ $("sendbar").classList.remove("hide");$("msgIn").placeholder=t("write");$("msgIn").value="";
+ $("cb").onclick=function(){go("chat")};
+ $("cr").onclick=function(){if(confirm(t("report")+" "+p.n+"?")){if(p.remote&&cloud())sb.from("reports").insert({reporter_id:ME_ID,reported_id:id,reason:"chat"}).then(function(){});toast(t("reported"))}};
+ $("ck").onclick=function(){if(confirm(t("block")+" "+p.n+"?")){S.blocked[id]=1;if(p.remote&&cloud())sb.from("blocks").insert({blocker_id:ME_ID,blocked_id:id}).then(function(){});save();toast(t("blocked"));go("chat")}};}
+function drawMsgs(){var c=S.chats[curConv];$("msgs").innerHTML=c.msgs.map(function(m){return'<div class="m '+(m.me?"me":"them")+'">'+esc(m.t)+'</div>'}).join("");window.scrollTo(0,document.body.scrollHeight)}
+function sendMsg(){var v=$("msgIn").value.trim();if(!v||!curConv)return;var id=curConv,c=S.chats[id];c.msgs.push({me:1,t:v});$("msgIn").value="";save();drawMsgs();
+ if(c.mid&&cloud()){sb.from("messages").insert({match_id:c.mid,sender_id:ME_ID,body:v.slice(0,1000)}).then(function(r){if(r.error)toast(t("err_net"))});return}
+ setTimeout(function(){var r=REPLIES[S.lang]||REPLIES.en,n=c.msgs.filter(function(m){return!m.me}).length;c.msgs.push({me:0,t:r[n%r.length]});
+  if(S.tab==="conv"&&curConv===id)drawMsgs();else c.unread=true;save();drawNav()},1400);}
+
+/* --- Perfil --- */
+function vMe(){
+ var h='<h2>'+t("me_t")+'</h2><div class="card row"><div class="av" style="width:60px;height:60px;font-size:24px;background:var(--blue)">'+esc(S.me.name.charAt(0).toUpperCase())+'</div><div class="grow"><b style="font-size:18px">'+esc(S.me.name)+', '+ageOf(S.me.birth)+'</b><div style="font-size:13px;color:var(--mut)">'+esc(camName(S.me.camino))+'</div></div></div>'+
+ '<div class="card"><label style="margin-top:0">'+t("lang")+'</label><select id="fLang">'+LANGS.map(function(x){return'<option value="'+x[0]+'"'+(S.lang===x[0]?" selected":"")+'>'+x[1]+'</option>'}).join("")+'</select>'+profileForm(S.me)+'<br><br><button class="btn g full" id="pS">'+t("edit")+'</button></div>'+
+ '<button class="btn o full" id="inst" style="margin-bottom:10px" hidden>📲 '+t("install")+'</button>'+
+ (cloud()?'<button class="btn o full" id="pO" style="margin-bottom:10px">'+t("sign_out")+'</button><button class="btn r full" id="pX">'+t("del_acc")+'</button>':'<button class="btn r full" id="pX">'+t("logout")+'</button>')+legal(1);
+ $("view").innerHTML=h;bindModes();
+ $("fLang").onchange=function(){S.lang=this.value;save();document.documentElement.lang=S.lang;go("me")};
+ $("pS").onclick=async function(){var p=readForm();if(!p)return;if(cloud()){var r=await sb.from("profiles").update(meToRow(p)).eq("id",ME_ID);if(r.error){toast(t("err_net"));return}}S.me=p;if(p.modes.indexOf(S.mode)<0)S.mode=p.modes[0];save();drawNav();toast(t("saved"))};
+ $("pX").onclick=async function(){if(cloud()){if(!confirm(t("del_q")))return;var r=await sb.rpc("delete_my_account");if(r.error){toast(t("err_net"));return}await sb.auth.signOut();ME_ID=null;logging=false;localStorage.removeItem(KEY);load();R.people=[];onboarding();return}
+  if(confirm(t("logout_q"))){localStorage.removeItem(KEY);load();onboarding()}};
+ if($("pO"))$("pO").onclick=async function(){await sb.auth.signOut();ME_ID=null;logging=false;R.people=[];var l=S.lang;localStorage.removeItem(KEY);load();S.lang=l;save();onboarding()};
+ if(deferredInstall){$("inst").hidden=false;$("inst").onclick=function(){deferredInstall.prompt();deferredInstall=null;$("inst").hidden=true}}}
+
+/* --- SOS --- */
+function sos(){
+ modal('<h2 style="color:var(--red)">🆘 '+t("sos_t")+'</h2><p style="margin-bottom:14px">'+t("sos_s")+'</p><a class="btn r full" href="tel:112" style="font-size:20px;padding:16px;text-decoration:none">📞 '+t("call112")+'</a><br><br>'+
+ (S.me.emerg?'<a class="btn full" href="tel:'+esc(S.me.emerg.replace(/[^0-9+]/g,""))+'" style="text-decoration:none">📱 '+t("call_contact")+'</a><br><br>':'')+
+ '<button class="btn g full" id="sL">📍 '+t("share_loc")+'</button><p id="sLo" style="font-size:13px;margin-top:10px;word-break:break-all"></p><br><button class="btn o full" id="sC">'+t("close")+'</button>');
+ $("sC").onclick=closeModal;
+ $("sL").onclick=function(){var o=$("sLo");if(!navigator.geolocation){o.textContent=t("loc_err");return}o.textContent=t("loc_wait");
+  navigator.geolocation.getCurrentPosition(function(p){var la=p.coords.latitude.toFixed(5),lo=p.coords.longitude.toFixed(5),url="https://maps.google.com/?q="+la+","+lo,msg="SOS XACOBEUS LOVE — "+S.me.name+": "+url;
+   o.innerHTML=t("loc_ok")+'<br><b>'+la+', '+lo+'</b>';
+   if(navigator.share)navigator.share({title:"SOS",text:msg}).catch(function(){});
+   else if(navigator.clipboard)navigator.clipboard.writeText(msg).catch(function(){});},
+  function(){o.textContent=t("loc_err")},{enableHighAccuracy:true,timeout:15000});};}
+
+function legal(dark){var c=dark?"var(--blue)":"#D8E6F3";return'<p style="font-size:12px;text-align:center;margin:12px 0"><a style="color:'+c+'" href="privacidad.html?l='+S.lang+'">'+t("privacy")+'</a> · <a style="color:'+c+'" href="normas.html?l='+S.lang+'">'+t("rules")+'</a></p>'}
+/* --- modal --- */
+function modal(html){closeModal();var d=document.createElement("div");d.className="ov";d.id="ov";d.innerHTML='<div class="sheet">'+html+'</div>';d.onclick=function(e){if(e.target===d)closeModal()};document.body.appendChild(d)}
+function closeModal(){var o=$("ov");if(o)o.remove()}
+
+/* ========== NUBE (Supabase) ========== */
+var SUPA_URL="https://bvvtizzwafehrcmergrw.supabase.co",SUPA_KEY="sb_publishable_rv392YkUvguImZMQBauYrQ_Cl61ClwL";
+var sb=null,ME_ID=null,logging=false,R={people:[],meets:null,alb:null,menus:null};
+var PCOLS="id,name,birth_year,country,languages,camino,stage,pace,modes,bio";
+function cloud(){return !!(sb&&ME_ID)}
+function initCloud(){try{if(window.supabase&&SUPA_URL&&SUPA_KEY)sb=window.supabase.createClient(SUPA_URL,SUPA_KEY)}catch(e){sb=null}}
+function mapProfile(r){return{id:r.id,n:r.name,age:r.birth_year?new Date().getFullYear()-r.birth_year:"",c:"",country:r.country||"",langs:r.languages||"",st:Math.min(Math.max(r.stage||1,1),STAGES.length),km:null,modes:r.modes||["walk"],pace:r.pace||2,bio:r.bio||"",remote:true}}
+function meToRow(m){return{name:m.name,birth_date:m.birth,country:m.country,languages:m.langs,camino:m.camino,stage:m.stage,pace:m.pace,modes:m.modes,bio:m.bio,lang:S.lang}}
+function rowToMe(r,old){return{name:r.name,birth:r.birth_date,country:r.country||"",langs:r.languages||"",camino:r.camino||"Camino Francés",stage:r.stage||1,pace:r.pace||2,modes:r.modes||["walk"],bio:r.bio||"",emerg:(old&&old.emerg)||""}}
+async function loadPeople(){
+ var q=await sb.from("profiles").select(PCOLS).neq("id",ME_ID).order("last_seen",{ascending:false}).limit(100);if(q.error)throw q.error;
+ var sw=await sb.from("swipes").select("to_id,mode").eq("from_id",ME_ID);(sw.data||[]).forEach(function(x){S.seen[x.mode+x.to_id]=1});
+ var bl=await sb.from("blocks").select("blocked_id").eq("blocker_id",ME_ID);(bl.data||[]).forEach(function(x){S.blocked[x.blocked_id]=1});
+ R.people=(q.data||[]).map(mapProfile);}
+async function loadMatches(){
+ var q=await sb.from("matches").select("id,user_a,user_b,mode");if(q.error)throw q.error;var miss=[];
+ (q.data||[]).forEach(function(m){var o=m.user_a===ME_ID?m.user_b:m.user_a;if(!S.chats[o])S.chats[o]={msgs:[],unread:true,mode:m.mode,mid:m.id};else S.chats[o].mid=m.id;if(!person(o))miss.push(o)});
+ if(miss.length){var p=await sb.from("profiles").select(PCOLS).in("id",miss);(p.data||[]).forEach(function(r){R.people.push(mapProfile(r))})}}
+async function loadMsgs(oid){var c=S.chats[oid];if(!c||!c.mid||!cloud())return;
+ var q=await sb.from("messages").select("id,sender_id,body").eq("match_id",c.mid).order("created_at").limit(300);if(q.error)return;
+ c.msgs=(q.data||[]).map(function(m){return{id:m.id,me:m.sender_id===ME_ID?1:0,t:m.body}});save();}
+async function loadMeets(){
+ var q=await sb.from("meetups").select("id,title,type,place,starts_at,creator_id,meetup_members(user_id)").order("created_at",{ascending:false}).limit(50);if(q.error)return;
+ R.meets=(q.data||[]).map(function(m){var mem=m.meetup_members||[],j=mem.some(function(x){return x.user_id===ME_ID});if(j)S.joined[m.id]=1;else delete S.joined[m.id];
+  var by=m.creator_id===ME_ID?S.me.name:((person(m.creator_id)||{}).n||"");
+  return{id:m.id,title:m.title,type:m.type,place:m.place,when:m.starts_at?new Date(m.starts_at).toLocaleString(S.lang,{dateStyle:"short",timeStyle:"short"}):"—",n:mem.length-(j?1:0),by:by,remote:true}});}
+async function loadBiz(){
+ var a=await sb.from("albergues").select("id,name,town,stage,beds_free,beds_total,price_eur").limit(100);
+ if(!a.error&&a.data&&a.data.length)R.alb=a.data.map(function(x){return{id:x.id,n:x.name,town:x.town,st:x.stage||0,beds:x.beds_free,tot:Math.max(x.beds_total||0,x.beds_free,1),eur:x.price_eur}});
+ var m=await sb.from("menus").select("restaurant,town,price_eur,items").limit(100);
+ if(!m.error&&m.data&&m.data.length)R.menus=m.data.map(function(x){return{n:x.restaurant,town:x.town,eur:x.price_eur,i:x.items||""}});}
+async function syncAll(){if(!cloud())return;
+ try{await loadPeople();await loadMatches();await loadMeets();await loadBiz();save();
+  sb.from("profiles").update({last_seen:new Date().toISOString()}).eq("id",ME_ID).then(function(){});
+  drawNav();if(!$("ov")&&["comp","meet","alb","chat"].indexOf(S.tab)>-1)go(S.tab);}catch(e){console.warn(e)}}
+function listen(){if(!cloud()||listen.on)return;listen.on=1;
+ sb.channel("xl").on("postgres_changes",{event:"INSERT",schema:"public",table:"messages"},function(p){var m=p.new,oid=null;
+   for(var k in S.chats)if(S.chats[k].mid===m.match_id)oid=k;if(!oid)return;var c=S.chats[oid];
+   if(c.msgs.some(function(x){return x.id===m.id}))return;
+   if(m.sender_id===ME_ID){for(var i=0;i<c.msgs.length;i++)if(c.msgs[i].me&&!c.msgs[i].id&&c.msgs[i].t===m.body){c.msgs[i].id=m.id;save();return}}
+   c.msgs.push({id:m.id,me:m.sender_id===ME_ID?1:0,t:m.body});if(S.tab==="conv"&&curConv===oid)drawMsgs();else c.unread=true;save();drawNav();})
+ .on("postgres_changes",{event:"INSERT",schema:"public",table:"matches"},function(){loadMatches().then(function(){save();drawNav();if(S.tab==="chat")vChats()})})
+ .subscribe();
+ setInterval(function(){if(document.visibilityState==="visible")syncAll()},60000);}
+async function swipeRemote(id,dir){var action=dir===2?"super":dir===1?"like":"pass";
+ var r=await sb.from("swipes").upsert({from_id:ME_ID,to_id:id,mode:S.mode,action:action});if(r.error){toast(t("err_net"));return false}
+ if(action==="pass")return false;
+ var q=await sb.from("matches").select("id,mode").or("and(user_a.eq."+ME_ID+",user_b.eq."+id+"),and(user_a.eq."+id+",user_b.eq."+ME_ID+")").eq("mode",S.mode).maybeSingle();
+ if(q.data){if(!S.chats[id])S.chats[id]={msgs:[],unread:true,mode:S.mode};S.chats[id].mid=q.data.id;save();return true}return false;}
+function loginScreen(){var o=$("onb");o.classList.remove("hide");$("app").classList.add("hide");
+ o.innerHTML='<svg width="80" height="80" style="border-radius:20px;box-shadow:0 0 0 4px #D4A63A,0 0 0 9px #6B4423"><use href="#logo"/></svg><h1>XACOBEUS LOVE</h1><div class="frame"><h2>'+t("login_t")+'</h2><p class="sub" style="margin:0 0 4px">'+t("login_s")+'</p><label>'+t("email")+'</label><input id="lEmail" type="email" autocomplete="email" inputmode="email"><br><br><button class="btn g full" id="lSend">'+t("send_link")+'</button><p id="lMsg" style="font-size:14px;margin-top:12px"></p></div>'+legal();
+ $("lSend").onclick=async function(){var b=this,e=$("lEmail").value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){toast(t("err_email"));return}b.disabled=true;
+  try{var r=await sb.auth.signInWithOtp({email:e,options:{emailRedirectTo:location.origin+location.pathname}});
+   $("lMsg").textContent=r.error?t("err_net")+" ("+r.error.message+")":t("link_sent").replace("{e}",e);}catch(x){$("lMsg").textContent=t("err_net")}b.disabled=false;};}
+async function afterLogin(user){if(logging)return;logging=true;ME_ID=user.id;
+ try{var q=await sb.rpc("get_my_profile");if(q.error)throw q.error;var row=q.data&&q.data[0];
+  if(row){S.me=rowToMe(row,S.me);if(row.lang&&L[row.lang])S.lang=row.lang;save();start();listen();syncAll();}
+  else onboarding(1);}
+ catch(e){if(S.me)start();else toast(t("err_net"));}
+ if(location.hash.indexOf("access_token")>-1)history.replaceState(null,"",location.pathname);}
+
+/* ========== INICIO ========== */
+var deferredInstall=null;
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferredInstall=e});
+$("sosBtn").onclick=sos;
+$("msgSend").onclick=sendMsg;
+$("msgIn").addEventListener("keydown",function(e){if(e.key==="Enter")sendMsg()});
+load();initCloud();
+if(sb){sb.auth.onAuthStateChange(function(ev,s){if(s&&s.user&&!ME_ID)afterLogin(s.user)});
+ sb.auth.getSession().then(function(r){var s=r.data&&r.data.session;if(s)afterLogin(s.user);else if(!logging)onboarding()}).catch(function(){if(S.me)start();else onboarding()});}
+else{if(S.me)start();else onboarding()}
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(function(){});
+</script>
+</body>
+</html>
