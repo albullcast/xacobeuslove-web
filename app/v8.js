@@ -12,13 +12,17 @@ mascotSVG=function(i,z,dim){i=((+i||0)%10+10)%10;z=z||46;
 /* Vídeo de apertura: cada vez que se abre la app (no al recargar dentro de la misma sesión) y desde el Perfil */
 function showIntro(){if($("introV"))return;
  var d=document.createElement("div");d.id="introV";
- d.innerHTML='<video id="introVid" src="media/intro.mp4?v=2" poster="media/intro-poster.jpg" autoplay muted playsinline preload="auto"></video>'+
+ d.innerHTML='<video id="introVid" src="media/intro.mp4?v=2" poster="media/intro-poster.jpg" playsinline preload="auto"></video>'+
   '<div class="ivbar"><button class="btn s o" id="ivSnd">'+t("intro_sound")+'</button><button class="btn s g" id="ivSkip">'+t("intro_skip")+'</button></div>';
  document.body.appendChild(d);
  var v=$("introVid");function end(){S.introSeen=1;save();try{sessionStorage.setItem("xlIntro","1")}catch(e){}try{v.pause()}catch(e){}d.classList.add("out");setTimeout(function(){d.remove()},350)}
  v.onended=end;
  $("ivSnd").onclick=function(){v.muted=!v.muted;if(!v.muted){v.volume=1;v.play().catch(function(){})}this.classList.toggle("on",!v.muted)};v.onerror=end;$("ivSkip").onclick=end;
- var p=v.play();if(p&&p.catch)p.catch(function(){})}
+ /* Intenta empezar con sonido; si el navegador no lo deja, empieza en silencio y el primer toque lo activa */
+ function snd(on){v.muted=!on;$("ivSnd").classList.toggle("on",on)}
+ snd(true);v.volume=1;var p=v.play();
+ if(p&&p.catch)p.catch(function(){snd(false);v.play().catch(function(){});
+  d.addEventListener("pointerdown",function f(e){if(e.target.id==="ivSkip")return;d.removeEventListener("pointerdown",f);if(e.target.id!=="ivSnd"){snd(true);v.play().catch(function(){})}},true)})}
 
 var _vMe8=vMe;vMe=function(){_vMe8();var x=$("view");if(!x||$("ivWatch"))return;
  x.insertAdjacentHTML("beforeend",'<button class="btn o full" id="ivWatch" style="margin-top:10px">'+t("intro_watch")+'</button>');$("ivWatch").onclick=showIntro};

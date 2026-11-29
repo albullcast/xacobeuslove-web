@@ -340,13 +340,16 @@ var l=document.getElementById("lang").value||"es";
 var st=document.createElement("style");st.textContent="#wIntro{position:fixed;inset:0;z-index:10000;background:#000;display:flex;align-items:center;justify-content:center;transition:opacity .4s}#wIntro.out{opacity:0}#wIntro video{width:100%;height:100%;object-fit:contain}#wIntro .b{position:absolute;left:0;right:0;bottom:calc(20px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;padding:0 18px}#wIntro button{font:600 16px system-ui,sans-serif;border:0;border-radius:999px;padding:12px 20px;min-width:120px;cursor:pointer}#wSnd{background:rgba(255,255,255,.92);color:#2b2116}#wSnd.on{background:#FFD76A}#wSkip{background:#1E7E58;color:#fff}";
 document.head.appendChild(st);
 var d=document.createElement("div");d.id="wIntro";
-d.innerHTML='<video id="wVid" src="app/media/intro.mp4?v=2" poster="app/media/intro-poster.jpg" autoplay muted playsinline preload="auto"></video><div class="b"><button id="wSnd">'+W.snd[l]+'</button><button id="wSkip">'+W.skip[l]+'</button></div>';
+d.innerHTML='<video id="wVid" src="app/media/intro.mp4?v=2" poster="app/media/intro-poster.jpg" playsinline preload="auto"></video><div class="b"><button id="wSnd">'+W.snd[l]+'</button><button id="wSkip">'+W.skip[l]+'</button></div>';
 document.body.appendChild(d);document.body.style.overflow="hidden";
 var v=document.getElementById("wVid");
 function end(){try{sessionStorage.setItem("xlWebIntro","1")}catch(e){}try{v.pause()}catch(e){}d.classList.add("out");document.body.style.overflow="";setTimeout(function(){d.remove()},400)}
 v.onended=end;v.onerror=end;document.getElementById("wSkip").onclick=end;
 document.getElementById("wSnd").onclick=function(){v.muted=!v.muted;if(!v.muted){v.volume=1;v.play().catch(function(){})}this.classList.toggle("on",!v.muted)};
-var p=v.play();if(p&&p.catch)p.catch(function(){});
+var sb=document.getElementById("wSnd");function snd(on){v.muted=!on;sb.classList.toggle("on",on)}
+snd(true);v.volume=1;var p=v.play();
+if(p&&p.catch)p.catch(function(){snd(false);v.play().catch(function(){});
+ d.addEventListener("pointerdown",function f(e){if(e.target.id==="wSkip")return;d.removeEventListener("pointerdown",f);if(e.target.id!=="wSnd"){snd(true);v.play().catch(function(){})}},true)});
 })();
 </script>
 </body>
