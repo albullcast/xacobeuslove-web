@@ -178,7 +178,7 @@ async function loadMeets(){
  var q=await sb.from("meetups").select("id,title,type,place,starts_at,creator_id,meetup_members(user_id)").order("created_at",{ascending:false}).limit(50);if(q.error)return;
  R.meets=(q.data||[]).map(function(m){var mem=m.meetup_members||[],j=mem.some(function(x){return x.user_id===ME_ID});if(j)S.joined[m.id]=1;else delete S.joined[m.id];
   var by=m.creator_id===ME_ID?S.me.name:((person(m.creator_id)||{}).n||"");
-  return{id:m.id,title:m.title,type:m.type,place:m.place,when:m.starts_at?new Date(m.starts_at).toLocaleString(S.lang,{dateStyle:"short",timeStyle:"short"}):"—",n:mem.length-(j?1:0),by:by,remote:true}});}
+  return{id:m.id,title:m.title,type:m.type,place:m.place,when:m.starts_at?new Date(m.starts_at).toLocaleString(S.lang,{dateStyle:"short",timeStyle:"short"}):"—",n:mem.length-(j?1:0),ids:mem.map(function(x){return x.user_id}),by:by,remote:true}});}
 async function loadBiz(){
  var a=await sb.from("albergues").select("id,name,town,camino,stage,beds_free,beds_total,price_eur").limit(300);
  if(!a.error&&a.data&&a.data.length)R.alb=a.data.map(function(x){return{cam:x.camino,id:x.id,n:x.name,town:x.town,st:x.stage||0,beds:x.beds_free,tot:Math.max(x.beds_total||0,x.beds_free,1),eur:x.price_eur}});

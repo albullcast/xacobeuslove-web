@@ -165,8 +165,8 @@ async function vGroup(id){var m=meetOf(id);if(!m)return;GCUR=id;S.gchat=S.gchat|
  $("sendbar").classList.add("hide");drawGroup();
  $("gb").onclick=function(){GCUR=null;S.cSub="meet";go("comp")};
  $("gS").onclick=sendGroup;$("gIn").addEventListener("keydown",function(e){if(e.key==="Enter")sendGroup()});
- if(m.remote&&cloud()){var q=await sb.from("meetup_messages").select("id,sender_id,body,created_at").eq("meetup_id",id).order("created_at").limit(300);
-  if(!q.error){var ids={};S.gchat[id]=(q.data||[]).map(function(x){ids[x.sender_id]=1;return{id:x.id,me:x.sender_id===ME_ID?1:0,u:x.sender_id,t:x.body,at:x.created_at}});
+ if(m.remote&&cloud()){var q=await sb.from("meetup_messages").select("id,sender_id,body,created_at").eq("meetup_id",id).order("created_at",{ascending:false}).limit(300);
+  if(!q.error){var ids={};S.gchat[id]=(q.data||[]).reverse().map(function(x){ids[x.sender_id]=1;return{id:x.id,me:x.sender_id===ME_ID?1:0,u:x.sender_id,t:x.body,at:x.created_at}});
    var miss=Object.keys(ids).filter(function(u){return u!==ME_ID&&!person(u)});if(miss.length){var p=await sb.from("profiles").select(PCOLS).in("id",miss);(p.data||[]).forEach(function(r){R.people.push(mapProfile(r))})}
    save();if(GCUR===id)drawGroup()}}}
 function drawGroup(){var g=(S.gchat||{})[GCUR]||[],el=$("gmsgs");if(!el)return;
@@ -231,3 +231,13 @@ function iosTip(){if(!IOS||STANDALONE||!S.me||S.iosTip)return;if(document.queryS
 
 var _start6=start;start=function(){_start6.apply(this,arguments);setTimeout(iosTip,2500)};
 if(typeof S!=="undefined"&&S&&S.me&&$("view")&&$("view").innerHTML){try{go(S.tab||"comp")}catch(e){}setTimeout(iosTip,2500)}
+
+/* ---------- quién va a la quedada ---------- */
+async function meetPeople(id){var m=meetOf(id);if(!m)return;var ids=(m.ids||[]).slice();
+ if(cloud()){var miss=ids.filter(function(u){return u!==ME_ID&&!person(u)});if(miss.length){var p=await sb.from("profiles").select(PCOLS).in("id",miss);(p.data||[]).forEach(function(r){R.people.push(mapProfile(r))})}}
+ var rows=ids.map(function(u){if(u===ME_ID)return'<div class="row" style="padding:6px 0"><div class="av" style="width:34px;height:34px;font-size:14px;background:var(--green)">★</div><div class="grow"><b>'+esc(S.me.name)+'</b> <span class="sub" style="margin:0">('+t("you")+')</span></div></div>';
+  var p=person(u)||{id:u,n:t("someone"),country:""};return'<div class="row" style="padding:6px 0"><div class="av" style="width:34px;height:34px;font-size:14px;background:'+col(u)+'">'+esc(p.n.charAt(0))+'</div><div class="grow"><b>'+esc(p.n)+'</b> '+(p.c||esc(p.country||""))+'</div></div>'}).join("");
+ if(!ids.length)rows='<p class="sub">👥 '+(m.n||0)+' '+t("people")+'</p>';
+ modal('<h2>👥 '+esc(tx(m.title))+'</h2><p class="sub">'+ids.length+' '+t("people")+'</p><div style="max-height:55vh;overflow:auto">'+rows+'</div><br><button class="btn o full" id="mpX">'+t("close")+'</button>');
+ $("mpX").onclick=closeModal;
+ if(typeof paintAv==="function")document.querySelectorAll("#ov .av").forEach(function(a,i){var u=ids[i];if(u&&u!==ME_ID&&person(u))try{paintAv(a,person(u))}catch(e){}})}

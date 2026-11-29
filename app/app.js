@@ -157,11 +157,12 @@ function allMeets(){if(cloud())return (R.meets&&R.meets.length)?R.meets:MEET0;re
 function vMeet(head){
  var h=(head||'<h2>'+t("meet_t")+'</h2>')+'<p class="sub">'+t("meet_s")+'</p><button class="btn g full" id="nm" style="margin-bottom:12px">'+t("new_meet")+'</button>';
  allMeets().forEach(function(m){var j=!!S.joined[m.id];
-  h+='<div class="card"><div class="row"><div class="av" style="background:'+(m.type==="dine"?"var(--green)":"var(--blue2)")+'">'+(m.type==="dine"?"🍷":"🥾")+'</div><div class="grow"><b>'+esc(tx(m.title))+'</b><div style="font-size:13px;color:var(--mut)">📍 '+esc(m.place)+' · 🕖 '+esc(m.when)+'</div><div style="font-size:12px;color:var(--mut)">👥 '+(m.n+(j?1:0))+' '+t("people")+' · '+esc(m.by)+'</div></div><button class="btn s '+(j?"o":"")+'" data-j="'+m.id+'">'+(j?t("joined"):t("join"))+'</button></div></div>';});
+  h+='<div class="card"><div class="row"><div class="av" style="background:'+(m.type==="dine"?"var(--green)":"var(--blue2)")+'">'+(m.type==="dine"?"🍷":"🥾")+'</div><div class="grow"><b>'+esc(tx(m.title))+'</b><div style="font-size:13px;color:var(--mut)">📍 '+esc(m.place)+' · 🕖 '+esc(m.when)+'</div><div style="font-size:12px;color:var(--mut)"><span data-pl="'+m.id+'" style="cursor:pointer;text-decoration:underline dotted">👥 '+(m.n+(j?1:0))+' '+t("people")+'</span> · '+esc(m.by)+'</div></div><button class="btn s '+(j?"o":"")+'" data-j="'+m.id+'">'+(j?t("joined"):t("join"))+'</button></div></div>';});
  $("view").innerHTML=h;
  $("view").querySelectorAll("[data-j]").forEach(function(b){b.onclick=async function(){var id=b.dataset.j,m=allMeets().filter(function(x){return x.id===id})[0];
   if(m&&m.remote){b.disabled=true;var r=S.joined[id]?await sb.from("meetup_members").delete().eq("meetup_id",id).eq("user_id",ME_ID):await sb.from("meetup_members").insert({meetup_id:id,user_id:ME_ID});if(r.error)toast(t("err_net"));await loadMeets();save();go("comp");return}
   if(S.joined[id])delete S.joined[id];else S.joined[id]=1;save();go("comp")}});
+ $("view").querySelectorAll("[data-pl]").forEach(function(b){b.onclick=function(){meetPeople(b.dataset.pl)}});
  $("nm").onclick=newMeet;}
 function newMeet(){
  modal('<h2>'+t("new_meet").replace("+ ","")+'</h2><label>'+t("m_title")+'</label><input id="qT" maxlength="60"><label>'+t("m_type")+'</label><select id="qY"><option value="walk">'+t("walk")+'</option><option value="dine">'+t("dine")+'</option></select><label>'+t("m_place")+'</label><input id="qP" maxlength="60"><label>'+t("m_when")+'</label><input id="qW" type="datetime-local"><br><br><button class="btn g full" id="qS">'+t("m_save")+'</button><br><br><button class="btn o full" id="qC">'+t("m_cancel")+'</button>');
