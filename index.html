@@ -348,8 +348,10 @@ v.onended=end;v.onerror=end;document.getElementById("wSkip").onclick=end;
 var sb=document.getElementById("wSnd");function snd(on){v.muted=!on;sb.textContent=(on?W.mute:W.snd)[l];sb.classList.toggle("on",!on)}
 sb.onclick=function(){snd(v.muted);if(!v.muted)v.play().catch(function(){})};
 snd(true);v.volume=1;var p=v.play();
-if(p&&p.catch)p.catch(function(){d.insertAdjacentHTML("beforeend",'<button id="wGo">'+W.go[l]+'</button>');
- document.getElementById("wGo").onclick=function(){this.remove();snd(true);v.play().catch(function(){snd(false);v.play().catch(function(){})})}});
+if(p&&p.catch)p.catch(function(){snd(false);v.play().catch(function(){});
+ function on(e){if(e&&e.target&&e.target.id==="wSkip")return;off();if(e&&e.target&&e.target.id==="wSnd")return;snd(true);v.play().catch(function(){})}
+ function off(){["pointerdown","touchstart","keydown"].forEach(function(n){document.removeEventListener(n,on,true)})}
+ ["pointerdown","touchstart","keydown"].forEach(function(n){document.addEventListener(n,on,true)})});
 })();
 </script>
 </body>

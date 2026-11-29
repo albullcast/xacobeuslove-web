@@ -24,8 +24,11 @@ v.onerror=end;$("ivSkip").onclick=end;
  var sb=$("ivSnd");function snd(on){v.muted=!on;sb.textContent=t(on?"intro_mute":"intro_sound");sb.classList.toggle("on",!on)}
  sb.onclick=function(){snd(v.muted);if(!v.muted)v.play().catch(function(){})};
  snd(true);v.volume=1;var p=v.play();
- if(p&&p.catch)p.catch(function(){d.insertAdjacentHTML("beforeend",'<button id="ivGo">'+t("intro_go")+'</button>');
-  $("ivGo").onclick=function(){this.remove();snd(true);v.play().catch(function(){snd(false);v.muted=true;v.play().catch(function(){})})}})}
+ /* Si el navegador no deja sonar solo, arranca igualmente (en silencio) y el primer toque en cualquier sitio pone el sonido */
+ if(p&&p.catch)p.catch(function(){snd(false);v.play().catch(function(){});
+  function on(e){if(e&&e.target&&e.target.id==="ivSkip")return;off();if(e&&e.target&&e.target.id==="ivSnd")return;snd(true);v.play().catch(function(){})}
+  function off(){["pointerdown","touchstart","keydown"].forEach(function(n){document.removeEventListener(n,on,true)})}
+  ["pointerdown","touchstart","keydown"].forEach(function(n){document.addEventListener(n,on,true)})})}
 
 var _vMe8=vMe;vMe=function(){_vMe8();var x=$("view");if(!x||$("ivWatch"))return;
  x.insertAdjacentHTML("beforeend",'<button class="btn o full" id="ivWatch" style="margin-top:10px">'+t("intro_watch")+'</button>');$("ivWatch").onclick=showIntro};
