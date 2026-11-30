@@ -48,10 +48,10 @@ var _vAlb7=vAlb;vAlb=function(){var tab=S.albTab;
 
 function addOcioChip(){var a=document.querySelector('#view [data-a="aloj"]');if(!a||document.querySelector('#view [data-a="ocio"]'))return;
  a.insertAdjacentHTML("afterend",'<button class="chip'+(S.albTab==="ocio"?" on":"")+'" data-a="ocio">🎉 '+t("t_ocio")+'</button>');
- document.querySelector('#view [data-a="ocio"]').onclick=function(){S.albTab="ocio";save();vAlb()}}
+ document.querySelector('#view [data-a="ocio"]').onclick=function(){S.albTab="ocio";S.negLim=30;save();vAlb()}}
 
 function negView(tab){var oc=tab==="ocio",K=oc?OCIO_K:ALOJ_K,fk=oc?"ocioF":"alojF",f=S[fk]||"all",ci=camIdx(S.me.camino),me=S.me.stage||1;
- var all=(R.neg||[]).filter(function(x){if(camIdx(x.camino)!==ci||(oc?x.kind!=="ocio":x.kind==="ocio")||!evOk(x))return false;if(x.lat!=null&&x.lng!=null){x._km=kmToRoute(+x.lat,+x.lng,S.me.camino);return x._km<=4}x._km=null;return true});
+ var all=(R.neg||[]).filter(function(x){if(camIdx(x.camino)!==ci||(oc?x.kind!=="ocio":x.kind==="ocio")||!evOk(x))return false;if(x.lat!=null&&x.lng!=null){if(x._kc!==S.me.camino){x._km=kmToRoute(+x.lat,+x.lng,S.me.camino);x._kc=S.me.camino}return x._km<=4}x._km=null;return true});
  var has={};all.forEach(function(x){has[oc?x.category:x.kind]=1});
  var K2=K.filter(function(k){return has[k[0]]});if(f!=="all"&&!has[f])f="all";
  var list=all.filter(function(x){return f==="all"||(oc?x.category:x.kind)===f}).sort(function(a,b){if(f==="evento")return new Date(a.starts_at)-new Date(b.starts_at);return Math.abs((a.stage||0)-me)-Math.abs((b.stage||0)-me)||(a.price_eur||0)-(b.price_eur||0)});
@@ -59,18 +59,19 @@ function negView(tab){var oc=tab==="ocio",K=oc?OCIO_K:ALOJ_K,fk=oc?"ocioF":"aloj
  if(K2.length>1)h+='<div class="chips nf">'+[["all","✨","f_all"]].concat(K2).map(function(k){return'<button class="chip'+(f===k[0]?" on":"")+'" data-nf="'+k[0]+'">'+k[1]+' '+t(k[2])+'</button>'}).join("")+'</div>';
  if(!list.length){var T=townsList(S.me.camino);h+='<p class="sub">'+t("neg_none")+'</p>';
   T.forEach(function(town,i){h+='<div class="card"><div class="row" style="margin-bottom:8px"><span class="dn">'+(i+1)+'</span><b class="grow">'+esc(town)+'</b></div><div class="agrid">'+K.map(function(k){return'<a class="btn s o" target="_blank" rel="noopener" href="'+mapsUrl(k[3]+" "+town)+'">'+k[1]+' '+t(k[2])+'</a>'}).join("")+'</div></div>'});return h}
- var lastTown=null;
+ var lastTown=null,lim=S.negLim||30,more=list.length-lim;if(more>0)list=list.slice(0,lim);
  list.forEach(function(x){var k=K.filter(function(k){return k[0]===(oc?x.category:x.kind)})[0]||K[0],tel=telUrl(x.phone);
   if(x.town!==lastTown){lastTown=x.town;h+='<h3 class="ntown">📍 '+esc(x.town)+(x.stage===me?' <span class="tag g">'+t("you_here")+'</span>':'')+'</h3>'}
   h+='<div class="card neg"><div class="row"><div class="av" style="background:'+(oc?"var(--gold)":"var(--blue2)")+'">'+k[1]+'</div><div class="grow"><b>'+esc(x.name)+'</b><div style="font-size:13px;color:var(--mut)">'+t(k[2])+(x.price_eur!=null?' · '+t("from_eur").replace("{n}",esc(x.price_eur)):'')+(x._km!=null?' · '+(x._km<.3?t("on_route"):t("km_route").replace("{n}",x._km.toFixed(1).replace(".",/^(en|ja|ko|zh)$/.test(S.lang)?".":","))):'')+'</div>'+(x.category==="evento"&&x.starts_at?'<div class="evw">📅 '+esc(evWhen(x))+'</div>':'')+'</div></div>'+
    (x.description?'<p style="font-size:14px;margin:8px 0 0">'+esc(x.description)+'</p>':'')+
    '<div class="nbtn">'+(tel?'<a class="btn s g" href="'+tel+'">'+t("call")+'</a>':'')+'<a class="btn s o" target="_blank" rel="noopener" href="'+(x.lat!=null?mapsUrl(x.lat+","+x.lng):mapsUrl(x.name.replace(/ · prueba$/,"")+", "+x.town))+'">'+t("howto")+'</a></div></div>'});
+ if(more>0)h+='<button class="btn o full" id="negMore" style="margin:4px 0 8px">⬇ +'+more+'</button>';
  var st=stageOf(S.me.camino,me),kf=K.filter(function(k){return k[0]===f})[0];
  h+='<a class="btn o full" style="margin-top:6px" target="_blank" rel="noopener" href="'+mapsUrl((kf?kf[3]:(oc?"qué hacer":"alojamiento"))+" "+st.b)+'">'+t("more_maps")+'</a>';
  return h}
 
-function bindNeg(tab){var fk=tab==="ocio"?"ocioF":"alojF";
- document.querySelectorAll("#view [data-nf]").forEach(function(b){b.onclick=function(){S[fk]=b.dataset.nf;save();vAlb()}})}
+function bindNeg(tab){var fk=tab==="ocio"?"ocioF":"alojF",nm=$("negMore");if(nm)nm.onclick=function(){var y=window.scrollY;S.negLim=(S.negLim||30)+40;vAlb();window.scrollTo(0,y)};
+ document.querySelectorAll("#view [data-nf]").forEach(function(b){b.onclick=function(){S[fk]=b.dataset.nf;S.negLim=30;save();vAlb()}})}
 
 (function(){var s=document.createElement("style");s.textContent=
  ".nbtn a.btn,.agrid a.btn{text-decoration:none}.ntown{font-size:16px;margin:16px 2px 8px}.nbtn{display:flex;gap:8px;margin-top:10px}.nbtn .btn{flex:1;text-align:center;padding:12px 8px;font-size:15px}"+
