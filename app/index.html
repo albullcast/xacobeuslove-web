@@ -78,7 +78,17 @@
   <nav class="wood" id="nav"></nav>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>/* SAI · vigilante de arranque: guarda los errores desde el primer instante y, si la app se queda en blanco por un fallo, se repara sola (una vez cada 10 min) */
+(function(){var E=window.__xlErr=[];function add(m,s,l,st){if(E.length<30)E.push({m:String(m||"").slice(0,500),s:String(s||""),l:l||0,st:String(st||"").slice(0,2000)})}
+window.addEventListener("error",function(e){if(e&&e.message)add(e.message,e.filename,e.lineno,e.error&&e.error.stack);else if(e&&e.target&&e.target.src)add("No carga: "+e.target.src,e.target.src,0,"")},true);
+setTimeout(function(){try{var v=document.getElementById("view"),own=E.filter(function(x){return x.s.indexOf(location.origin)===0||x.s.indexOf("supabase")>-1});
+ if(!v||v.children.length||document.getElementById("ov")||!own.length)return;var last=+localStorage.getItem("xlSafeAt")||0;if(Date.now()-last<6e5)return;
+ localStorage.setItem("xlSafeAt",Date.now());sessionStorage.setItem("xlSafe","1");
+ var done=function(){location.reload()};var p=[];if(window.caches)p.push(caches.keys().then(function(k){return Promise.all(k.map(function(x){return caches.delete(x)}))}));
+ if(navigator.serviceWorker)p.push(navigator.serviceWorker.getRegistrations().then(function(r){return Promise.all(r.map(function(x){return x.unregister()}))}));
+ Promise.all(p).then(done,done)}catch(x){}},10000)})();</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js"></script>
+<script>window.supabase||document.write('<script src="https://unpkg.com/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js"><\/script>')</script>
 <script src="textos.js?v=66"></script>
 <script src="app.js?v=92"></script>
 <script src="v5t.js?v=66"></script>
@@ -95,5 +105,6 @@
 <script src="v13.js?v=97"></script>
 <script src="v14.js?v=94"></script>
 <script src="v15.js?v=100"></script>
+<script src="v16.js?v=101"></script>
 </body>
 </html>

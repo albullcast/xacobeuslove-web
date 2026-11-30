@@ -8,7 +8,7 @@ header{position:sticky;top:0;z-index:5;padding:12px 16px;padding-top:max(12px,en
 header b{font-family:Georgia,serif;letter-spacing:.1em;flex:1}header a{color:#f3e9d2;font-size:14px}
 main{max-width:720px;margin:0 auto;padding:14px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.stats div{background:#fff;border:1px solid #e3d5b4;border-radius:12px;padding:8px;text-align:center;font-size:12px;color:var(--mut)}.stats b{display:block;font-size:22px;color:#5a3a1a}
-.tabs{display:flex;gap:8px;margin-bottom:12px}.tabs button{flex:1;padding:11px;border-radius:12px;border:2px solid var(--g);background:#fff;font:700 15px system-ui;color:#5a3a1a}.tabs button.on{background:#5a3a1a;color:#ffd76a}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.tabs button{min-width:44%}.tabs button{flex:1;padding:11px;border-radius:12px;border:2px solid var(--g);background:#fff;font:700 15px system-ui;color:#5a3a1a}.tabs button.on{background:#5a3a1a;color:#ffd76a}
 .card{background:#fff;border:1px solid #e3d5b4;border-radius:16px;padding:12px;margin-bottom:12px;box-shadow:0 2px 8px rgba(90,58,26,.08)}
 .pics{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.pics figure{margin:0}.pics img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;background:#eee}.pics figcaption{font-size:12px;color:var(--mut);text-align:center}
 .row{display:flex;gap:8px}.row button{flex:1}
@@ -18,7 +18,7 @@ button.b{padding:12px;border:0;border-radius:12px;font:800 15px system-ui;color:
 </style></head><body>
 <header><b>🛡️ MODERACIÓN</b><a href="./">‹ App</a></header>
 <main id="m"><p class="empty">Cargando…</p></main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js"></script>
 <script>
 var sb=window.supabase.createClient("https://bvvtizzwafehrcmergrw.supabase.co","sb_publishable_rv392YkUvguImZMQBauYrQ_Cl61ClwL"),TAB="ver",ME=null;
 function $(i){return document.getElementById(i)}
@@ -31,9 +31,18 @@ async function init(){var s=await sb.auth.getSession();ME=s.data.session&&s.data
  draw()}
 async function draw(){var st=(await sb.rpc("admin_stats")).data||{};
  var h='<div class="stats"><div><b>'+(st.users||0)+'</b>peregrinos</div><div><b>'+(st.today||0)+'</b>activos hoy</div><div><b>'+(st.matches||0)+'</b>matches</div><div><b>'+(st.messages||0)+'</b>mensajes</div><div><b>'+(st.pending||0)+'</b>verificaciones</div><div><b>'+(st.reports||0)+'</b>denuncias</div></div>'+
- '<div class="tabs"><button id="tV" class="'+(TAB==="ver"?"on":"")+'">✓ Verificar ('+(st.pending||0)+')</button><button id="tR" class="'+(TAB==="rep"?"on":"")+'">⚠️ Denuncias ('+(st.reports||0)+')</button><button id="tQ" class="'+(TAB==="qr"?"on":"")+'">📜 Sellos QR</button></div><div id="list"><p class="empty">Cargando…</p></div>';
- $("m").innerHTML=h;$("tV").onclick=function(){TAB="ver";draw()};$("tR").onclick=function(){TAB="rep";draw()};$("tQ").onclick=function(){TAB="qr";draw()};
- if(TAB==="ver")drawVer();else if(TAB==="qr")drawQR();else drawRep()}
+ '<div class="tabs"><button id="tV" class="'+(TAB==="ver"?"on":"")+'">✓ Verificar ('+(st.pending||0)+')</button><button id="tR" class="'+(TAB==="rep"?"on":"")+'">⚠️ Denuncias ('+(st.reports||0)+')</button><button id="tQ" class="'+(TAB==="qr"?"on":"")+'">📜 Sellos QR</button><button id="tE" class="'+(TAB==="err"?"on":"")+'">🩺 Errores</button></div><div id="list"><p class="empty">Cargando…</p></div>';
+ $("m").innerHTML=h;$("tV").onclick=function(){TAB="ver";draw()};$("tR").onclick=function(){TAB="rep";draw()};$("tQ").onclick=function(){TAB="qr";draw()};$("tE").onclick=function(){TAB="err";draw()};
+ if(TAB==="ver")drawVer();else if(TAB==="qr")drawQR();else if(TAB==="err")drawErr();else drawRep()}
+/* Errores que la app ha encontrado en los móviles de los usuarios (últimos 30 días), agrupados */
+async function drawErr(){var q=await sb.from("app_errors").select("msg,src,line,stack,ua,lang,tab,ver,created_at").order("created_at",{ascending:false}).limit(500);
+ if(q.error){$("list").innerHTML='<div class="msg">Falta ejecutar el SQL «SAI · registro de errores» en Supabase.<br><br><a href="sql.html">Abrir la página del SQL ›</a></div>';return}
+ var L=q.data||[];if(!L.length){$("list").innerHTML='<p class="empty">✅ Ningún error en los últimos 30 días.</p>';return}
+ var G={},O=[];L.forEach(function(e){var k=e.msg+"|"+e.src+"|"+e.line;if(!G[k]){G[k]={e:e,n:0,last:e.created_at,ver:{},tab:{}};O.push(G[k])}var g=G[k];g.n++;g.ver[e.ver||"?"]=1;g.tab[e.tab||"?"]=1});
+ $("list").innerHTML='<p class="empty" style="padding:4px 0 10px">'+L.length+' errores · '+O.length+' distintos</p>'+O.map(function(g){var e=g.e,mob=/iPhone|iPad/.test(e.ua)?"iPhone":/Android/.test(e.ua)?"Android":"Ordenador";
+  return'<div class="card"><b>'+esc(e.msg)+'</b><br><span class="tag">×'+g.n+'</span><span class="tag">'+mob+'</span><span class="tag">pantalla: '+esc(Object.keys(g.tab).join(", "))+'</span><span class="tag">versión: '+esc(Object.keys(g.ver).join(", "))+'</span><br><small style="color:var(--mut)">'+esc(e.src||"")+(e.line?':'+e.line:'')+' · último: '+when(g.last)+'</small>'+(e.stack?'<details><summary style="font-size:13px;color:var(--mut)">Detalle técnico</summary><pre style="white-space:pre-wrap;font-size:11px">'+esc(e.stack)+'</pre></details>':'')+'</div>'}).join("")+
+  '<button class="b r" id="eClr" style="width:100%">🗑️ Vaciar la lista (ya arreglados)</button>';
+ $("eClr").onclick=async function(){if(!confirm("¿Borrar todos los errores guardados?"))return;await sb.from("app_errors").delete().gte("created_at","2000-01-01");draw()}}
 /* Carteles con el sello QR de cada negocio: el peregrino lo escanea con la cámara y se le sella la credencial */
 function qrSrc(id,n){return"https://api.qrserver.com/v1/create-qr-code/?size="+(n||600)+"x"+(n||600)+"&margin=16&data="+encodeURIComponent("https://xacobeuslove.com/app/?sello="+id)}
 async function drawQR(){var q=await sb.from("negocios").select("id,name,town,kind,test").order("town").limit(1000);

@@ -1,0 +1,67 @@
+# XACOBEUS LOVE · Vigilante 24 h
+# Cada hora comprueba que la web, la app, la base de datos y los vídeos responden y que el código de la app no está roto.
+# Si algo falla abre un aviso («issue») en GitHub, que te llega por correo; cuando se arregla lo cierra solo.
+name: Vigilante 24h
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+  issues: write
+jobs:
+  vigilar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Comprobar el código de la app
+        id: codigo
+        continue-on-error: true
+        run: |
+          fallos=""
+          for f in app/*.js; do node --check "$f" 2>/tmp/err.txt || fallos="$fallos\n- $f: $(head -c 300 /tmp/err.txt)"; done
+          for f in app/index.html index.html; do grep -q "</html>" "$f" || fallos="$fallos\n- $f incompleto"; done
+          for s in $(grep -o 'src="v[0-9]*\.js?v=[0-9]*"\|src="[a-z0-9]*\.js?v=[0-9]*"' app/index.html | sed 's/src="//;s/?.*//'); do [ -f "app/$s" ] || fallos="$fallos\n- falta app/$s"; done
+          if [ -n "$fallos" ]; then printf "%b" "$fallos" > /tmp/codigo.txt; exit 1; fi
+      - name: Comprobar que todo responde
+        id: web
+        if: github.event_name != 'push'
+        continue-on-error: true
+        run: |
+          fallos=""
+          chk(){ code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 25 -A "XacobeusVigilante/1.0" "$@" || true); code=${code:-0}; [ "$code" -ge 200 ] && [ "$code" -lt 400 ] || fallos="$fallos\n- ${!#} → $code"; }
+          for i in 1 2; do
+            fallos=""
+            chk https://xacobeuslove.com/
+            chk https://xacobeuslove.com/app/
+            chk https://xacobeuslove.com/app/app.js
+            chk https://xacobeuslove.com/app/v16.js
+            chk -r 0-1000 https://xacobeuslove.com/app/media/intro.mp4
+            chk https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js
+            chk -H "apikey: sb_publishable_rv392YkUvguImZMQBauYrQ_Cl61ClwL" https://bvvtizzwafehrcmergrw.supabase.co/auth/v1/health
+            [ -z "$fallos" ] && break
+            sleep 90
+          done
+          if [ -n "$fallos" ]; then printf "%b" "$fallos" > /tmp/web.txt; exit 1; fi
+      - name: Avisar o cerrar el aviso
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          T="🚨 XACOBEUS LOVE: algo no funciona"
+          abierto=$(gh issue list --state open --search "in:title \"$T\"" --json number --jq '.[0].number' || true)
+          if [ "${{ steps.codigo.outcome }}" = "failure" ] || [ "${{ steps.web.outcome }}" = "failure" ]; then
+            {
+              echo "El vigilante ha encontrado un problema ($(TZ=Europe/Madrid date '+%d/%m/%Y %H:%M') hora de Madrid):"; echo
+              [ -f /tmp/codigo.txt ] && { echo "**Código de la app**"; cat /tmp/codigo.txt; echo; }
+              [ -f /tmp/web.txt ] && { echo "**No responde**"; cat /tmp/web.txt; echo; }
+              echo; echo "Pásale este aviso a Claude para que lo arregle. Este aviso se cerrará solo cuando todo vuelva a funcionar."
+            } > /tmp/cuerpo.md
+            if [ -n "$abierto" ]; then gh issue comment "$abierto" --body-file /tmp/cuerpo.md; else gh issue create --title "$T" --body-file /tmp/cuerpo.md; fi
+            exit 1
+          elif [ -n "$abierto" ] && [ "${{ github.event_name }}" != "push" ]; then
+            gh issue close "$abierto" --comment "✅ Todo vuelve a funcionar ($(TZ=Europe/Madrid date '+%d/%m/%Y %H:%M'))."
+          fi

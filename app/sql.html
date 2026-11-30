@@ -9,6 +9,7 @@ a.b{background:#1F74B8}textarea{width:100%;box-sizing:border-box;height:90px;fon
 <h1>📋 SQL para Supabase</h1>
 <p>1) Pulsa <b>Copiar parte 1</b>. 2) Pulsa <b>Abrir Supabase</b>, pega en el cuadro negro y pulsa <b>Correr</b>. 3) Vuelve aquí y haz lo mismo con la parte 2.</p>
 <div class="box" style="border-color:#2E9E5B"><b>🆕 Credencial con sellos, vídeo de perfil y avisos de quedadas</b><button id="c10">Copiar novedades</button><textarea id="t10" readonly>Cargando…</textarea><p>Activa los sellos de la credencial, el vídeo de perfil y los avisos al móvil de quedadas y alertas en tu etapa. Ejecútalo después del de alojamientos y ocio. Se puede ejecutar varias veces.</p></div>
+<div class="box" style="border-color:#2E9E5B"><b>🆕 SAI · registro de errores</b><button id="c11">Copiar SAI</button><textarea id="t11" readonly>Cargando…</textarea><p>Guarda los fallos que la app encuentre en los móviles de los usuarios para verlos en el panel de moderación › Errores. Se puede ejecutar varias veces.</p></div>
 <div class="box"><b>Parte 1</b><button id="c1">Copiar parte 1</button><textarea id="t1" readonly>Cargando…</textarea></div>
 <div class="box"><b>Parte 2</b><button id="c2">Copiar parte 2</button><textarea id="t2" readonly>Cargando…</textarea></div>
 <div class="box"><b>Parte 3 · Panel de moderación</b><button id="c4">Copiar parte 3</button><textarea id="t4" readonly>Cargando…</textarea><p>Después abre <a href="admin.html">xacobeuslove.com/app/admin.html</a> desde el mismo móvil donde tienes la app abierta con tu cuenta. El primero que entra se queda como administrador.</p></div>
@@ -21,10 +22,10 @@ a.b{background:#1F74B8}textarea{width:100%;box-sizing:border-box;height:90px;fon
 <a class="b" href="https://supabase.com/dashboard/project/bvvtizzwafehrcmergrw/sql/new" target="_blank" rel="noopener">Abrir Supabase (consulta nueva) ↗</a>
 <small>Si el botón de copiar no funciona: mantén pulsado dentro del cuadro de texto › Seleccionar todo › Copiar.</small>
 <script>
-var FILES={1:"supabase-parte1.sql",2:"supabase-parte2.sql",3:"funcion-push.ts",4:"supabase-parte3.sql",5:"supabase-pruebas.sql",6:"supabase-pruebas-borrar.sql",7:"supabase-negocios.sql",8:"supabase-fotos.sql",9:"supabase-alertas.sql",10:"supabase-v15.sql"};
+var FILES={1:"supabase-parte1.sql",2:"supabase-parte2.sql",3:"funcion-push.ts",4:"supabase-parte3.sql",5:"supabase-pruebas.sql",6:"supabase-pruebas-borrar.sql",7:"supabase-negocios.sql",8:"supabase-fotos.sql",9:"supabase-alertas.sql",10:"supabase-v15.sql",11:"supabase-sai.sql"};
 function load(n){return fetch(FILES[n]+"?"+Date.now()).then(function(r){return r.text()}).then(function(s){document.getElementById("t"+n).value=s})}
-load(1);load(2);load(3);load(4);load(5);load(6);load(7);load(8);load(9);load(10);
-[1,2,3,4,5,6,7,8,9,10].forEach(function(n){document.getElementById("c"+n).onclick=function(){var t=document.getElementById("t"+n),b=this;
+load(1);load(2);load(3);load(4);load(5);load(6);load(7);load(8);load(9);load(10);load(11);
+[1,2,3,4,5,6,7,8,9,10,11].forEach(function(n){document.getElementById("c"+n).onclick=function(){var t=document.getElementById("t"+n),b=this;
  function done(){b.textContent=n===3?"✓ Función copiada":n>4?"✓ Copiado":"✓ Copiada la parte "+(n===4?3:n);b.classList.add("ok")}
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t.value).then(done,function(){t.focus();t.select();document.execCommand("copy");done()});
  else{t.focus();t.select();document.execCommand("copy");done()}}});
