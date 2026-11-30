@@ -7,7 +7,7 @@ var V11T={
 
 var OBR=[42.88065,-8.54497],OBR_KM=.25;
 /* Vídeos de la llegada, en orden. Si alguno no está, se salta; si no hay ninguno, se usa el de presentación */
-var OBR_VIDEOS=["media/obradoiro1.mp4?v=1","media/obradoiro2.mp4?v=1"];
+var OBR_VIDEOS=["media/obradoiro1.mp4?v=2","media/obradoiro2.mp4?v=2"];
 
 function obradoiroShow(){if($("obrV")||$("introV"))return;var list=OBR_VIDEOS.slice(),played=0,i=0;
  var d=document.createElement("div");d.id="obrV";
