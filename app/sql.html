@@ -12,6 +12,7 @@ a.b{background:#1F74B8}textarea{width:100%;box-sizing:border-box;height:90px;fon
 <div class="box"><b>Parte 2</b><button id="c2">Copiar parte 2</button><textarea id="t2" readonly>Cargando…</textarea></div>
 <div class="box"><b>Parte 3 · Panel de moderación</b><button id="c4">Copiar parte 3</button><textarea id="t4" readonly>Cargando…</textarea><p>Después abre <a href="admin.html">xacobeuslove.com/app/admin.html</a> desde el mismo móvil donde tienes la app abierta con tu cuenta. El primero que entra se queda como administrador.</p></div>
 <div class="box"><b>Usuarios de prueba · 50 cuentas y quedadas</b><button id="c5">Copiar usuarios de prueba</button><textarea id="t5" readonly>Cargando…</textarea><p>Crea prueba01…prueba50@xacobeuslove.com con perfil, 5 quedadas (una de 50 personas) y mensajes en sus chats de grupo. La contraseña está en las primeras líneas. Se puede ejecutar varias veces sin duplicar.</p></div>
+<div class="box"><b>Camino Alerta · avisos de peligros</b><button id="c9">Copiar Camino Alerta</button><textarea id="t9" readonly>Cargando…</textarea><p>Activa los avisos de peligros en el Camino (animales sueltos, árboles caídos, accidentes…). Ejecútalo una vez.</p></div>
 <div class="box"><b>Fotos privadas y de una vista</b><button id="c8">Copiar fotos privadas</button><textarea id="t8" readonly>Cargando…</textarea><p>Activa en el chat las fotos privadas y las de «ver una vez». Ejecútalo una vez.</p></div>
 <div class="box"><b>Alojamientos, ocio, albergues y menús de prueba</b><button id="c7">Copiar alojamientos y ocio</button><textarea id="t7" readonly>Cargando…</textarea><p>Crea la tabla de negocios y añade sitios de prueba en todos los pueblos del Camino Francés y del Portugués. Se puede ejecutar varias veces.</p></div>
 <div class="box"><b>Borrar usuarios de prueba</b><button id="c6" style="background:#A52D24">Copiar borrado de pruebas</button><textarea id="t6" readonly>Cargando…</textarea><p>Borra solo los datos de prueba: cuentas prueba01…prueba50, sus quedadas y los alojamientos, ocio, albergues y menús marcados como prueba. Úsalo antes del lanzamiento.</p></div>
@@ -19,10 +20,10 @@ a.b{background:#1F74B8}textarea{width:100%;box-sizing:border-box;height:90px;fon
 <a class="b" href="https://supabase.com/dashboard/project/bvvtizzwafehrcmergrw/sql/new" target="_blank" rel="noopener">Abrir Supabase (consulta nueva) ↗</a>
 <small>Si el botón de copiar no funciona: mantén pulsado dentro del cuadro de texto › Seleccionar todo › Copiar.</small>
 <script>
-var FILES={1:"supabase-parte1.sql",2:"supabase-parte2.sql",3:"funcion-push.ts",4:"supabase-parte3.sql",5:"supabase-pruebas.sql",6:"supabase-pruebas-borrar.sql",7:"supabase-negocios.sql",8:"supabase-fotos.sql"};
+var FILES={1:"supabase-parte1.sql",2:"supabase-parte2.sql",3:"funcion-push.ts",4:"supabase-parte3.sql",5:"supabase-pruebas.sql",6:"supabase-pruebas-borrar.sql",7:"supabase-negocios.sql",8:"supabase-fotos.sql",9:"supabase-alertas.sql"};
 function load(n){return fetch(FILES[n]+"?"+Date.now()).then(function(r){return r.text()}).then(function(s){document.getElementById("t"+n).value=s})}
-load(1);load(2);load(3);load(4);load(5);load(6);load(7);load(8);
-[1,2,3,4,5,6,7,8].forEach(function(n){document.getElementById("c"+n).onclick=function(){var t=document.getElementById("t"+n),b=this;
+load(1);load(2);load(3);load(4);load(5);load(6);load(7);load(8);load(9);
+[1,2,3,4,5,6,7,8,9].forEach(function(n){document.getElementById("c"+n).onclick=function(){var t=document.getElementById("t"+n),b=this;
  function done(){b.textContent=n===3?"✓ Función copiada":n>4?"✓ Copiado":"✓ Copiada la parte "+(n===4?3:n);b.classList.add("ok")}
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t.value).then(done,function(){t.focus();t.select();document.execCommand("copy");done()});
  else{t.focus();t.select();document.execCommand("copy");done()}}});

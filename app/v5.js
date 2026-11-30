@@ -143,7 +143,7 @@ function tutorial(){if(document.querySelector(".tut"))return;var sl=[[0,"tut1_t"
 var _start=start;start=function(){_start.apply(this,arguments);if(!S.tutDone)setTimeout(tutorial,500);setTimeout(checkSafe,1500)};
 
 /* ---------- Mapa + Diario ---------- */
-var _vMap=vMap;vMap=function(){if(S.mSub==="diary")return vDiary();_vMap();$("view").insertAdjacentHTML("afterbegin",subTabs("mSub",[["map",t("m_map")],["diary",t("m_diary")]],"map"))};
+var _vMap=vMap;vMap=function(){if(S.mSub==="diary")return vDiary();_vMap();$("view").insertAdjacentHTML("afterbegin",subTabs("mSub",[["map",t("m_map")],["alert",t("al_tab")],["diary",t("m_diary")]],"map"))};
 R.dsig={};
 async function loadDiary(){if(!cloud())return;var q=await sb.from("diario").select("id,camino,stage,note,photos,created_at").eq("user_id",ME_ID).order("created_at").limit(500);if(q.error){R.diary=null;return}
  R.diary=(q.data||[]).map(function(x){return{id:x.id,cam:x.camino,st:x.stage,note:x.note||"",ph:x.photos||[],at:x.created_at}});
@@ -155,7 +155,7 @@ async function vDiary(){if(cloud()&&!vDiary.busy&&!R.diary){vDiary.busy=1;await 
  var c=S.me.camino,ci=camIdx(c),RS=stagesOf(c),T=townsList(c),E=diaryList().filter(function(e){return camIdx(e.cam)===ci});
  var km=0;RS.forEach(function(s){if(s.id<S.me.stage)km+=s.km});var nm=0;for(var k in (S.masc||{}))if(k.indexOf(ci+":")===0)nm++;
  var nph=0;E.forEach(function(e){nph+=e.ph.length});
- var h=subTabs("mSub",[["map",t("m_map")],["diary",t("m_diary")]],"diary")+'<div class="book"><div class="bcover"><div class="bmasc">'+mascotSVG(9,90)+'</div><h2>'+t("dia_cover")+'</h2><p>'+esc(S.me.name)+' · '+esc(camName(c))+'</p></div>'+
+ var h=subTabs("mSub",[["map",t("m_map")],["alert",t("al_tab")],["diary",t("m_diary")]],"diary")+'<div class="book"><div class="bcover"><div class="bmasc">'+mascotSVG(9,90)+'</div><h2>'+t("dia_cover")+'</h2><p>'+esc(S.me.name)+' · '+esc(camName(c))+'</p></div>'+
   '<p class="sub" style="text-align:center;margin:10px 0">'+t("dia_s")+'</p><div class="dstats"><div><b>'+km+'</b>'+t("dia_km")+'</div><div><b>'+Math.max(0,S.me.stage-1)+'/'+RS.length+'</b>'+t("dia_st")+'</div><div><b>'+nm+'</b>'+t("dia_ma")+'</div><div><b>'+nph+'</b>'+t("dia_ph")+'</div></div>';
  RS.forEach(function(s,i){var es=E.filter(function(e){return e.st===s.id}),got=(S.masc||{})[ci+":"+s.a],cur=s.id===S.me.stage;
   h+='<div class="dpage'+(cur?" cur":"")+'"><div class="row"><span class="dn">'+s.id+'</span><div class="grow"><b>'+esc(s.a)+' → '+esc(s.b)+'</b><div class="sub" style="margin:0">'+s.km+' km'+(cur?' · '+t("you_here"):'')+'</div></div>'+(got?mascotSVG(got.m,44):'')+'</div>';
