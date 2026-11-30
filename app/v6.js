@@ -145,15 +145,15 @@ var _vConv6=vConv;vConv=function(id){_vConv6(id);var c=S.chats[id];
 var _go6=go;go=function(tab,arg){if(tab!=="conv"){if(TYCH){try{sb.removeChannel(TYCH)}catch(e){}TYCH=null}var mi=$("msgImg");if(mi)mi.remove()}return _go6.apply(this,arguments)};
 function markRead(c){if(!c||!c.mid||!cloud())return;if(!c.msgs.some(function(m){return!m.me&&!m.rd}))return;c.msgs.forEach(function(m){if(!m.me)m.rd=1});save();try{Promise.resolve(sb.rpc("mark_read",{p_match:c.mid})).catch(function(){})}catch(e){}}
 loadMsgs=async function(oid){var c=S.chats[oid];if(!c||!c.mid||!cloud())return;
- var cols=["id,sender_id,body,created_at,deleted,read_at,image","id,sender_id,body,created_at,deleted","id,sender_id,body,created_at"],q;
+ var cols=["id,sender_id,body,created_at,deleted,read_at,image,img_kind,viewed_at","id,sender_id,body,created_at,deleted,read_at,image","id,sender_id,body,created_at,deleted","id,sender_id,body,created_at"],q;
  for(var i=0;i<cols.length;i++){q=await sb.from("messages").select(cols[i]).eq("match_id",c.mid).order("created_at",{ascending:false}).limit(300);if(!q.error)break}if(q.error)return;q.data=(q.data||[]).reverse();
  var old={};c.msgs.forEach(function(m){if(m.id)old[m.id]=m});
- c.msgs=(q.data||[]).map(function(m){var o=old[m.id]||{};return{id:m.id,me:m.sender_id===ME_ID?1:0,t:m.deleted?"":m.body,del:m.deleted?1:0,at:m.created_at,tr:o.tr||null,rd:m.read_at?1:0,img:m.image||null,src:(o.src&&((o.srcExp||0)>Date.now()+60000||String(o.src).indexOf("data:")===0))?o.src:null,srcExp:o.srcExp||0,shown:o.shown||0}});save();
+ c.msgs=(q.data||[]).map(function(m){var o=old[m.id]||{};return{id:m.id,me:m.sender_id===ME_ID?1:0,t:m.deleted?"":m.body,del:m.deleted?1:0,at:m.created_at,tr:o.tr||null,rd:m.read_at?1:0,img:m.image||null,ik:m.img_kind||o.ik||"normal",seen:m.viewed_at?1:0,opened:o.opened||(m.viewed_at&&m.sender_id!==ME_ID?1:0),src:(o.src&&((o.srcExp||0)>Date.now()+60000||String(o.src).indexOf("data:")===0))?o.src:null,srcExp:o.srcExp||0,shown:o.shown||0}});save();
  if(S.tab==="conv"&&curConv===oid)markRead(c)};
 /* tiempo real propio de v6: leído, fotos, chat de grupo y avisos */
 function listen6(){if(!cloud()||listen6.on)return;listen6.on=1;
- sb.channel("xl6").on("postgres_changes",{event:"UPDATE",schema:"public",table:"messages"},function(p){var m=p.new;if(!m||!m.read_at)return;for(var k in S.chats)S.chats[k].msgs.forEach(function(x){if(x.id===m.id&&x.me)x.rd=1});save();if(S.tab==="conv")drawMsgs()})
- .on("postgres_changes",{event:"INSERT",schema:"public",table:"messages"},function(p){var m=p.new;setTimeout(function(){var oid=null;for(var k in S.chats){S.chats[k].msgs.forEach(function(x){if(x.id===m.id&&m.image)x.img=m.image});if(S.chats[k].mid===m.match_id)oid=k}
+ sb.channel("xl6").on("postgres_changes",{event:"UPDATE",schema:"public",table:"messages"},function(p){var m=p.new;if(!m||(!m.read_at&&!m.viewed_at))return;for(var k in S.chats)S.chats[k].msgs.forEach(function(x){if(x.id===m.id){if(x.me&&m.read_at)x.rd=1;if(m.viewed_at){x.seen=1;if(!x.me)x.opened=1}}});save();if(S.tab==="conv")drawMsgs()})
+ .on("postgres_changes",{event:"INSERT",schema:"public",table:"messages"},function(p){var m=p.new;setTimeout(function(){var oid=null;for(var k in S.chats){S.chats[k].msgs.forEach(function(x){if(x.id===m.id&&m.image){x.img=m.image;x.ik=m.img_kind||"normal"}});if(S.chats[k].mid===m.match_id)oid=k}
    if(!oid)return;if(m.sender_id===ME_ID){if(S.tab==="conv"&&curConv===oid)drawMsgs();return}if(S.tab==="conv"&&curConv===oid){showTyping(0);markRead(S.chats[oid]);drawMsgs()}
    localNotify(t("nt_msg").replace("{n}",(person(oid)||{}).n||""),m.image?t("nt_photo"):"","m"+m.match_id)},60)})
  .on("postgres_changes",{event:"INSERT",schema:"public",table:"meetup_messages"},function(p){var m=p.new;if(!m)return;var g=(S.gchat=S.gchat||{})[m.meetup_id];if(!g)return;

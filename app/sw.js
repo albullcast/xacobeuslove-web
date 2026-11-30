@@ -1,4 +1,4 @@
-var C="xl-app-v73",F=["./","index.html","textos.js?v=66","app.js?v=66","extra.js?v=63","v5t.js?v=66","v5.js?v=66","v6t.js?v=66","v6.js?v=73","v7.js?v=66","v8.js?v=72","estilo4.css?v=62","icon-192.png","apple-touch-icon.png","estilo1.css?v=60","estilo2.css?v=60","estilo3.css?v=60","manifest.webmanifest","icon.svg","privacidad.html","normas.html"];
+var C="xl-app-v74",F=["./","index.html","textos.js?v=66","app.js?v=66","extra.js?v=63","v5t.js?v=66","v5.js?v=66","v6t.js?v=66","v6.js?v=74","v7.js?v=66","v8.js?v=72","v9.js?v=74","estilo4.css?v=62","icon-192.png","apple-touch-icon.png","estilo1.css?v=60","estilo2.css?v=60","estilo3.css?v=60","manifest.webmanifest","icon.svg","privacidad.html","normas.html"];
 self.addEventListener("install",function(e){e.waitUntil(caches.open(C).then(function(c){return c.addAll(F)}));self.skipWaiting()});
 self.addEventListener("activate",function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x!==C}).map(function(x){return caches.delete(x)}))}));self.clients.claim()});
 self.addEventListener("fetch",function(e){var r=e.request,u=new URL(r.url);
