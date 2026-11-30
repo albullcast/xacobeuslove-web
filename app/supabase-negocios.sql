@@ -5,7 +5,7 @@
 
 create table if not exists public.negocios(
   id uuid primary key default gen_random_uuid(),
-  kind text not null check (kind in ('hotel','rural','pension','hostal','ocio')),
+  kind text not null,
   category text,
   name text not null,
   town text not null,
@@ -22,6 +22,8 @@ create table if not exists public.negocios(
   test boolean not null default false,
   created_at timestamptz not null default now());
 create index if not exists negocios_camino on public.negocios(camino, stage);
+alter table public.negocios drop constraint if exists negocios_kind_check;
+alter table public.negocios add constraint negocios_kind_check check (kind in ('hotel','rural','pension','hostal','camping','caravana','ocio'));
 alter table public.negocios add column if not exists lat double precision;
 alter table public.negocios add column if not exists lng double precision;
 alter table public.negocios add column if not exists starts_at timestamptz;
@@ -171,18 +173,31 @@ insert into public.negocios (kind,category,name,town,camino,stage,price_eur,desc
  ('ocio','tienda','Tienda do Peregrino · prueba','Santiago de Compostela','Camino Portugués',7,5,'Mochilas, chubasqueros, tiritas y recuerdos.',true);
 
 insert into public.negocios (kind,category,name,town,camino,stage,price_eur,description,lat,lng,starts_at,ends_at,test) values
+ ('camping',null,'Camping O Souto · prueba','Sarria','Camino Francés',1,18,'Parcelas con sombra, duchas calientes y bungalows.',42.793,-7.4239999999999995,null,null,true),
  ('ocio','evento','Concierto de gaitas · prueba','Sarria','Camino Francés',1,null,'Banda de gaitas al aire libre, entrada libre.',42.778,-7.41,(date_trunc('day',now() at time zone 'Europe/Madrid')+interval '4 days 21 hours') at time zone 'Europe/Madrid',(date_trunc('day',now() at time zone 'Europe/Madrid')+interval '5 days 2 hours') at time zone 'Europe/Madrid',true),
+ ('caravana',null,'Área de autocaravanas · prueba','Portomarín','Camino Francés',2,8,'Agua, vaciado de grises y electricidad. Máximo 48 h.',42.801,-7.622999999999999,null,null,true),
  ('ocio','disco','Discoteca A Lúa · prueba','Portomarín','Camino Francés',2,8,'Sesiones de DJ los fines de semana.',42.811,-7.611,null,null,true),
+ ('camping',null,'Camping O Souto · prueba','Palas de Rei','Camino Francés',3,18,'Parcelas con sombra, duchas calientes y bungalows.',42.885,-7.879,null,null,true),
  ('ocio','evento','Fiesta del pulpo · prueba','Palas de Rei','Camino Francés',3,null,'Pulpo, música tradicional y baile en la plaza.',42.87,-7.865,(date_trunc('day',now() at time zone 'Europe/Madrid')+interval '10 days 21 hours') at time zone 'Europe/Madrid',(date_trunc('day',now() at time zone 'Europe/Madrid')+interval '11 days 2 hours') at time zone 'Europe/Madrid',true),
+ ('caravana',null,'Área de autocaravanas · prueba','Arzúa','Camino Francés',4,8,'Agua, vaciado de grises y electricidad. Máximo 48 h.',42.921,-8.17,null,null,true),
  ('ocio','disco','Pub O Faiado · prueba','Arzúa','Camino Francés',4,4,'Música, copas y ambiente peregrino hasta las 2.',42.931,-8.158,null,null,true),
+ ('camping',null,'Camping O Souto · prueba','O Pedrouzo','Camino Francés',5,18,'Parcelas con sombra, duchas calientes y bungalows.',42.917,-8.37,null,null,true),
  ('ocio','evento','Verbena popular · prueba','O Pedrouzo','Camino Francés',5,null,'Orquesta y fuegos hasta la madrugada.',42.902,-8.356,(date_trunc('day',now() at time zone 'Europe/Madrid')+interval '16 days 21 hours') at time zone 'Europe/Madrid',(date_trunc('day',now() at time zone 'Europe/Madrid')+interval '17 days 2 hours') at time zone 'Europe/Madrid',true),
+ ('caravana',null,'Área de autocaravanas · prueba','Santiago de Compostela','Camino Francés',6,8,'Agua, vaciado de grises y electricidad. Máximo 48 h.',42.8746,-8.5518,null,null,true),
  ('ocio','disco','Discoteca A Lúa · prueba','Santiago de Compostela','Camino Francés',6,8,'Sesiones de DJ los fines de semana.',42.8846,-8.5398,null,null,true),
+ ('camping',null,'Camping O Souto · prueba','Tui','Camino Portugués',1,18,'Parcelas con sombra, duchas calientes y bungalows.',42.059,-8.654,null,null,true),
  ('ocio','evento','Concierto de gaitas · prueba','Tui','Camino Portugués',1,null,'Banda de gaitas al aire libre, entrada libre.',42.044,-8.64,(date_trunc('day',now() at time zone 'Europe/Madrid')+interval '4 days 21 hours') at time zone 'Europe/Madrid',(date_trunc('day',now() at time zone 'Europe/Madrid')+interval '5 days 2 hours') at time zone 'Europe/Madrid',true),
+ ('caravana',null,'Área de autocaravanas · prueba','O Porriño','Camino Portugués',2,8,'Agua, vaciado de grises y electricidad. Máximo 48 h.',42.155,-8.626999999999999,null,null,true),
  ('ocio','disco','Discoteca A Lúa · prueba','O Porriño','Camino Portugués',2,8,'Sesiones de DJ los fines de semana.',42.165,-8.614999999999998,null,null,true),
+ ('camping',null,'Camping O Souto · prueba','Redondela','Camino Portugués',3,18,'Parcelas con sombra, duchas calientes y bungalows.',42.295,-8.619,null,null,true),
  ('ocio','evento','Fiesta del pulpo · prueba','Redondela','Camino Portugués',3,null,'Pulpo, música tradicional y baile en la plaza.',42.28,-8.605,(date_trunc('day',now() at time zone 'Europe/Madrid')+interval '10 days 21 hours') at time zone 'Europe/Madrid',(date_trunc('day',now() at time zone 'Europe/Madrid')+interval '11 days 2 hours') at time zone 'Europe/Madrid',true),
+ ('caravana',null,'Área de autocaravanas · prueba','Pontevedra','Camino Portugués',4,8,'Agua, vaciado de grises y electricidad. Máximo 48 h.',42.425,-8.651,null,null,true),
  ('ocio','disco','Pub O Faiado · prueba','Pontevedra','Camino Portugués',4,4,'Música, copas y ambiente peregrino hasta las 2.',42.434999999999995,-8.639,null,null,true),
+ ('camping',null,'Camping O Souto · prueba','Caldas de Reis','Camino Portugués',5,18,'Parcelas con sombra, duchas calientes y bungalows.',42.616,-8.652,null,null,true),
  ('ocio','evento','Verbena popular · prueba','Caldas de Reis','Camino Portugués',5,null,'Orquesta y fuegos hasta la madrugada.',42.601,-8.638,(date_trunc('day',now() at time zone 'Europe/Madrid')+interval '16 days 21 hours') at time zone 'Europe/Madrid',(date_trunc('day',now() at time zone 'Europe/Madrid')+interval '17 days 2 hours') at time zone 'Europe/Madrid',true),
+ ('caravana',null,'Área de autocaravanas · prueba','Padrón','Camino Portugués',6,8,'Agua, vaciado de grises y electricidad. Máximo 48 h.',42.733,-8.667,null,null,true),
  ('ocio','disco','Discoteca A Lúa · prueba','Padrón','Camino Portugués',6,8,'Sesiones de DJ los fines de semana.',42.742999999999995,-8.655,null,null,true),
+ ('camping',null,'Camping O Souto · prueba','Santiago de Compostela','Camino Portugués',7,18,'Parcelas con sombra, duchas calientes y bungalows.',42.8926,-8.5548,null,null,true),
  ('ocio','evento','Concierto de gaitas · prueba','Santiago de Compostela','Camino Portugués',7,null,'Banda de gaitas al aire libre, entrada libre.',42.8776,-8.5408,(date_trunc('day',now() at time zone 'Europe/Madrid')+interval '2 days 21 hours') at time zone 'Europe/Madrid',(date_trunc('day',now() at time zone 'Europe/Madrid')+interval '3 days 2 hours') at time zone 'Europe/Madrid',true);
 
 notify pgrst, 'reload schema';
