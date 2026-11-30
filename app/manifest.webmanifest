@@ -1,1 +1,98 @@
-{"name": "XACOBEUS LOVE — The Pilgrims App", "short_name": "XacobeusLove", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#0A345A", "theme_color": "#0F4C81", "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"}, {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}, {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}, {"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}], "id": "/app/", "description": "Compañeros para caminar, comer y conocerse en el Camino de Santiago."}
+{
+ "name": "XACOBEUS LOVE — The Pilgrims App",
+ "short_name": "XacobeusLove",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#0A345A",
+ "theme_color": "#0F4C81",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "icon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml",
+   "purpose": "any"
+  }
+ ],
+ "id": "/app/",
+ "description": "Compañeros para caminar, comer y conocerse en el Camino de Santiago.",
+ "lang": "es",
+ "dir": "ltr",
+ "orientation": "portrait",
+ "categories": [
+  "travel",
+  "social",
+  "lifestyle"
+ ],
+ "prefer_related_applications": false,
+ "screenshots": [
+  {
+   "src": "media/shots/1-companeros.jpg",
+   "sizes": "1080x2220",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "Compañeros de Camino"
+  },
+  {
+   "src": "media/shots/2-quedadas.jpg",
+   "sizes": "1080x2220",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "Quedadas y grupos"
+  },
+  {
+   "src": "media/shots/3-mapa.jpg",
+   "sizes": "1080x2220",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "Mapa del Camino y mascotas"
+  },
+  {
+   "src": "media/shots/4-albergues.jpg",
+   "sizes": "1080x2220",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "Albergues con plazas libres"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Chats",
+   "url": "./?tab=chat",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "SOS 112",
+   "url": "./?tab=sos",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  }
+ ]
+}

@@ -99,3 +99,8 @@ function viewProtected(src,o){o=o||{};var left=o.secs||0,run=false,tick=null,clo
    if(nw&&nw!==mine()){var inp=$("msgIn");if(inp&&inp.value)return;if($("introV")||$("pview")||document.querySelector(".tut"))return;location.reload()}}).catch(function(){busy=false})}
  document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")check()});
  setInterval(check,300000);setTimeout(check,8000)})();
+
+/* Accesos directos del icono (mantener pulsado el icono de la app): ?tab=chat, ?tab=sos… */
+(function(){try{var m=/[?&]tab=([a-z]+)/.exec(location.search);if(!m||!S||!S.me)return;var tb=m[1];
+ history.replaceState(null,"",location.pathname);
+ setTimeout(function(){if(tb==="sos"){try{sessionStorage.setItem("xlIntro","1")}catch(e){}var iv=$("introV");if(iv)iv.remove();sos()}else if(["comp","map","alb","chat","me","date"].indexOf(tb)>-1)go(tb)},50)}catch(e){}})();
