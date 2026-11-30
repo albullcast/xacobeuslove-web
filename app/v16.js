@@ -24,12 +24,14 @@ saiFix();var _load16=load;load=function(){_load16.apply(this,arguments);saiFix()
 /* ---------- 1. bandeja de salida ---------- */
 function atMs(a){var n=typeof a==="number"?a:new Date(a).getTime();return isFinite(n)?n:Date.now()}
 function pendC(m){return m&&m.me&&!m.id&&!m.del&&!m.img&&typeof m.t==="string"&&m.t&&m.t!=="📷"}
+function pendP(m){return m&&m.me&&!m.id&&!m.del&&m.q&&m.src}
+function pendKeep(m){return pendC(m)||pendP(m)}
 function sameMsg(a,b){return a.me&&a.t===b.t&&Math.abs(atMs(a.at)-atMs(b.at))<15*60e3}
-function pendCount(){var n=0;for(var id in S.chats){var c=S.chats[id];if(c.mid)n+=c.msgs.filter(pendC).length}
+function pendCount(){var n=0;for(var id in S.chats){var c=S.chats[id];if(c.mid)n+=c.msgs.filter(pendKeep).length}
  for(var g in (S.gchat||{}))n+=S.gchat[g].filter(pendC).length;return n+(S.swq||[]).length}
 
 /* los mensajes pendientes no se pierden cuando el chat se recarga del servidor */
-if(typeof loadMsgs==="function"){var _loadMsgs16=loadMsgs;loadMsgs=async function(oid){var c=S.chats[oid],p0=c?c.msgs.filter(pendC):[],trd={};
+if(typeof loadMsgs==="function"){var _loadMsgs16=loadMsgs;loadMsgs=async function(oid){var c=S.chats[oid],p0=c?c.msgs.filter(pendKeep):[],trd={};
  if(c)c.msgs.forEach(function(m){if(m.id&&m.trd)trd[m.id]=1});
  var r=await _loadMsgs16.apply(this,arguments);c=S.chats[oid];
  if(c){var ch=false;c.msgs.forEach(function(m){if(m.id&&trd[m.id]&&!m.trd){m.trd=1;ch=true}});
@@ -79,6 +81,21 @@ async function flushSwipes(){var q=(S.swq||[]).slice(),sent=0;for(var i=0;i<q.le
  if(x.action!=="pass")try{if(!(S.chats[x.id]&&S.chats[x.id].mid)&&await matchCheck(x.id,x.mode)){var p=person(x.id);toast(tf16("sai_match",{n:p?p.n:t("someone")}));buzz([60,40,60]);drawNav()}}catch(e){}}
  return sent}
 
+/* fotos sin cobertura: se guardan en el móvil y se suben solas después (máx. 5 en cola) */
+async function upPhoto(c,mm){if(!mm.path){var b=await (await fetch(mm.src)).blob(),path=c.mid+"/"+ME_ID+"/"+atMs(mm.at)+".jpg";
+  var up=await sb.storage.from("chat").upload(path,b,{contentType:"image/jpeg",upsert:false});if(up.error&&!/exist|duplicate/i.test(up.error.message||""))throw up.error;mm.path=path;save()}
+ var q=await sb.from("messages").select("id").eq("match_id",c.mid).eq("image",mm.path).limit(1);if(q.error)throw q.error;
+ if(q.data&&q.data[0])mm.id=q.data[0].id;else{var row={match_id:c.mid,sender_id:ME_ID,body:mm.t,image:mm.path};if(mm.ik&&mm.ik!=="normal")row.img_kind=mm.ik;
+  var r=await sb.from("messages").insert(row).select("id").single();if(r.error)throw r.error;mm.id=r.data.id}
+ mm.img=mm.path;delete mm.q;delete mm.path;if(mm.ik==="once")mm.src=null;save()}
+if(typeof pickSend==="function"){var _pickSend16=pickSend;pickSend=function(id,kind){var c=S.chats[id];if(!c)return;if(!(c.mid&&cloud()))return _pickSend16.apply(this,arguments);
+ pickFiles(false,async function(f){try{if(c.msgs.filter(pendP).length>=5){toast(t("ph_err"));return}
+  var cv=await shrink(f[0],1280),mm={me:1,t:kind==="once"?"👁️":kind==="private"?"🔒":"📷",img:"local",ik:kind,src:cv.toDataURL("image/jpeg",.8),at:Date.now(),q:1};
+  c.msgs.push(mm);save();drawMsgs();if(navigator.onLine===false){toast(t("sai_q"));return}toast(t("ph_up"));
+  SAI.inflight.add(mm);try{await upPhoto(c,mm);if(S.tab==="conv"&&curConv===id)drawMsgs()}catch(e){toast(t("sai_q"))}finally{SAI.inflight.delete(mm)}}catch(e){toast(t("ph_err"))}})}}
+async function flushPhotos(){var sent=0;for(var oid in S.chats){var c=S.chats[oid];if(!c.mid)continue;var L=c.msgs.filter(function(m){return pendP(m)&&!SAI.inflight.has(m)});
+ for(var i=0;i<L.length;i++){var m=L[i];SAI.inflight.add(m);try{await upPhoto(c,m);sent++;if(S.tab==="conv"&&curConv===oid)drawMsgs()}catch(e){return sent}finally{SAI.inflight.delete(m)}}}return sent}
+
 /* ---------- 2. vigilante del servidor ---------- */
 async function srvPing(){if(!navigator.onLine||!window.sb)return true;var ac=window.AbortController?new AbortController():null,tm=setTimeout(function(){ac&&ac.abort()},9000);
  try{var r=await fetch(SUPA_URL+"/auth/v1/health",{headers:{apikey:SUPA_KEY},signal:ac?ac.signal:undefined,cache:"no-store"});return r.ok}catch(e){return false}finally{clearTimeout(tm)}}
@@ -103,7 +120,7 @@ var SAI_BUSY=0;
 async function saiTick(){if(SAI_BUSY||navigator.onLine===false||document.visibilityState==="hidden")return;SAI_BUSY=1;
  try{errDrain();
   if(cloud()&&S&&S.me){var ok=await srvPing();SAI.srvBad=ok?0:SAI.srvBad+1;srvBar(SAI.srvBad>=2);
-   if(ok){var had=pendCount(),n=0;n+=await flushChats();n+=await flushGroups();n+=await flushSwipes();
+   if(ok){var had=pendCount(),n=0;n+=await flushChats();n+=await flushPhotos();n+=await flushGroups();n+=await flushSwipes();
     if(n&&had>=2)toast(tf16("sai_sent",{n:n}));
     if(Date.now()-SAI.lastCred>300000&&typeof credSync==="function"){SAI.lastCred=Date.now();credSync().catch(function(){})}}}
   await errFlush()}catch(e){}finally{SAI_BUSY=0}}

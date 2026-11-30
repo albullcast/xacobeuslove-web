@@ -32,7 +32,7 @@ async function init(){var s=await sb.auth.getSession();ME=s.data.session&&s.data
 async function draw(){var st=(await sb.rpc("admin_stats")).data||{};
  var h='<div class="stats"><div><b>'+(st.users||0)+'</b>peregrinos</div><div><b>'+(st.today||0)+'</b>activos hoy</div><div><b>'+(st.matches||0)+'</b>matches</div><div><b>'+(st.messages||0)+'</b>mensajes</div><div><b>'+(st.pending||0)+'</b>verificaciones</div><div><b>'+(st.reports||0)+'</b>denuncias</div></div>'+
  '<div class="tabs"><button id="tV" class="'+(TAB==="ver"?"on":"")+'">✓ Verificar ('+(st.pending||0)+')</button><button id="tR" class="'+(TAB==="rep"?"on":"")+'">⚠️ Denuncias ('+(st.reports||0)+')</button><button id="tQ" class="'+(TAB==="qr"?"on":"")+'">📜 Sellos QR</button><button id="tE" class="'+(TAB==="err"?"on":"")+'">🩺 Errores</button></div><div id="list"><p class="empty">Cargando…</p></div>';
- $("m").innerHTML=h;$("tV").onclick=function(){TAB="ver";draw()};$("tR").onclick=function(){TAB="rep";draw()};$("tQ").onclick=function(){TAB="qr";draw()};$("tE").onclick=function(){TAB="err";draw()};
+ $("m").innerHTML='<div class="card" id="estado"><b>🚦 Estado del sistema</b><div id="est" style="font-size:14px;margin-top:6px">Comprobando…</div></div>'+h;estado();$("tV").onclick=function(){TAB="ver";draw()};$("tR").onclick=function(){TAB="rep";draw()};$("tQ").onclick=function(){TAB="qr";draw()};$("tE").onclick=function(){TAB="err";draw()};
  if(TAB==="ver")drawVer();else if(TAB==="qr")drawQR();else if(TAB==="err")drawErr();else drawRep()}
 /* Errores que la app ha encontrado en los móviles de los usuarios (últimos 30 días), agrupados */
 async function drawErr(){var q=await sb.from("app_errors").select("msg,src,line,stack,ua,lang,tab,ver,created_at").order("created_at",{ascending:false}).limit(500);
@@ -43,6 +43,13 @@ async function drawErr(){var q=await sb.from("app_errors").select("msg,src,line,
   return'<div class="card"><b>'+esc(e.msg)+'</b><br><span class="tag">×'+g.n+'</span><span class="tag">'+mob+'</span><span class="tag">pantalla: '+esc(Object.keys(g.tab).join(", "))+'</span><span class="tag">versión: '+esc(Object.keys(g.ver).join(", "))+'</span><br><small style="color:var(--mut)">'+esc(e.src||"")+(e.line?':'+e.line:'')+' · último: '+when(g.last)+'</small>'+(e.stack?'<details><summary style="font-size:13px;color:var(--mut)">Detalle técnico</summary><pre style="white-space:pre-wrap;font-size:11px">'+esc(e.stack)+'</pre></details>':'')+'</div>'}).join("")+
   '<button class="b r" id="eClr" style="width:100%">🗑️ Vaciar la lista (ya arreglados)</button>';
  $("eClr").onclick=async function(){if(!confirm("¿Borrar todos los errores guardados?"))return;await sb.from("app_errors").delete().gte("created_at","2000-01-01");draw()}}
+/* Semáforo: qué partes están activadas en Supabase */
+async function estado(){var T=[["negocios","Alojamientos, campings y ocio"],["sellos","Credencial con sellos"],["alerts","Camino Alerta"],["app_errors","Registro de errores (SAI)"]],o=[];
+ for(var i=0;i<T.length;i++){var q=await sb.from(T[i][0]).select("*",{count:"exact",head:true});var ok=!q.error||!/schema cache|does not exist|PGRST205/i.test(q.error.message||q.error.code||"");o.push([T[i][1],ok])}
+ var v=await sb.from("profiles").select("video").limit(1);o.push(["Vídeo de perfil",!v.error]);
+ var pu=false;try{var r=await fetch("https://bvvtizzwafehrcmergrw.supabase.co/functions/v1/push",{headers:{apikey:"sb_publishable_rv392YkUvguImZMQBauYrQ_Cl61ClwL"}});pu=r.ok&&!!(await r.json()).key}catch(e){}o.push(["Avisos al móvil (función push)",pu]);
+ var all=o.every(function(x){return x[1]});
+ $("est").innerHTML=o.map(function(x){return(x[1]?"✅ ":"❌ ")+x[0]}).join("<br>")+(all?'<p style="margin:8px 0 0;color:#1E7E58"><b>Todo activado.</b></p>':'<p style="margin:8px 0 0"><a href="sql.html">Activar lo que falta ›</a></p>')}
 /* Carteles con el sello QR de cada negocio: el peregrino lo escanea con la cámara y se le sella la credencial */
 function qrSrc(id,n){return"https://api.qrserver.com/v1/create-qr-code/?size="+(n||600)+"x"+(n||600)+"&margin=16&data="+encodeURIComponent("https://xacobeuslove.com/app/?sello="+id)}
 async function drawQR(){var q=await sb.from("negocios").select("id,name,town,kind,test").order("town").limit(1000);
