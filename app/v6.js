@@ -246,7 +246,7 @@ if(typeof S!=="undefined"&&S&&S.me&&$("view")&&$("view").innerHTML){try{go(S.tab
 async function meetPeople(id){var m=meetOf(id);if(!m)return;var ids=(m.ids||[]).slice();
  if(cloud()){var miss=ids.filter(function(u){return u!==ME_ID&&!person(u)});if(miss.length){var p=await sb.from("profiles").select(PCOLS).in("id",miss);(p.data||[]).forEach(function(r){R.people.push(mapProfile(r))})}}
  var rows=ids.map(function(u){if(u===ME_ID)return'<div class="row" style="padding:6px 0"><div class="av" style="width:34px;height:34px;font-size:14px;background:var(--green)">★</div><div class="grow"><b>'+esc(S.me.name)+'</b> <span class="sub" style="margin:0">('+t("you")+')</span></div></div>';
-  var p=person(u)||{id:u,n:t("someone"),country:""};return'<div class="row" style="padding:6px 0"><div class="av" style="width:34px;height:34px;font-size:14px;background:'+col(u)+'">'+esc(p.n.charAt(0))+'</div><div class="grow"><b>'+esc(p.n)+'</b> '+(p.c||esc(p.country||""))+'</div></div>'}).join("");
+  var p=person(u)||{id:u,n:t("someone"),country:""};return'<div class="row" style="padding:6px 0"><div class="av" style="width:34px;height:34px;font-size:14px;background:'+col(u)+'">'+esc(p.n.charAt(0))+'</div><div class="grow"><b>'+esc(p.n)+'</b> '+esc(p.c||p.country||"")+'</div></div>'}).join("");
  if(!ids.length)rows='<p class="sub">👥 '+(m.n||0)+' '+t("people")+'</p>';
  modal('<h2>👥 '+esc(tx(m.title))+'</h2><p class="sub">'+ids.length+' '+t("people")+'</p><div style="max-height:55vh;overflow:auto">'+rows+'</div><br><button class="btn o full" id="mpX">'+t("close")+'</button>');
  $("mpX").onclick=closeModal;

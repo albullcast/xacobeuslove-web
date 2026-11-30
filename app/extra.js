@@ -115,7 +115,7 @@ function agoTxt(m){return m<60?t("ago_m").replace("{n}",m):m<1440?t("h_ago").rep
 function vVisits(head){var Lv=visList(),h=head+(cloud()?'':'<div class="demo">'+t("demo")+'</div>');S.visSeen=Date.now();save();
  if(!Lv.length)h+='<div class="card empty">👀<br><br>'+t("vis_none")+'</div>';
  Lv.forEach(function(v){var p=v.p,gf=(R.giftsIn||[]).some(function(g){return g.from_id===p.id});
-  h+='<div class="card row"><div class="av" style="background:'+col(p.id)+'">'+esc(p.n.charAt(0))+'</div><div class="grow"><b>'+esc(p.n)+(p.age?', '+p.age:'')+' '+(p.c||esc(p.country))+'</b><br>'+shell(p)+(gf?' 🎁':'')+'<div style="font-size:12px;color:var(--mut)">'+t("vis_ago").replace("{w}",agoTxt(v.m))+'</div></div><button class="btn s o" data-vg="'+p.id+'" aria-label="'+t("gift_btn")+'">🎁</button><button class="btn s pk" data-vl="'+p.id+'" aria-label="Like">💚</button></div>'});
+  h+='<div class="card row"><div class="av" style="background:'+col(p.id)+'">'+esc(p.n.charAt(0))+'</div><div class="grow"><b>'+esc(p.n)+(p.age?', '+p.age:'')+' '+esc(p.c||p.country)+'</b><br>'+shell(p)+(gf?' 🎁':'')+'<div style="font-size:12px;color:var(--mut)">'+t("vis_ago").replace("{w}",agoTxt(v.m))+'</div></div><button class="btn s o" data-vg="'+p.id+'" aria-label="'+t("gift_btn")+'">🎁</button><button class="btn s pk" data-vl="'+p.id+'" aria-label="Like">💚</button></div>'});
  $("view").innerHTML=h;
  $("view").querySelectorAll("[data-vg]").forEach(function(b){b.onclick=function(){openGift(b.dataset.vg)}});
  $("view").querySelectorAll("[data-vl]").forEach(function(b){b.onclick=async function(){var id=b.dataset.vl,p=person(id);if(S.chats[id]){go("conv",id);return}b.disabled=true;S.seen["date"+id]=1;save();
