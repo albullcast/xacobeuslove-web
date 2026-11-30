@@ -36,6 +36,9 @@ const TX: Record<string, string[]> = {
   matchb: ["{n} y tú os habéis gustado", "You and {n} liked each other", "Tu e {n} gostaram um do outro", "{n} et vous vous plaisez", "Du und {n} mögt euch", "Tu e {n} vi piacete", "{n}さんとマッチしました", "{n}님과 서로 좋아요!", "你和 {n} 互相喜欢"],
   gift: ["🎁 Tienes un regalo", "🎁 You have a gift", "🎁 Tens um presente", "🎁 Vous avez un cadeau", "🎁 Du hast ein Geschenk", "🎁 Hai un regalo", "🎁 プレゼントが届きました", "🎁 선물이 도착했어요", "🎁 你收到一份礼物"],
   giftb: ["{n} te ha dejado una mascota en {t}", "{n} left you a mascot in {t}", "{n} deixou-te uma mascote em {t}", "{n} vous a laissé une mascotte à {t}", "{n} hat dir ein Maskottchen in {t} hinterlassen", "{n} ti ha lasciato una mascotte a {t}", "{n}さんが{t}にマスコットを置きました", "{n}님이 {t}에 마스코트를 남겼어요", "{n} 在 {t} 给你留了一个吉祥物"],
+  meet: ["🥾 Nueva quedada en tu etapa", "🥾 New meetup on your stage", "🥾 Novo encontro na tua etapa", "🥾 Nouvelle sortie sur votre étape", "🥾 Neues Treffen auf deiner Etappe", "🥾 Nuovo incontro nella tua tappa", "🥾 あなたの区間で新しい集まり", "🥾 내 구간에 새 모임", "🥾 你的路段有新聚会"],
+  alert: ["⚠️ Aviso en tu tramo del Camino", "⚠️ Alert on your stretch of the Camino", "⚠️ Aviso no teu troço do Caminho", "⚠️ Alerte sur votre tronçon du Chemin", "⚠️ Warnung auf deinem Wegabschnitt", "⚠️ Avviso nel tuo tratto del Cammino", "⚠️ あなたの区間に警報", "⚠️ 내 순례길 구간 경고", "⚠️ 你的路段有警报"],
+  near: ["Cerca de {t}. Ábrelo para verlo", "Near {t}. Open it to see", "Perto de {t}. Abre para ver", "Près de {t}. Ouvrez pour voir", "In der Nähe von {t}. Zum Ansehen öffnen", "Vicino a {t}. Aprilo per vederlo", "{t}付近。開いて確認", "{t} 근처. 열어서 확인하세요", "{t} 附近，打开查看"],
   group: ["Nuevo mensaje en {t}", "New message in {t}", "Nova mensagem em {t}", "Nouveau message dans {t}", "Neue Nachricht in {t}", "Nuovo messaggio in {t}", "{t}に新着メッセージ", "{t}에 새 메시지", "{t} 有新消息"],
 };
 const LANGS = ["es", "en", "pt", "fr", "de", "it", "ja", "ko", "zh"];
@@ -65,7 +68,7 @@ Deno.serve(async (req) => {
   if (req.method === "GET") return Response.json({ key: PUB }, { headers: CORS });
   let table = "", id = "";
   try { ({ table, id } = await req.json()); } catch { return new Response("bad", { status: 400 }); }
-  if (!["messages", "matches", "gifts", "meetup_messages"].includes(table) || !id) return new Response("bad", { status: 400 });
+  if (!["messages", "matches", "gifts", "meetup_messages", "meetups", "alerts"].includes(table) || !id) return new Response("bad", { status: 400 });
   // cada aviso se manda una sola vez, aunque alguien llame a la función a mano
   const log = await sb.from("push_log").insert({ tbl: table, rid: String(id) });
   if (log.error) return new Response("ya enviado");
@@ -88,6 +91,26 @@ Deno.serve(async (req) => {
     if (!g) return new Response("no");
     const n = await nameOf(g.from_id);
     await sendTo(g.to_id, (l) => ({ title: tr("gift", l), body: tr("giftb", l, { n, t: g.town }), tag: "g" + id }));
+  } else if (table === "meetups" || table === "alerts") {
+    // peregrinos activos en los 3 últimos días, del mismo Camino y en la misma etapa o la anterior (los que van a pasar por allí)
+    let camino = "", stage = 0, who = "", town = "";
+    if (table === "meetups") {
+      const { data: mu } = await sb.from("meetups").select("creator_id,title,stage,place").eq("id", id).maybeSingle();
+      if (!mu) return new Response("no");
+      const { data: cr } = await sb.from("profiles").select("camino,stage").eq("id", mu.creator_id).maybeSingle();
+      camino = cr?.camino ?? ""; stage = mu.stage ?? cr?.stage ?? 0; who = mu.creator_id; town = mu.title ?? mu.place ?? "";
+    } else {
+      const { data: al } = await sb.from("alerts").select("user_id,camino,stage,town").eq("id", id).maybeSingle();
+      if (!al) return new Response("no");
+      camino = al.camino; stage = al.stage ?? 0; who = al.user_id; town = al.town ?? "";
+    }
+    if (!camino || !stage) return new Response("no");
+    const since = new Date(Date.now() - 3 * 864e5).toISOString();
+    const { data: ps } = await sb.from("profiles").select("id").eq("camino", camino).gte("stage", stage - 1).lte("stage", stage).gte("last_seen", since).neq("id", who).limit(300);
+    for (const p of ps ?? []) {
+      if (table === "meetups") await sendTo(p.id, (l) => ({ title: tr("meet", l), body: town || tr("open", l), tag: "u" + id }));
+      else await sendTo(p.id, (l) => ({ title: tr("alert", l), body: tr("near", l, { t: town }), tag: "a" + id }));
+    }
   } else {
     const { data: m } = await sb.from("meetup_messages").select("meetup_id,sender_id").eq("id", id).maybeSingle();
     if (!m) return new Response("no");

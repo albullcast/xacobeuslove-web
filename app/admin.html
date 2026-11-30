@@ -31,9 +31,20 @@ async function init(){var s=await sb.auth.getSession();ME=s.data.session&&s.data
  draw()}
 async function draw(){var st=(await sb.rpc("admin_stats")).data||{};
  var h='<div class="stats"><div><b>'+(st.users||0)+'</b>peregrinos</div><div><b>'+(st.today||0)+'</b>activos hoy</div><div><b>'+(st.matches||0)+'</b>matches</div><div><b>'+(st.messages||0)+'</b>mensajes</div><div><b>'+(st.pending||0)+'</b>verificaciones</div><div><b>'+(st.reports||0)+'</b>denuncias</div></div>'+
- '<div class="tabs"><button id="tV" class="'+(TAB==="ver"?"on":"")+'">✓ Verificar ('+(st.pending||0)+')</button><button id="tR" class="'+(TAB==="rep"?"on":"")+'">⚠️ Denuncias ('+(st.reports||0)+')</button></div><div id="list"><p class="empty">Cargando…</p></div>';
- $("m").innerHTML=h;$("tV").onclick=function(){TAB="ver";draw()};$("tR").onclick=function(){TAB="rep";draw()};
- if(TAB==="ver")drawVer();else drawRep()}
+ '<div class="tabs"><button id="tV" class="'+(TAB==="ver"?"on":"")+'">✓ Verificar ('+(st.pending||0)+')</button><button id="tR" class="'+(TAB==="rep"?"on":"")+'">⚠️ Denuncias ('+(st.reports||0)+')</button><button id="tQ" class="'+(TAB==="qr"?"on":"")+'">📜 Sellos QR</button></div><div id="list"><p class="empty">Cargando…</p></div>';
+ $("m").innerHTML=h;$("tV").onclick=function(){TAB="ver";draw()};$("tR").onclick=function(){TAB="rep";draw()};$("tQ").onclick=function(){TAB="qr";draw()};
+ if(TAB==="ver")drawVer();else if(TAB==="qr")drawQR();else drawRep()}
+/* Carteles con el sello QR de cada negocio: el peregrino lo escanea con la cámara y se le sella la credencial */
+function qrSrc(id,n){return"https://api.qrserver.com/v1/create-qr-code/?size="+(n||600)+"x"+(n||600)+"&margin=16&data="+encodeURIComponent("https://xacobeuslove.com/app/?sello="+id)}
+async function drawQR(){var q=await sb.from("negocios").select("id,name,town,kind,test").order("town").limit(1000);
+ if(q.error){$("list").innerHTML='<div class="msg">Falta ejecutar el SQL de negocios (caja 7) en Supabase.<br><br><a href="sql.html">Abrir la página del SQL ›</a></div>';return}
+ var L=q.data||[];if(!L.length){$("list").innerHTML='<p class="empty">No hay negocios todavía.</p>';return}
+ $("list").innerHTML='<input id="qF" placeholder="Buscar negocio o pueblo…" style="width:100%;padding:12px;border-radius:12px;border:2px solid var(--g);font-size:16px;margin-bottom:10px"><div id="qL"></div>';
+ function paint(){var f=($("qF").value||"").toLowerCase();$("qL").innerHTML=L.filter(function(n){return!f||(n.name+" "+n.town).toLowerCase().indexOf(f)>-1}).slice(0,60).map(function(n,i){
+  return'<div class="card" style="display:flex;gap:12px;align-items:center"><img src="'+qrSrc(n.id,160)+'" width="96" height="96" alt="QR" loading="lazy" style="border-radius:8px"><div style="flex:1"><b>'+esc(n.name)+'</b><br><span class="tag">'+esc(n.kind)+'</span>'+esc(n.town)+(n.test?' <span class="tag">prueba</span>':'')+'<br><br><button class="b" data-p="'+esc(n.id)+'">🖨️ Cartel para imprimir</button></div></div>'}).join("");
+  document.querySelectorAll("[data-p]").forEach(function(b){b.onclick=function(){var n=L.find(function(x){return x.id===b.dataset.p});poster(n)}})}
+ $("qF").oninput=paint;paint()}
+function poster(n){var w=window.open("","_blank");if(!w)return;w.document.write('<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Sello '+esc(n.name)+'</title><style>body{margin:0;font-family:Georgia,serif;text-align:center;color:#0A345A}div{border:10px double #C9A24B;margin:24px;padding:36px 24px;border-radius:24px}h1{font-size:40px;margin:0 0 6px;letter-spacing:.08em}h2{font-size:30px;margin:10px 0}p{font:20px system-ui,sans-serif;color:#5a3a1a}img{width:70%;max-width:460px}@media print{div{margin:0}}</style></head><body><div><h1>XACOBEUS LOVE</h1><p>📜 Sello de la credencial del peregrino</p><h2>'+esc(n.name)+'</h2><p>'+esc(n.town)+'</p><img src="'+qrSrc(n.id,900)+'" onload="setTimeout(function(){print()},300)"><p>Escanéalo con la cámara del móvil y sella tu credencial 🐚</p><p><b>xacobeuslove.com</b></p></div></body></html>');w.document.close()}
 async function profilesOf(ids){if(!ids.length)return{};var q=await sb.from("profiles").select("id,name,birth_year,country,photos").in("id",ids),o={};(q.data||[]).forEach(function(p){o[p.id]=p});return o}
 async function drawVer(){var q=await sb.from("verifications").select("user_id,pose,path,created_at").eq("status","pending").order("created_at");
  var L=q.data||[],P=await profilesOf(L.map(function(x){return x.user_id})),h="";
