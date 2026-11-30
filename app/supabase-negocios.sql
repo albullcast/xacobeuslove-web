@@ -15,9 +15,17 @@ create table if not exists public.negocios(
   phone text,
   url text,
   description text,
+  lat double precision,
+  lng double precision,
+  starts_at timestamptz,
+  ends_at timestamptz,
   test boolean not null default false,
   created_at timestamptz not null default now());
 create index if not exists negocios_camino on public.negocios(camino, stage);
+alter table public.negocios add column if not exists lat double precision;
+alter table public.negocios add column if not exists lng double precision;
+alter table public.negocios add column if not exists starts_at timestamptz;
+alter table public.negocios add column if not exists ends_at timestamptz;
 alter table public.negocios enable row level security;
 drop policy if exists "negocios leer" on public.negocios;
 create policy "negocios leer" on public.negocios for select to anon, authenticated using (true);
@@ -161,6 +169,23 @@ insert into public.negocios (kind,category,name,town,camino,stage,price_eur,desc
  ('ocio','bar','Café-Bar O Cruceiro · prueba','Santiago de Compostela','Camino Portugués',7,3,'Café, bocadillos y sello para la credencial.',true),
  ('ocio','spa','Masajes para peregrinos · prueba','Santiago de Compostela','Camino Portugués',7,25,'Masaje de piernas y pies tras la etapa.',true),
  ('ocio','tienda','Tienda do Peregrino · prueba','Santiago de Compostela','Camino Portugués',7,5,'Mochilas, chubasqueros, tiritas y recuerdos.',true);
+
+insert into public.negocios (kind,category,name,town,camino,stage,price_eur,description,lat,lng,starts_at,ends_at,test) values
+ ('ocio','evento','Concierto de gaitas · prueba','Sarria','Camino Francés',1,null,'Banda de gaitas al aire libre, entrada libre.',42.778,-7.41,(date_trunc('day',now() at time zone 'Europe/Madrid')+interval '4 days 21 hours') at time zone 'Europe/Madrid',(date_trunc('day',now() at time zone 'Europe/Madrid')+interval '5 days 2 hours') at time zone 'Europe/Madrid',true),
+ ('ocio','disco','Discoteca A Lúa · prueba','Portomarín','Camino Francés',2,8,'Sesiones de DJ los fines de semana.',42.811,-7.611,null,null,true),
+ ('ocio','evento','Fiesta del pulpo · prueba','Palas de Rei','Camino Francés',3,null,'Pulpo, música tradicional y baile en la plaza.',42.87,-7.865,(date_trunc('day',now() at time zone 'Europe/Madrid')+interval '10 days 21 hours') at time zone 'Europe/Madrid',(date_trunc('day',now() at time zone 'Europe/Madrid')+interval '11 days 2 hours') at time zone 'Europe/Madrid',true),
+ ('ocio','disco','Pub O Faiado · prueba','Arzúa','Camino Francés',4,4,'Música, copas y ambiente peregrino hasta las 2.',42.931,-8.158,null,null,true),
+ ('ocio','evento','Verbena popular · prueba','O Pedrouzo','Camino Francés',5,null,'Orquesta y fuegos hasta la madrugada.',42.902,-8.356,(date_trunc('day',now() at time zone 'Europe/Madrid')+interval '16 days 21 hours') at time zone 'Europe/Madrid',(date_trunc('day',now() at time zone 'Europe/Madrid')+interval '17 days 2 hours') at time zone 'Europe/Madrid',true),
+ ('ocio','disco','Discoteca A Lúa · prueba','Santiago de Compostela','Camino Francés',6,8,'Sesiones de DJ los fines de semana.',42.8846,-8.5398,null,null,true),
+ ('ocio','evento','Concierto de gaitas · prueba','Tui','Camino Portugués',1,null,'Banda de gaitas al aire libre, entrada libre.',42.044,-8.64,(date_trunc('day',now() at time zone 'Europe/Madrid')+interval '4 days 21 hours') at time zone 'Europe/Madrid',(date_trunc('day',now() at time zone 'Europe/Madrid')+interval '5 days 2 hours') at time zone 'Europe/Madrid',true),
+ ('ocio','disco','Discoteca A Lúa · prueba','O Porriño','Camino Portugués',2,8,'Sesiones de DJ los fines de semana.',42.165,-8.614999999999998,null,null,true),
+ ('ocio','evento','Fiesta del pulpo · prueba','Redondela','Camino Portugués',3,null,'Pulpo, música tradicional y baile en la plaza.',42.28,-8.605,(date_trunc('day',now() at time zone 'Europe/Madrid')+interval '10 days 21 hours') at time zone 'Europe/Madrid',(date_trunc('day',now() at time zone 'Europe/Madrid')+interval '11 days 2 hours') at time zone 'Europe/Madrid',true),
+ ('ocio','disco','Pub O Faiado · prueba','Pontevedra','Camino Portugués',4,4,'Música, copas y ambiente peregrino hasta las 2.',42.434999999999995,-8.639,null,null,true),
+ ('ocio','evento','Verbena popular · prueba','Caldas de Reis','Camino Portugués',5,null,'Orquesta y fuegos hasta la madrugada.',42.601,-8.638,(date_trunc('day',now() at time zone 'Europe/Madrid')+interval '16 days 21 hours') at time zone 'Europe/Madrid',(date_trunc('day',now() at time zone 'Europe/Madrid')+interval '17 days 2 hours') at time zone 'Europe/Madrid',true),
+ ('ocio','disco','Discoteca A Lúa · prueba','Padrón','Camino Portugués',6,8,'Sesiones de DJ los fines de semana.',42.742999999999995,-8.655,null,null,true),
+ ('ocio','evento','Concierto de gaitas · prueba','Santiago de Compostela','Camino Portugués',7,null,'Banda de gaitas al aire libre, entrada libre.',42.8776,-8.5408,(date_trunc('day',now() at time zone 'Europe/Madrid')+interval '2 days 21 hours') at time zone 'Europe/Madrid',(date_trunc('day',now() at time zone 'Europe/Madrid')+interval '3 days 2 hours') at time zone 'Europe/Madrid',true);
+
+notify pgrst, 'reload schema';
 
 insert into public.menus (restaurant,town,price_eur,items,test) values
  ('Mesón O Recanto · prueba','Sarria',12,'Caldo gallego · Pulpo á feira · Tarta de Santiago · Pan, vino y agua',true),
