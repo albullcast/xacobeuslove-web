@@ -249,7 +249,9 @@ $("view").addEventListener("click",function(e){var b=e.target.closest("[data-sub
 $("msgSend").onclick=sendMsg;
 $("msgIn").addEventListener("keydown",function(e){if(e.key==="Enter")sendMsg()});
 load();initCloud();
-if(sb){sb.auth.onAuthStateChange(function(ev,s){if(s&&s.user&&!ME_ID)afterLogin(s.user)});
+/* arrancar cuando ya estén cargadas todas las mejoras (v5…v14): una sola pintada, sin repintar 6 veces */
+function boot(){if(sb){sb.auth.onAuthStateChange(function(ev,s){if(s&&s.user&&!ME_ID)afterLogin(s.user)});
  sb.auth.getSession().then(function(r){var s=r.data&&r.data.session;if(s)afterLogin(s.user);else if(!logging)onboarding()}).catch(function(){if(S.me)start();else onboarding()});}
-else{if(S.me)start();else onboarding()}
+else{if(S.me)start();else onboarding()}}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(function(){});

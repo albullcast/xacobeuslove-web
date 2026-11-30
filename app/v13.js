@@ -86,3 +86,13 @@ try{if(S&&S.me&&(S.tab==="comp"||S.tab==="date")&&$("view"))go(S.tab)}catch(e){}
 /* La tarjeta de arriba es la última que no se ha ido (por si se cierra el match tocando fuera) */
 topCard=function(){var c=stackCards();return c[c.length-1]};
 var _closeModal13=closeModal;closeModal=function(){var r=_closeModal13.apply(this,arguments);if((S.tab==="comp"||S.tab==="date")&&document.querySelector("#stack .pc[data-gone]")){var y=window.scrollY;vComp();window.scrollTo(0,y)}return r};
+
+/* Que la tarjeta y los botones quepan enteros en pantalla, como en las apps de citas, sin tener que bajar */
+function fitStack(){var st=$("stack"),a=document.querySelector("#view .acts"),nav=$("nav"),hd=document.querySelector("header");if(!st||!a)return;
+ var hB=hd?Math.max(0,hd.getBoundingClientRect().bottom):60,navH=nav?nav.getBoundingClientRect().height:70,aH=a.getBoundingClientRect().height||64;
+ var h=Math.max(340,Math.min(580,Math.round(window.innerHeight-hB-aH-navH-30)));st.style.height=h+"px";
+ /* al abrir la pestaña, bajar lo justo para que se vea la tarjeta entera con sus botones */
+ if(window.scrollY<5){var r=st.getBoundingClientRect(),need=r.top+h+aH+18-(window.innerHeight-navH);if(need>0)window.scrollTo(0,Math.min(need,Math.max(0,r.top-hB-8)))}}
+var _vComp13b=vComp;vComp=function(){_vComp13b.apply(this,arguments);fitStack();clearTimeout(fitStack.t);fitStack.t=setTimeout(fitStack,350)};
+window.addEventListener("resize",function(){if(S&&(S.tab==="comp"||S.tab==="date"))fitStack()});
+try{if(S&&S.me&&(S.tab==="comp"||S.tab==="date"))requestAnimationFrame(fitStack)}catch(e){}
