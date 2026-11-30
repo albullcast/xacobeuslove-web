@@ -200,11 +200,13 @@ function injectAlojTab(){var b=document.querySelector('#view [data-a="alb"]');if
 if(typeof S!=="undefined"&&S&&S.me&&$("view")&&$("view").innerHTML){try{go(S.tab||"comp")}catch(e){}if(!S.tutDone)setTimeout(tutorial,700);setTimeout(checkSafe,1500)}
 
 /* ---------- Mapa: tu foto avanzando por el Camino ---------- */
-var _mapSVG=mapSVG;mapSVG=function(c){var g=_mapSVG(c);if(!g||!S.me)return g;
- var vb=(g.match(/viewBox="([^"]+)"/)||[])[1];if(!vb)return g;var w=+vb.split(" ")[2],u=w/100,k=.735,T=townsList(c);
+function meMarkPos(c,u){var k=.735,T=townsList(c);
  var a=COORD[T[Math.min(Math.max(S.me.stage,1),T.length)-1]],b=COORD[T[Math.min(S.me.stage,T.length-1)]],pos=a;
  if(typeof GPS!=="undefined"&&GPS&&a&&kmTo(GPS,a)<60)pos=GPS;else if(a&&b&&a!==b){var hr=new Date().getHours()+new Date().getMinutes()/60,f=Math.min(1,Math.max(0,(hr-7)/7))*.85;pos=[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]}
- if(!pos)return g;var x=pos[1]*k,y=-pos[0]-u*5.2,r=u*3.4,ph=(S.me.photos||[])[0];
+ if(!pos)return null;return{x:pos[1]*k,y:-pos[0]-u*5.2,r:u*3.4}}
+var _mapSVG=mapSVG;mapSVG=function(c){var g=_mapSVG(c);if(!g||!S.me)return g;
+ var vb=(g.match(/viewBox="([^"]+)"/)||[])[1];if(!vb)return g;var w=+vb.split(" ")[2],u=w/100,mp=meMarkPos(c,u);
+ if(!mp)return g;var x=mp.x,y=mp.y,r=mp.r,ph=(S.me.photos||[])[0];
  var m='<g class="meMk"><line x1="'+x+'" y1="'+(y+r)+'" x2="'+x+'" y2="'+(y+r+u*3.4)+'" stroke="#3A2A12" stroke-width="'+(u*.5)+'"/><circle cx="'+x+'" cy="'+y+'" r="'+(r*1.45)+'" fill="#E0A526" opacity=".35"><animate attributeName="r" values="'+r*1.1+';'+r*1.8+';'+r*1.1+'" dur="2.4s" repeatCount="indefinite"/></circle>'+
   '<clipPath id="meClip"><circle cx="'+x+'" cy="'+y+'" r="'+r+'"/></clipPath><circle cx="'+x+'" cy="'+y+'" r="'+(r+u*.6)+'" fill="#C9A24B" stroke="#3A2A12" stroke-width="'+(u*.35)+'"/>'+
   (ph?'<image href="'+esc(ph)+'" x="'+(x-r)+'" y="'+(y-r)+'" width="'+(2*r)+'" height="'+(2*r)+'" preserveAspectRatio="xMidYMid slice" clip-path="url(#meClip)"/>':'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#1F74B8"/><text x="'+x+'" y="'+(y+u*1.4)+'" font-size="'+(u*4)+'" text-anchor="middle" fill="#fff" font-weight="800" font-family="system-ui">'+esc(S.me.name.charAt(0).toUpperCase())+'</text>')+'</g>';
