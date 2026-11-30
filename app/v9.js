@@ -39,7 +39,7 @@ function pickSend(id,kind){var c=S.chats[id];if(!c)return;
    else{c.msgs.push(mm);save();drawMsgs()}}catch(e){console.warn(e);toast(t("ph_err")+(e&&e.message?" ("+e.message+")":""))}})}
 
 /* Pintar las fotos privadas y de una vista */
-var _drawMsgs9=drawMsgs;drawMsgs=function(){_drawMsgs9();var c=S.chats[curConv];if(!c||!$("msgs"))return;
+var _drawMsgs9=drawMsgs;drawMsgs=function(){_drawMsgs9.apply(this,arguments);var c=S.chats[curConv];if(!c||!$("msgs"))return;
  $("msgs").querySelectorAll(".m").forEach(function(el){var m=c.msgs[+el.dataset.i];if(!m||m.del||!m.img||!m.ik||m.ik==="normal")return;
   var tm=el.querySelector(".tm"),tk=el.querySelector(".tk"),tail=(tm?tm.outerHTML:"");
   if(m.ik==="once"){

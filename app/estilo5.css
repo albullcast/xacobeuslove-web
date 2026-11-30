@@ -1,0 +1,23 @@
+/* XACOBEUS LOVE · estilo5: fluidez. Mismo aspecto, mucho menos trabajo para el móvil */
+/* 1) Texturas ya pintadas (antes el móvil las generaba con filtros SVG en cada repintado) */
+:root{--noise:url("media/noise.webp");--grain:url("media/grain.webp")}
+/* 2) El fondo de piedra fijo va en su propia capa: el scroll ya no repinta toda la pantalla */
+body,body.adult{background:#E2DACB;background-attachment:scroll}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;transform:translateZ(0);
+ background:var(--noise),var(--slabs),radial-gradient(120% 80% at 50% 0,#EFEAE0,#E2DACB 70%,#D9D0BF)}
+body.adult::before{background:linear-gradient(rgba(122,31,61,.07),rgba(122,31,61,.07)),var(--noise),var(--slabs),radial-gradient(120% 80% at 50% 0,#F1E6E4,#E4D6D2 70%)}
+/* 3) Efectos caros fuera de las zonas que se mueven */
+.ov{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(25,15,6,.62)}
+.pc .ph::before{mix-blend-mode:normal;opacity:.22}
+/* 4) Toques instantáneos y respuesta al pulsar */
+button,a,.chip,.btn,[data-c],[data-j],.ab{touch-action:manipulation}
+.btn:active,.chip:active,.ab:active,[data-c]:active{transform:scale(.97);transition:transform .06s}
+/* 5) Desplazamiento suave y sin rebotes raros */
+html{-webkit-text-size-adjust:100%;scroll-behavior:auto}body{overscroll-behavior-y:none}
+#msgs{overflow-anchor:auto}
+.more-msgs{display:block;margin:6px auto 12px;border:1px solid #D9CFBD;background:#FFFBF2;border-radius:999px;padding:8px 16px;font-weight:600;color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+/* 6) Que desplace la pantalla (no el body): scroll nativo más fluido, la barra del navegador se esconde
+      y funcionan «ir abajo del chat» y «volver arriba» al cambiar de pestaña */
+html{height:auto;overflow-x:hidden;overflow-y:visible}
+body{height:auto;min-height:100%;overflow:visible;overflow-x:clip}

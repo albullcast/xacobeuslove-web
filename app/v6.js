@@ -111,7 +111,7 @@ var _sendMsg=sendMsg;sendMsg=async function(){var v=$("msgIn").value.trim();if(!
 if($("msgSend"))$("msgSend").onclick=function(){sendMsg()};
 function showTyping(on){var b=$("tyb");if(on&&!b&&$("msgs")){$("msgs").insertAdjacentHTML("beforeend",'<div class="m them typing" id="tyb"><i></i><i></i><i></i></div>');window.scrollTo(0,document.body.scrollHeight)}else if(!on&&b)b.remove();
  var s=$("tySt");if(s)s.textContent=on?t("typing"):""}
-var _drawMsgs=drawMsgs;drawMsgs=function(){_drawMsgs();var c=S.chats[curConv];if(!c||!$("msgs"))return;
+var _drawMsgs=drawMsgs;drawMsgs=function(){_drawMsgs.apply(this,arguments);var c=S.chats[curConv];if(!c||!$("msgs"))return;
  $("msgs").querySelectorAll(".m").forEach(function(el){var m=c.msgs[+el.dataset.i];if(!m||m.del)return;
   if(m.img){var tm=el.querySelector(".tm"),tmh=tm?tm.outerHTML:"";
    if(m.me||m.shown){el.innerHTML='<img class="cimg" alt="📷" src="'+esc(m.src||"")+'" data-ci="'+el.dataset.i+'">'+tmh;var im0=el.querySelector("img");
@@ -131,8 +131,11 @@ function sendImage(){var id=curConv,c=S.chats[id];if(!c)return;
     if(r.error){var ix=c.msgs.indexOf(mm);if(ix>-1)c.msgs.splice(ix,1);save();drawMsgs();try{sb.storage.from("chat").remove([path])}catch(e){}throw r.error}mm.id=r.data.id;save();drawMsgs()}
    else{c.msgs.push(mm);save();drawMsgs()}}catch(e){console.warn(e);toast(t("ph_err")+(e&&e.message?" ("+e.message+")":""))}})}
 /* no guardar en el móvil las fotos que ya están en la nube (llenaban la memoria y dejaba de guardarse el chat) */
-save=function(){function rp(k,v){if(k==="src"&&typeof v==="string"&&this&&this.img&&this.img!=="local")return(v.indexOf("data:")===0)?undefined:v;return v}
- try{localStorage.setItem(KEY,JSON.stringify(S,rp))}catch(e){try{localStorage.setItem(KEY,JSON.stringify(S,function(k,v){return k==="src"&&typeof v==="string"&&v.indexOf("data:")===0?undefined:v}))}catch(e2){console.warn(e2)}}};
+var SAVE_T=null;function saveNow(){clearTimeout(SAVE_T);SAVE_T=null;_saveRaw()}
+save=function(){if(SAVE_T)return;SAVE_T=setTimeout(saveNow,350)};
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"&&SAVE_T)saveNow()});window.addEventListener("pagehide",function(){if(SAVE_T)saveNow()});
+function _saveRaw(){function rp(k,v){if(k==="src"&&typeof v==="string"&&this&&this.img&&this.img!=="local")return(v.indexOf("data:")===0)?undefined:v;return v}
+ try{localStorage.setItem(KEY,JSON.stringify(S,rp))}catch(e){try{localStorage.setItem(KEY,JSON.stringify(S,function(k,v){return k==="src"&&typeof v==="string"&&v.indexOf("data:")===0?undefined:v}))}catch(e2){console.warn(e2)}}}
 /* cabecera del chat: estado «escribiendo», botón de foto, leído */
 var TYCH=null,TYT=0,TYH=null;
 var _vConv6=vConv;vConv=function(id){_vConv6(id);var c=S.chats[id];

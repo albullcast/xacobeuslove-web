@@ -94,12 +94,12 @@ function drawNav(){
  var act=S.tab==="conv"?(S.chats[curConv]&&S.chats[curConv].mode==="date"?"date":"chat"):S.tab;
  $("nav").innerHTML=tabsList().map(function(x){var n=badge(x[0]),u=n?'<span class="dot">'+n+'</span>':"";return'<button data-t="'+x[0]+'" class="'+(act===x[0]?"on":"")+'"><i>'+x[1]+'</i>'+t(x[2])+u+'</button>'}).join("");
  $("nav").querySelectorAll("button").forEach(function(b){b.onclick=function(){go(b.dataset.t)}});
- try{var tot=badge("chat");if(navigator.setAppBadge){if(tot)navigator.setAppBadge(tot);else navigator.clearAppBadge()}}catch(e){}
+ try{var tot=badge("chat");if(navigator.setAppBadge&&tot!==drawNav.lb){drawNav.lb=tot;if(tot)navigator.setAppBadge(tot);else navigator.clearAppBadge()}}catch(e){}
  var s=stageOf(S.me.camino,S.me.stage);$("hdrsub").textContent=t("stage_lbl")+" "+s.id+" · "+s.a+" → "+s.b;
 }
 var QUIET=0;
 function go(tab,arg){var vw=$("view");vw.classList.remove("anim");vw.classList.toggle("quiet",!!QUIET);if(!QUIET){void vw.offsetWidth;vw.classList.add("anim")}
- if(tab==="meet"){S.cSub="meet";tab="comp"}if(tab==="date"&&S.me.modes.indexOf("date")<0)tab="comp";S.tab=tab;save();$("sendbar").classList.add("hide");window.scrollTo(0,0);
+ if(tab==="meet"){S.cSub="meet";tab="comp"}if(tab==="date"&&S.me.modes.indexOf("date")<0)tab="comp";S.tab=tab;save();$("sendbar").classList.add("hide");if(!QUIET)window.scrollTo(0,0);
  document.body.classList.toggle("adult",tab==="date"||(tab==="conv"&&!!S.chats[arg]&&S.chats[arg].mode==="date"));
  ({comp:vComp,date:vComp,map:vMap,alb:vAlb,chat:function(){vChats()},me:vMe,conv:vConv})[tab](arg);drawNav();}
 
@@ -221,7 +221,11 @@ function vConv(id){curConv=id;var p=person(id),c=S.chats[id];c.unread=false;c.un
  $("cb").onclick=function(){if(c.mode==="date"&&S.backTo!=="chat"){S.dSub="msg";go("date")}else go("chat")};$("cg").onclick=function(){openGift(id)};
  $("cr").onclick=function(){if(confirm(t("report")+" "+p.n+"?")){if(p.remote&&cloud())sb.from("reports").insert({reporter_id:ME_ID,reported_id:id,reason:"chat"}).then(function(){});toast(t("reported"))}};
  $("ck").onclick=function(){if(confirm(t("block")+" "+p.n+"?")){S.blocked[id]=1;if(p.remote&&cloud())sb.from("blocks").insert({blocker_id:ME_ID,blocked_id:id}).then(function(){});save();toast(t("blocked"));go("chat")}};}
-function drawMsgs(){var c=S.chats[curConv];if(!c||!$("msgs"))return;$("msgs").innerHTML=c.msgs.map(function(m,i){return'<div class="m '+(m.me?"me":"them")+(m.del?" del":"")+'" data-i="'+i+'">'+(m.del?'🚫 '+t("msg_del"):esc(m.t))+(m.tr&&!m.del?'<div class="tr">🌐 '+esc(m.tr)+'</div>':'')+(m.at?'<span class="tm">'+hhmm(m.at)+'</span>':'')+'</div>'}).join("");bindMsgs();window.scrollTo(0,document.body.scrollHeight)}
+var MWIN=80,MWID=null;
+function drawMsgs(keep){var c=S.chats[curConv];if(!c||!$("msgs"))return;if(MWID!==curConv){MWID=curConv;MWIN=80}var st=Math.max(0,c.msgs.length-MWIN),ae=keep===1&&$("msgs").querySelector(".m"),ai=ae&&ae.dataset.i,at=ae&&ae.getBoundingClientRect().top;
+ $("msgs").innerHTML=(st>0?'<button class="more-msgs" id="moreMsgs">⬆ '+st+'</button>':'')+c.msgs.slice(st).map(function(m,j){var i=st+j;return'<div class="m '+(m.me?"me":"them")+(m.del?" del":"")+'" data-i="'+i+'">'+(m.del?'🚫 '+t("msg_del"):esc(m.t))+(m.tr&&!m.del?'<div class="tr">🌐 '+esc(m.tr)+'</div>':'')+(m.at?'<span class="tm">'+hhmm(m.at)+'</span>':'')+'</div>'}).join("");bindMsgs();
+ var mb=$("moreMsgs");if(mb)mb.onclick=function(){MWIN+=100;drawMsgs(1)};
+ if(keep===1){var ne=$("msgs").querySelector('.m[data-i="'+ai+'"]');if(ne)window.scrollBy(0,ne.getBoundingClientRect().top-at)}else window.scrollTo(0,document.body.scrollHeight)}
 function sendMsg(){var v=$("msgIn").value.trim();if(!v||!curConv)return;var id=curConv,c=S.chats[id];var mm={me:1,t:v,at:Date.now()};c.msgs.push(mm);$("msgIn").value="";save();drawMsgs();
  if(c.mid&&cloud()){sb.from("messages").insert({match_id:c.mid,sender_id:ME_ID,body:v.slice(0,1000)}).select("id").single().then(function(r){if(r.error)toast(t("err_net"));else if(r.data&&!mm.id){mm.id=r.data.id;save()}});return}
  setTimeout(function(){var r=REPLIES[S.lang]||REPLIES.en,n=c.msgs.filter(function(m){return!m.me}).length;c.msgs.push({me:0,t:r[n%r.length],at:Date.now()});

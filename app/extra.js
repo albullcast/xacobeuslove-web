@@ -185,9 +185,11 @@ async function loadBiz(){
  var m=await sb.from("menus").select("restaurant,town,price_eur,items").limit(100);
  if(!m.error&&m.data&&m.data.length)R.menus=m.data.map(function(x){return{n:x.restaurant,town:x.town,eur:x.price_eur,i:x.items||""}});}
 async function syncAll(){if(!cloud())return;
- try{try{await loadPeople()}catch(e){console.warn(e)}await loadMatches();try{await loadUnread()}catch(e){}await loadMeets();await loadBiz();await loadGifts();await loadVisits();await loadCheckins();save();
+ try{var sig0=syncSig();try{await loadPeople()}catch(e){console.warn(e)}
+  await Promise.all([loadMatches().then(function(){return loadUnread().catch(function(){})}),loadMeets(),loadBiz(),loadGifts(),loadVisits(),loadCheckins()].map(function(p){return Promise.resolve(p).catch(function(e){console.warn(e)})}));save();
   sb.from("profiles").update({last_seen:new Date().toISOString()}).eq("id",ME_ID).then(function(){});
-  drawNav();if(!$("ov")&&["comp","date","map","alb","chat"].indexOf(S.tab)>-1){QUIET=1;go(S.tab);QUIET=0};}catch(e){console.warn(e)}}
+  drawNav();if(!$("ov")&&["comp","date","map","alb","chat"].indexOf(S.tab)>-1&&syncSig()!==sig0){var y=window.scrollY;QUIET=1;go(S.tab);QUIET=0;window.scrollTo(0,y)};}catch(e){console.warn(e)}}
+function syncSig(){try{var ch={};for(var k in S.chats){var c=S.chats[k],l=c.msgs[c.msgs.length-1];ch[k]=[c.msgs.length,c.un||0,c.unread?1:0,l&&l.id]}return JSON.stringify([R,ch,S.got||null,S.vis||null]).length+":"+JSON.stringify([ch,(R.people||[]).map(function(p){return p.id+(p.seen||"")}),(R.meets||[]).map(function(m){return m.id+":"+m.n}),(R.alb||[]).map(function(a){return a.id+":"+a.free}),(R.neg||[]).length])}catch(e){return Math.random()+""}}
 function listen(){if(!cloud()||listen.on)return;listen.on=1;
  sb.channel("xl").on("postgres_changes",{event:"INSERT",schema:"public",table:"messages"},function(p){var m=p.new,oid=null;
    for(var k in S.chats)if(S.chats[k].mid===m.match_id)oid=k;if(!oid)return;var c=S.chats[oid];
