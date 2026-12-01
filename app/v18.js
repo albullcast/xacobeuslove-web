@@ -179,3 +179,22 @@ var _readForm18=readForm;readForm=function(){var r=_readForm18.apply(this,argume
  if(S.me)for(var k in S.me)if(!(k in r))r[k]=S.me[k];
  if(r.bike&&r.bikeAt&&cloud())setTimeout(function(){if(cloud())sb.from("profiles").update({bike:true}).eq("id",ME_ID).then(function(){},function(){})},2500);
  return r};
+
+/* =================== mascotas en bici =================== */
+var BIKE_IMG={solo:"media/bici1.jpg",grupo:"media/bici2.jpg",tres:"media/bici3.jpg"};
+/* al pasar a modo bici: presentación con las mascotas en bici */
+function bikeSplash(){if($("bkSplash"))return;var d=document.createElement("div");d.id="bkSplash";d.setAttribute("role","dialog");d.setAttribute("aria-label",t("bk_bike"));
+ d.innerHTML='<img src="'+BIKE_IMG.grupo+'" alt=""><div><b>🚲 '+esc(t("bk_bike"))+'</b><span>'+esc(t("bk_on").replace(/^\S+\s/,""))+'</span></div>';
+ document.body.appendChild(d);requestAnimationFrame(function(){d.classList.add("in")});var close=function(){d.classList.remove("in");setTimeout(function(){d.remove()},350)};d.onclick=close;setTimeout(close,2600)}
+var _setBike18i=setBike;setBike=function(on){var was=isBike();_setBike18i.apply(this,arguments);if(on&&!was){document.querySelectorAll(".toast").forEach(function(x){x.remove()});bikeSplash()}};
+/* mascota en bici en la etapa del día y en el perfil */
+var _bikeDayCard18i=bikeDayCard;bikeDayCard=function(){_bikeDayCard18i.apply(this,arguments);var c=$("bkDay");if(c&&!c.querySelector("img"))c.insertAdjacentHTML("afterbegin",'<img class="bkav" src="'+BIKE_IMG.solo+'" alt="">')};
+var _vMe18i=vMe;vMe=function(){_vMe18i.apply(this,arguments);var c=$("bkCard");if(c&&isBike()&&!c.querySelector(".bkban"))c.insertAdjacentHTML("afterbegin",'<img class="bkban" src="'+BIKE_IMG.tres+'" alt="">')};
+/* tarjeta del peregrino en bici: sin foto propia, salen las mascotas en bici */
+if(typeof loadImg==="function"){var _loadImg18=loadImg;loadImg=function(src,cors){if(isBike()&&src==="media/masc1.jpg")src=BIKE_IMG.tres;return _loadImg18.call(this,src,cors)}}
+(function(){var s=document.createElement("style");s.textContent=
+ "#bkSplash{position:fixed;inset:0;z-index:10080;background:rgba(7,17,31,.985);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;opacity:0;transition:opacity .35s}#bkSplash.in{opacity:1}"+
+ "#bkSplash img{width:min(84vw,420px);aspect-ratio:1;object-fit:cover;border-radius:28px;box-shadow:0 0 0 1px var(--gold,#C9A45C),0 30px 70px rgba(0,0,0,.6);transform:scale(.92);transition:transform .5s cubic-bezier(.2,1.3,.4,1)}#bkSplash.in img{transform:scale(1)}"+
+ "#bkSplash div{text-align:center;max-width:420px}#bkSplash b{display:block;font:700 34px var(--serif,Georgia,serif);color:var(--gold2,#E3C27E)}#bkSplash span{display:block;margin-top:6px;color:var(--ivory2,#D9D2C3);font-size:15px}"+
+ ".bkav{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:50% 30%;flex:none;box-shadow:0 0 0 1px var(--gold,#C9A45C)}.bkday{gap:10px}.bkday>span{flex:1}"+
+ ".bkban{display:block;width:calc(100% + 26px);margin:-13px -13px 12px;aspect-ratio:16/9;object-fit:cover;border-radius:20px 20px 0 0}";document.head.appendChild(s)})();
