@@ -54,3 +54,13 @@ var _allMeets20=allMeets;allMeets=function(){var a=_allMeets20.apply(this,argume
  ".m .tm{animation:none!important;filter:none!important;transform:none!important;display:block}"+
  /* tarjetas de quedada con «Chat»: los botones bajan de línea y el título respira */
  ".card .row:has([data-gc]){flex-wrap:wrap}.card .row:has([data-gc]) .grow{flex:1 1 60%;min-width:150px}";document.head.appendChild(s)})();
+
+/* ---------- modo a pie: su propia imagen (las mascotas caminando junto al mar) ---------- */
+var WALK_IMG="media/camino1.jpg";
+function walkSplash(){if($("bkSplash"))return;var d=document.createElement("div");d.id="bkSplash";d.setAttribute("role","dialog");d.setAttribute("aria-label",t("bk_walk"));
+ d.innerHTML='<img src="'+WALK_IMG+'" alt=""><div><b>🥾 '+esc(t("bk_walk"))+'</b><span>'+esc(t("bk_off").replace(/^\S+\s/,""))+'</span></div>';
+ document.body.appendChild(d);requestAnimationFrame(function(){d.classList.add("in")});var close=function(){d.classList.remove("in");setTimeout(function(){d.remove()},350)};d.onclick=close;setTimeout(close,2600)}
+var _setBike20=setBike;setBike=function(on){var was=isBike();_setBike20.apply(this,arguments);if(!on&&was){document.querySelectorAll(".toast").forEach(function(x){x.remove()});walkSplash()}};
+var _vMe20w=vMe;vMe=function(){_vMe20w.apply(this,arguments);var c=$("bkCard");if(c&&!isBike()&&!c.querySelector(".bkban"))c.insertAdjacentHTML("afterbegin",'<img class="bkban" src="'+WALK_IMG+'" alt="" style="object-position:50% 30%">')};
+/* tarjeta de peregrino sin foto: a pie, las mascotas caminando */
+if(typeof loadImg==="function"){var _loadImg20=loadImg;loadImg=function(src,cors){if(!isBike()&&src==="media/masc1.jpg")src=WALK_IMG;return _loadImg20.call(this,src,cors)}}
