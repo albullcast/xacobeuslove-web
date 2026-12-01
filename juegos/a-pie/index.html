@@ -169,7 +169,7 @@ h2{margin:0 0 8px;font-size:22px}
  <h2>Cómo jugar</h2>
  <p class="muted">Elige uno de los Caminos de Santiago y recórrelo etapa a etapa: cada etapa termina en su pueblo o ciudad, con su monumento, y los Caminos acaban en la Praza do Obradoiro.<br><br>
  <b>Joystick</b> (pulgar izquierdo, en cualquier punto abajo a la izquierda): muévelo a los lados para desplazarte; hacia arriba salta; hacia abajo frena.<br>
- <b>SALTAR</b> (botón grande): salta troncos, piedras y vallas.<br>
+ <b>SALTAR</b> (botón grande): salta troncos, piedras y vallas. Púlsalo otra vez en el aire para un <b>doble salto</b>: lo necesitas para las piedras y troncos de doble altura, que aparecen más según avanzas.<br>
  <b>TURBO</b>: se carga con vieiras; corres más y nada te frena.<br><br>
  Fardos, carros y mojones no se pueden saltar: esquívalos. Encadena vieiras para multiplicar puntos. Recoge poderes: 🧲 imán de vieiras, 🛡 escudo contra un golpe y ❤ vida extra. El turbo se carga con 25 vieiras. Consigue hasta 3 estrellas por etapa. Tienes 3 vidas y dos puntos de control por Camino.<br>
  En ordenador: flechas, espacio, Mayús (turbo), P (pausa).</p>
@@ -817,6 +817,8 @@ const OB={};function buildObstacles(){const mk=f=>{const g=new Geo();f(g);return
  OB.log={mesh:mk(g=>{g.add(P_CYL(.3,.3,14),[0,.3,0],[0,0,Math.PI/2],[1,6.6,1],C.bark,1);for(const s of [-1,1])g.add(P_CYL(.29,.29,14),[s*3.31,.3,0],[0,0,Math.PI/2],[1,.02,1],hx('#c49a63'),1);
   g.add(P_SPH(8),[1.2,.62,0],[0,0,0],[.35,.15,.2],C.leaf,0);}),w:6.6,d:.7,h:.6,jump:true,full:true};
  OB.rock={mesh:mk(g=>{g.add(P_ROCK(1),[0,.3,0],[0,.4,0],[.85,.6,.65],C.rockC,2);}),w:1.6,d:1.2,h:.6,jump:true};
+ OB.rock2={mesh:mk(g=>{g.add(P_ROCK(1),[0,.5,0],[0,.4,0],[.95,.85,.75],C.rockC,2);g.add(P_ROCK(1),[.08,1.2,.02],[0,1.3,0],[.68,.5,.55],C.rockC,2);g.add(P_SPH(8),[-.3,1.48,.1],[0,0,0],[.22,.1,.18],C.leaf,0);}),w:1.7,d:1.4,h:1.5,jump:true,tall:true};
+ OB.log2={mesh:mk(g=>{for(const [y,z] of [[.36,-.37],[.36,.37],[1.0,0]]){g.add(P_CYL(.36,.36,14),[0,y,z],[0,0,Math.PI/2],[1,6.6,1],C.bark,1);for(const s of [-1,1])g.add(P_CYL(.35,.35,14),[s*3.31,y,z],[0,0,Math.PI/2],[1,.02,1],hx('#c49a63'),1);}for(const s of [-1,1])g.add(P_CYL(.07,.07,6),[s*2.6,.75,.78],[0,0,0],[1,1.5,1],C.woodD,1);}),w:6.6,d:1.5,h:1.5,jump:true,full:true,tall:true};
  OB.bale={mesh:mk(g=>{g.add(P_CYL(.7,.7,16),[0,.7,0],[0,0,Math.PI/2],[1,1.3,1],C.straw,6);for(const s of [-1,1])g.add(P_CYL(.69,.69,16),[s*.66,.7,0],[0,0,Math.PI/2],[1,.02,1],hx('#a88a3c'),6);}),w:1.6,d:1.4,h:1.4,jump:false};
  OB.fence={mesh:mk(g=>{for(const x of [-1.6,0,1.6])g.box(x,.35,0,.14,.7,.14,C.woodD,1);for(const y of [.25,.55])g.box(0,y,0,3.4,.1,.08,C.wood,1);}),w:3.4,d:.4,h:.62,jump:true,two:true};
  OB.cart={mesh:mk(g=>{g.box(0,.95,0,1.4,.7,2,C.wood,1);for(const s of [-1,1])g.add(P_CYL(.55,.55,16),[s*.78,.55,0],[0,0,Math.PI/2],[1,.12,1],C.woodD,1);g.box(0,1.45,0,1.2,.35,1.6,C.straw,6);g.box(0,.75,1.6,.12,.12,1.6,C.woodD,1);}),w:1.6,d:2.2,h:1.6,jump:false};
@@ -910,13 +912,15 @@ function genObstacles(){obstacles=[];shells=[];const r=rng(LV.seed+1337),L=world
    else if(types.includes('fence')&&p<.32){const l=r()<.5?0:2;put('fence',l);blocked=l===0?[0,1]:[1,2];if(r()<.4&&dodT.length&&diff>.3){const t=dodT[Math.floor(r()*dodT.length)];put(t,l===0?2:0);blocked=[0,1,2];/* queda libre saltando la valla */}}
    else if(p<.68){const l=Math.floor(r()*3),pool=r()<.5&&dodT.length?dodT:jumpT.length?jumpT:dodT;put(pool[Math.floor(r()*pool.length)],l);blocked=[l];}
    else{const fl=Math.floor(r()*3);for(let l=0;l<3;l++)if(l!==fl){const pool=(r()<.6&&dodT.length)?dodT:(jumpT.length?jumpT:dodT);put(pool[Math.floor(r()*pool.length)],l);}blocked=[0,1,2].filter(l=>l!==fl);}
+   {const tallP=Math.max(0,Math.min(.4,(diff-.1)*.5+.12*(-z/L)));let tl=false;for(const o of obstacles){if(o.z!==z||o.tall)continue;const nt=o.t==='rock'?'rock2':o.t==='log'?'log2':null;if(nt&&OB[nt]&&r()<tallP){const q=OB[nt];o.t=nt;o.w=q.w;o.d=q.d;o.h=q.h;o.tall=true;tl=true;}}if(tl)z-=7;}
    // vieiras entre filas
    const sl=[0,1,2].filter(l=>!blocked.includes(l));const over=blocked.length===3&&obstacles[obstacles.length-1].jump;
-   if(over&&obstacles[obstacles.length-1].full){for(let k=-1;k<=1;k++)shells.push({x:0,y:1.0+(1-Math.abs(k))*.55,z:z+k*1.6,taken:false});}
+   if(over&&obstacles[obstacles.length-1].full){const hi=obstacles[obstacles.length-1].tall?1.2:0;for(let k=-1;k<=1;k++)shells.push({x:0,y:1.0+hi+(1-Math.abs(k))*.55,z:z+k*1.6,taken:false});}
    const sz=z-gap*.35,lane=sl.length?sl[Math.floor(r()*sl.length)]:Math.floor(r()*3);
    if(r()<.85)for(let k=0;k<5;k++)shells.push({x:LANES[lane],y:.7,z:sz-k*1.8,taken:false});
   }else if(LV.stairs||LV.bridge){for(let k=0;k<4;k++)shells.push({x:LANES[Math.floor(r()*3)],y:.7,z:z-k*2.5,taken:false});}
   z-=gap;}
+ {const rows=[...new Set(obstacles.map(o=>o.z))].sort((a,b)=>b-a),ex=types.filter(t=>OB[t].jump&&!OB[t].full&&!OB[t].two),pX=Math.max(0,Math.min(.6,(diff-.15)*.8));const allB=z=>[0,1,2].every(k=>obstacles.some(o=>o.z===z&&(o.full||Math.abs(o.x-LANES[k])<o.w/2+.3)));if(ex.length)for(let i=0;i+1<rows.length;i++){const za=rows[i],zb=rows[i+1],zm=(za+zb)/2;if(za>-L*.18||za-zb<12||allB(za)||allB(zb)||obstacles.some(o=>o.tall&&(o.z===za||o.z===zb))||free(zm)||r()>pX)continue;const l=Math.floor(r()*3),t=ex[Math.floor(r()*ex.length)],o=OB[t];obstacles.push({t,x:LANES[l],z:zm,w:o.w,d:o.d,h:o.h,jump:true,full:false,passed:false,hit:false,fly:0,rot:r()*.3-.15});shells=shells.filter(s=>!(Math.abs(s.z-zm)<2.2&&Math.abs(s.x-LANES[l])<1));}}
  shells=shells.filter(s=>!obstacles.some(o=>!o.jump&&Math.abs(s.z-o.z)<o.d/2+.6&&Math.abs(s.x-o.x)<o.w/2+.3));
  for(const s of shells)s.y+=groundY(s.z);
  pups=[];const kinds=['iman','escudo','vida','iman','escudo'];let k=0;
@@ -937,7 +941,7 @@ function updHUD(){if(!player)return;$('#pauseBtn').style.visibility=(state==='pl
 /* ---------- entrada ---------- */
 function act(a){if(state!=='play'||!player)return;const p=player;
  const near=Math.round(p.tx/1.75)*1.75;if(a==='L'){p.tx=Math.max(-1.75,near-1.75);SFX.step();}if(a==='R'){p.tx=Math.min(1.75,near+1.75);SFX.step();}
- if(a==='J'){if(p.ground&&p.stun<=0){p.vy=8;p.ground=false;SFX.jump();}else p.jbuf=.18;}
+ if(a==='J'){if(p.ground&&p.stun<=0){p.vy=8;p.ground=false;p.dj=false;SFX.jump();}else if(!p.ground&&!p.dj&&p.stun<=0&&p.vy<7){p.dj=true;p.vy=7.2;SFX.jump();tone(620,.18,'triangle',.18,1.6);for(let k=0;k<10;k++)parts.push({p:[p.x,p.y+.2,p.z],v:[(Math.random()-.5)*3,Math.random()*-1.5,(Math.random()-.5)*3],l:.4,c:[1,1,1,.8],s:.07});}else p.jbuf=.18;}
  if(a==='T'&&p.meter>=1&&p.turbo<=0){p.turbo=3;p.meter=0;SFX.turbo();toast('¡TURBO!','#ff8a00');}}
 addEventListener('keydown',e=>{if(e.repeat)return;keys[e.code]=true;audioInit();
  if(e.code==='ArrowLeft'||e.code==='KeyA')act('L');if(e.code==='ArrowRight'||e.code==='KeyD')act('R');
@@ -996,20 +1000,21 @@ function update(dt){T+=dt;
   if(p.turbo>0){p.turbo-=dt;if(p.turbo<=0)p.inv=Math.max(p.inv,.6);}
   const jx=Math.abs(joy.x)>.14?Math.sign(joy.x)*Math.pow((Math.abs(joy.x)-.14)/.86,.8):0;if(jx&&p.stun<=0)p.tx=clamp(p.tx+jx*8.5*dt,-2.7,2.7);const dx=p.tx-p.x;p.x+=dx*Math.min(1,dt*(jx?18:12));p.lean=lerp(p.lean,-dx*.22,1-Math.exp(-dt*10));
   const gy=groundY(p.z);
-  if(!p.ground){p.vy-=24*dt;p.y+=p.vy*dt;if(p.y<=gy){p.y=gy;p.ground=true;p.vy=0;p.land=.18;SFX.land();if(p.jbuf>0&&p.stun<=0){p.vy=8;p.ground=false;p.land=0;SFX.jump();}}}else p.y=gy;p.jbuf=Math.max(0,p.jbuf-dt);
+  if(!p.ground){p.vy-=24*dt;p.y+=p.vy*dt;if(p.y<=gy){p.y=gy;p.ground=true;p.dj=false;p.vy=0;p.land=.18;SFX.land();if(p.jbuf>0&&p.stun<=0){p.vy=8;p.ground=false;p.land=0;SFX.jump();}}}else p.y=gy;p.jbuf=Math.max(0,p.jbuf-dt);
   p.land=Math.max(0,p.land-dt);p.ct-=dt;if(p.ct<=0&&p.combo>0){p.combo=0;}
   p.ph+=dt*Math.PI*2*(1.2+p.speed*.13);
   if(p.ground&&p.speed>2&&Math.floor(p.ph/Math.PI)!==p.lastStep){p.lastStep=Math.floor(p.ph/Math.PI);if(p.speed>4)SFX.step();}
   if(state==='play'){p.score+=p.speed*dt*.5*(p.turbo>0?2:1);
    // obstáculos
-   let warn=false;
+   let warn=false,wT=false;
    for(const o of obstacles){if(o.passed||o.fly)continue;const dz=o.z-p.z;
     if(dz>1.5){o.passed=true;if(!o.hit&&o.jump&&(o.full||Math.abs(p.x-o.x)<o.w/2+.3)&&p.y-groundY(o.z)>.3){const m=1+Math.floor(p.combo/5);p.score+=25*m;toast('¡Buen salto! +'+25*m);}continue;}
-    if(o.full&&dz<0&&dz>-p.speed*1.6)warn=true;
-    if(!tips.jump&&o.full&&dz<-2&&dz>-p.speed*2.2){tips.jump=true;toast('Tronco: ¡SALTA!');}
+    if((o.full||o.tall)&&dz<0&&dz>-p.speed*1.6&&(o.full||Math.abs(o.x-p.x)<1)){warn=true;if(o.tall)wT=true;}
+    if(!tips.dbl&&o.tall&&dz<-2&&dz>-p.speed*2.4){tips.dbl=true;toast('¡Muy alto! DOBLE SALTO: pulsa 2 veces','#ffd36b');}
+    if(!tips.jump&&!o.tall&&o.full&&dz<-2&&dz>-p.speed*2.2){tips.jump=true;toast('Tronco: ¡SALTA!');}
     if(!tips.dodge&&!o.jump&&dz<-2&&dz>-p.speed*2.2&&Math.abs(o.x-p.tx)<1){tips.dodge=true;toast('No se puede saltar: ¡ESQUIVA!','#9fe3ff');}
     if(Math.abs(dz)<o.d/2+.15&&Math.abs(p.x-o.x)<o.w/2+.2&&p.y-groundY(o.z)<o.h-.12)hitPlayer(o);}
-   $('#warn').style.opacity=warn?1:0;
+   $('#warn').style.opacity=warn?1:0;if(warn){const wt=wT?'⤒⤒ ¡DOBLE SALTO!':'⤒ ¡SALTA!';if($('#warn').textContent!==wt)$('#warn').textContent=wt;}
    // vieiras
    for(const s of shells){if(s.taken)continue;const dz=s.z-p.z;if(dz>2)continue;if(dz<-1.2)continue;
     if(Math.abs(s.x-p.x)<.95&&Math.abs(s.y-(p.y+.75))<1.05){s.taken=true;p.shells++;p.combo++;p.ct=2.4;const m=1+Math.floor(p.combo/5);p.score+=10*m;if(p.turbo<=0)p.meter=Math.min(1,p.meter+.04);SFX.shell(p.combo);
