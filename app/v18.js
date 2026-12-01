@@ -154,3 +154,14 @@ var _sos18=sos;sos=function(){_sos18.apply(this,arguments);if(!isBike()||$("sBk"
 /* consejo de albergues en Servicios (modo bici) */
 var _vAlb18b=vAlb;vAlb=function(){_vAlb18b.apply(this,arguments);if(isBike()&&(S.albTab==="alb"||S.albTab==="bici")&&!$("bkAlb")){var c=document.querySelectorAll("#view .chips");var bar=c[0];if(bar)bar.insertAdjacentHTML("afterend",'<div class="demo" id="bkAlb">🚲 '+esc(t("bk_alb"))+'</div>')}};
 (function(){var s=document.createElement("style");s.textContent=".bkday{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:8px 8px 8px 14px;margin:0 0 10px;border-radius:16px;border:1px solid var(--line2,rgba(232,211,162,.34));background:rgba(201,164,92,.1);font-size:13px;font-weight:700;color:var(--goldl,#E8D3A2)}.bkday .btn{flex:none}";document.head.appendChild(s)})();
+
+/* =================== citas +18: mezclar o no bici y caminantes, a elegir =================== */
+var V18C={"bk_dall":["Todos","Everyone","Todos","Tous","Alle","Tutti","全員","모두","全部","Todos"],
+"bk_dwhich":["Ver en citas","Show in dating","Ver nos encontros","Afficher","Anzeigen","Mostra","表示","보기","显示","Ver en citas"]};
+(function(){var LG=["es","en","pt","fr","de","it","ja","ko","zh","gl"];for(var k in V18C)LG.forEach(function(l,i){if(L[l])L[l][k]=V18C[k][i]})})();
+var _deck18c=deck;deck=function(){var d=_deck18c.apply(this,arguments);if(S.mode!=="date"||!S.dWay||S.dWay==="all")return d;var u=S._undoId;
+ return d.filter(function(p){return p.id===u||(S.dWay==="bike"?!!p.bike:!p.bike)})};
+function dWayChips(){if(S.tab!=="date"||(S.dSub||"disc")!=="disc"||$("dWay"))return;var a=document.querySelector("#view .ftb")||$("stack")||document.querySelector("#view .card.empty");if(!a)return;var w=S.dWay||"all";
+ a.insertAdjacentHTML("beforebegin",'<div class="chips" id="dWay" role="group" aria-label="'+esc(t("bk_dwhich"))+'">'+[["all",t("bk_dall")],["walk","🥾 "+t("bk_walk")],["bike","🚲 "+t("bk_bike")]].map(function(x){return'<button class="chip'+(w===x[0]?" on":"")+'" data-dw="'+x[0]+'" aria-pressed="'+(w===x[0])+'">'+x[1]+'</button>'}).join("")+'</div>');
+ document.querySelectorAll("[data-dw]").forEach(function(b){b.onclick=function(){S.dWay=b.dataset.dw;save();buzz(8);vComp()}});if(typeof fitStack==="function")fitStack()}
+var _vComp18c=vComp;vComp=function(){_vComp18c.apply(this,arguments);dWayChips()};
