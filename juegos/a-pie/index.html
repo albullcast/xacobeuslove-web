@@ -158,7 +158,7 @@ h2{margin:0 0 8px;font-size:22px}
  <div class="lbl">CALIDAD GRÁFICA</div>
  <div class="opts" id="qOpts"><button data-q="auto">Auto</button><button data-q="0">Baja</button><button data-q="1">Media</button><button data-q="2">Alta</button></div>
  <div class="lbl">SONIDO</div>
- <div class="opts" id="sOpts"><button data-s="1">Con sonido</button><button data-s="2">Solo efectos</button><button data-s="0">Silencio</button></div>
+ <div class="opts" id="sOpts"><button data-s="1">Música y efectos</button><button data-s="2">Solo efectos</button><button data-s="0">Silencio</button></div>
  <div class="lbl">PROGRESO</div>
  <button class="sec" id="resetBtn" style="width:100%">Borrar progreso guardado</button>
  <button class="big" id="optClose">LISTO</button>
@@ -849,12 +849,12 @@ function audioInit(){if(AC){if(AC.state!=='running')AC.resume().catch(()=>{});re
 function setSound(){if(!AC)return;const s=Progress.data.sound;sfxGain.gain.value=s>0?.5:0;Music.sync();}
 /* música del autor (Suno). Cada momento del juego tiene su pista; al añadir canciones basta con cambiar las rutas. */
 const Music={el:null,els:{},cur:null,want:'menu',vol:.6,
- tracks:{}, /* las canciones se añadirán cuando estén los remixes con licencia comercial */
+ tracks:{menu:'musica/cancion2.mp3',lv0:'musica/cancion1.mp3',lv1:'musica/cancion5.mp3',lv2:'musica/cancion2.mp3',lv3:'musica/cancion6.mp3',lv4:'musica/cancion3.mp3',lv5:'musica/cancion7.mp3',lv6:'musica/cancion4.mp3',lv7:'musica/cancion8.mp3'},
  /* todas las canciones se precargan al primer toque para que empiecen sin espera */
  get(src){if(!this.els[src]){const e=new Audio();e.loop=true;e.preload='auto';e.src=src;try{e.load();}catch(_){}this.els[src]=e;}return this.els[src];},
  preload(){const n=Object.keys(this.tracks).length-1,ks=[this.want,this.want.startsWith('lv')?'lv'+((+this.want.slice(2)+1)%n):'lv0'];for(const k of ks)if(this.tracks[k])this.get(this.tracks[k]);}, /* la canción actual y la de la siguiente etapa */
  set(n){this.want=n;this.sync();},
- sync(){if(!AC)return;this.preload();const src=this.tracks[this.want];if(!src){if(this.el)this.el.pause();return;}const e=this.get(src);
+ sync(){if(!AC)return;this.preload();const src=this.tracks[this.want],e=this.get(src);
   if(this.cur!==src){if(this.el){this.el.pause();}this.cur=src;this.el=e;try{e.currentTime=0;}catch(_){}}
   e.volume=(state==='paused'||state==='lost'?.3:1)*this.vol;
   if(Progress.data.sound===1&&!document.hidden&&state!=='video'){const p=e.play();if(p&&p.catch)p.catch(()=>{});}else e.pause();}};
