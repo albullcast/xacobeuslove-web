@@ -517,7 +517,8 @@ join (values
   ('util','alqmat','Alquila tu Equipo',8,'Bastones, sacos y mochilas por días. Devuelves en Santiago.','inicio'),
   ('util','fisio','Fisio Camino',35,'Masaje de piernas y tratamiento de tendinitis para peregrinos.','mitad'),
   ('util','podo','Podólogo del Camino',25,'Curamos ampollas y uñas para que sigas caminando.','mitad'),
-  ('util','dieta','Cocina Libre',12,'Menús sin gluten, veganos y halal.','mitad')
+  ('util','dieta','Cocina Libre',12,'Menús sin gluten, veganos y halal.','mitad'),
+  ('util','oficial','Albergue Punto Oficial',null,'Camisetas, vieiras pintadas y recuerdos oficiales de XACOBEUS LOVE.','inicio_fin')
 ) x(k,c,n,p,d,w)
 on x.w = '*'
   or (x.w = 'inicio' and t.st = 1)
