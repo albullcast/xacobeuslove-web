@@ -137,3 +137,4 @@ main{padding-bottom:120px}
 .alk.on,.alk[aria-pressed="true"]{background:rgba(201,164,92,.18)!important;border-color:var(--gold)!important}
 .alk span{color:inherit}
 @media(max-width:420px){.brand b{font-size:15px!important;letter-spacing:.16em!important;white-space:nowrap}}
+.onb>svg:first-child{box-shadow:0 0 0 1px var(--gold),0 24px 60px rgba(0,0,0,.6)!important;border-radius:24px}

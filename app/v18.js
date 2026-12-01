@@ -23,7 +23,7 @@ var BK_SVG='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="
 var WK_SVG='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4.5" r="1.8"/><path d="M10 21l2-6-2-3 1-5 4 3 3 1M12 15l3 2 1 4M8 12l2-5"/></svg>';
 
 /* ---------- interruptor ---------- */
-function setBike(on){if(!S.me||!!S.me.bike===!!on)return;S.me.bike=!!on;save();buzz(12);toast(t(on?"bk_on":"bk_off"));
+function setBike(on){if(!S.me||!!S.me.bike===!!on)return;S.me.bike=!!on;S.me.bikeAt=Date.now();save();buzz(12);toast(t(on?"bk_on":"bk_off"));
  if(cloud())sb.from("profiles").update({bike:!!on}).eq("id",ME_ID).then(function(){},function(){});
  bikeHdr();go(S.tab==="conv"?"chat":S.tab)}
 function bikeHdr(){document.body.classList.toggle("bike",isBike());var sos=$("sosBtn");if(!sos)return;var b=$("bikeT");
@@ -38,7 +38,10 @@ var _loadPeople18=loadPeople;loadPeople=async function(){var r=await _loadPeople
  try{var ids=R.people.filter(function(p){return p.remote&&/^[0-9a-f-]{36}$/.test(p.id)}).map(function(p){return p.id}).slice(0,150);
   if(ids.length){var q=await sb.from("profiles").select("id,bike").in("id",ids).eq("bike",true);if(!q.error)(q.data||[]).forEach(function(x){var p=person(x.id);if(p)p.bike=true})}}catch(e){}return r};
 (function ownBike(n){if(!(window.S&&S.me&&cloud())){if(n<30)setTimeout(function(){ownBike(n+1)},1000);return}
- sb.from("profiles").select("bike").eq("id",ME_ID).maybeSingle().then(function(q){if(q&&!q.error&&q.data&&!!q.data.bike!==!!S.me.bike){S.me.bike=!!q.data.bike;save();bikeHdr();if(["comp","map","alb"].indexOf(S.tab)>-1)go(S.tab)}},function(){})})(0);
+ sb.from("profiles").select("bike").eq("id",ME_ID).maybeSingle().then(function(q){if(!(q&&!q.error&&q.data)||!!q.data.bike===!!S.me.bike)return;
+  /* cambiado en este móvil hace poco: manda el móvil; si no, manda la nube (cambio hecho en otro móvil) */
+  if(S.me.bikeAt&&Date.now()-S.me.bikeAt<7*864e5){sb.from("profiles").update({bike:!!S.me.bike}).eq("id",ME_ID).then(function(){},function(){});return}
+  S.me.bike=!!q.data.bike;save();bikeHdr();if(["comp","map","alb"].indexOf(S.tab)>-1)go(S.tab)},function(){})})(0);
 /* ciclistas de prueba */
 PEOPLE.forEach(function(p){if(["p2","p5","p8"].indexOf(p.id)>-1)p.bike=true});
 
@@ -165,3 +168,14 @@ function dWayChips(){if(S.tab!=="date"||(S.dSub||"disc")!=="disc"||$("dWay"))ret
  a.insertAdjacentHTML("beforebegin",'<div class="chips" id="dWay" role="group" aria-label="'+esc(t("bk_dwhich"))+'">'+[["all",t("bk_dall")],["walk","🥾 "+t("bk_walk")],["bike","🚲 "+t("bk_bike")]].map(function(x){return'<button class="chip'+(w===x[0]?" on":"")+'" data-dw="'+x[0]+'" aria-pressed="'+(w===x[0])+'">'+x[1]+'</button>'}).join("")+'</div>');
  document.querySelectorAll("[data-dw]").forEach(function(b){b.onclick=function(){S.dWay=b.dataset.dw;save();buzz(8);vComp()}});if(typeof fitStack==="function")fitStack()}
 var _vComp18c=vComp;vComp=function(){_vComp18c.apply(this,arguments);dWayChips()};
+
+/* registro: elegir a pie o en bici desde el primer momento */
+var _profileForm18=profileForm;profileForm=function(p){var h=_profileForm18.apply(this,arguments);if(S.me)return h;var b=!!(p&&p.bike);
+ return h.replace(/(<label>[^<]*<\/label><select id="fPace">[\s\S]*?<\/select>)/,'$1<label>'+t("bk_how")+'</label><div class="seg" id="fBike" role="group"><button type="button" data-fb="0" class="'+(b?"":"on")+'">🥾 '+t("bk_walk")+'</button><button type="button" data-fb="1" class="'+(b?"on":"")+'">🚲 '+t("bk_bike")+'</button></div>')};
+document.addEventListener("click",function(e){var x=e.target.closest&&e.target.closest("[data-fb]");if(!x)return;x.parentNode.querySelectorAll("[data-fb]").forEach(function(y){y.classList.toggle("on",y===x)})});
+var _readForm18=readForm;readForm=function(){var r=_readForm18.apply(this,arguments);if(!r)return r;
+ if($("fBike")){var on=$("fBike").querySelector(".on");r.bike=!!(on&&on.dataset.fb==="1");r.bikeAt=Date.now()}
+ /* lo que no está en el formulario (bici, vídeo, fotos…) se conserva al guardar el perfil */
+ if(S.me)for(var k in S.me)if(!(k in r))r[k]=S.me[k];
+ if(r.bike&&r.bikeAt&&cloud())setTimeout(function(){if(cloud())sb.from("profiles").update({bike:true}).eq("id",ME_ID).then(function(){},function(){})},2500);
+ return r};

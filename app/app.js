@@ -258,7 +258,7 @@ function sos(){
    else if(navigator.clipboard)navigator.clipboard.writeText(msg).catch(function(){});},
   function(){o.textContent=t("loc_err")},{enableHighAccuracy:true,timeout:15000});};}
 
-function legal(dark){var c=dark?"var(--blue)":"#D8E6F3";return'<p style="font-size:12px;text-align:center;margin:12px 0"><a style="color:'+c+'" href="privacidad.html?l='+S.lang+'">'+t("privacy")+'</a> · <a style="color:'+c+'" href="normas.html?l='+S.lang+'">'+t("rules")+'</a> · v6.0</p>'}
+function legal(dark){var c=dark?"var(--blue)":"#D8E6F3";return'<p style="font-size:12px;text-align:center;margin:12px 0"><a style="color:'+c+'" href="privacidad.html?l='+S.lang+'">'+t("privacy")+'</a> · <a style="color:'+c+'" href="normas.html?l='+S.lang+'">'+t("rules")+'</a> · v7.0</p>'}
 /* --- modal --- */
 function modal(html){closeModal();var d=document.createElement("div");d.className="ov";d.id="ov";d.innerHTML='<div class="sheet">'+html+'</div>';d.onclick=function(e){if(e.target===d)closeModal()};document.body.appendChild(d)}
 function closeModal(){var o=$("ov");if(o)o.remove()}
