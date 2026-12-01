@@ -48,15 +48,17 @@ function mapSVG(c){var ci=camIdx(c),T=townsList(c),pts=T.map(function(x){return 
  var placed=[],fs=u*3.3,mk=S.me&&typeof meMarkPos==="function"?meMarkPos(c,u):null;if(mk)placed.push([mk.x-mk.r*2.7,mk.y-mk.r*1.5,mk.x+mk.r*2.7,mk.y+mk.r+u*3.4]);var dots=T.map(function(x){var q=COORD[x];return q?X(q).map(Number):null}).filter(Boolean);
  function hit(b){for(var j=0;j<placed.length;j++){var o=placed[j];if(b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1])return 1}for(var k2=0;k2<dots.length;k2++){var d=dots[k2];if(d[0]>b[0]-u*1.2&&d[0]<b[2]+u*1.2&&d[1]>b[1]-u*1.2&&d[1]<b[3]+u*1.2)return 1}return b[0]<x0||b[2]>x0+w||b[1]<y0||b[3]>y0+h}
  /* coloca cada nombre donde no tape a otro nombre ni a un punto de la ruta */
- function lab(x,y,s){var tw=s.length*fs*.56,c=[[x+u*2,y-u*1.6,"start"],[x+u*2,y+u*4.4,"start"],[x-u*2,y-u*1.6,"end"],[x-u*2,y+u*4.4,"end"],[x,y-u*3.2,"middle"],[x,y+u*6,"middle"]];
+ function lab(x,y,s,opt){var tw=s.length*fs*.56,c=[[x+u*2,y-u*1.6,"start"],[x+u*2,y+u*4.4,"start"],[x-u*2,y-u*1.6,"end"],[x-u*2,y+u*4.4,"end"],[x,y-u*3.2,"middle"],[x,y+u*6,"middle"]];
   var best=null,bo=1e9;for(var n=0;n<c.length;n++){var L0=c[n][2]==="start"?c[n][0]:c[n][2]==="end"?c[n][0]-tw:c[n][0]-tw/2,bx=[L0,c[n][1]-fs*.85,L0+tw,c[n][1]+fs*.2];if(!hit(bx)){placed.push(bx);return c[n]}
    var ov=0;placed.forEach(function(o){var ix=Math.min(bx[2],o[2])-Math.max(bx[0],o[0]),iy=Math.min(bx[3],o[3])-Math.max(bx[1],o[1]);if(ix>0&&iy>0)ov+=ix*iy});if(bx[0]<x0||bx[2]>x0+w)ov+=1e6;if(ov<bo){bo=ov;best=[c[n],bx]}}
-  placed.push(best[1]);return best[0]}
+  if(opt)return null;placed.push(best[1]);return best[0]}
  var kL=T.length>14?Math.ceil(T.length/8):1,sI=S.me.stage-1;
  T.forEach(function(town,i){var p=COORD[town];if(!p)return;var got=S.masc&&S.masc[ci+":"+town],cur=i===sI,gi=giftsAt(ci,town).length,xy=X(p),nm=town.replace(" de Compostela","").replace(" (en barco)","")+(gi?" 🎁":"");
   /* en los Caminos largos solo se rotulan el inicio, el final, tu zona y algunos pueblos repartidos */
   if(!(kL===1||i===0||i===T.length-1||Math.abs(i-sI)<=1||gi||got||i%kL===0)){g+='<circle cx="'+xy[0]+'" cy="'+xy[1]+'" r="'+(u*1.2)+'" fill="#fff" stroke="#3A2A12" stroke-width="'+(u*.35)+'"/>';return}
-  var lp=lab(+xy[0],+xy[1],nm);
+  /* en los Caminos largos, un nombre que no cabe sin tapar a otro se omite (salvo inicio, final y tu etapa) */
+  var lp=lab(+xy[0],+xy[1],nm,kL>1&&!(i===0||i===T.length-1||Math.abs(i-sI)<=1||gi));
+  if(!lp){g+='<circle cx="'+xy[0]+'" cy="'+xy[1]+'" r="'+(u*(cur?2.3:1.7))+'" fill="'+(got?"#1F7A4D":cur?"#1F74B8":"#fff")+'" stroke="#3A2A12" stroke-width="'+(u*.4)+'"/>';return}
   g+='<circle cx="'+xy[0]+'" cy="'+xy[1]+'" r="'+(u*(cur?2.3:1.7))+'" fill="'+(got?"#1F7A4D":cur?"#1F74B8":"#fff")+'" stroke="#3A2A12" stroke-width="'+(u*.4)+'"/>'+
   '<text x="'+lp[0]+'" y="'+lp[1]+'" text-anchor="'+lp[2]+'" font-size="'+fs+'" font-weight="'+(cur?800:600)+'" fill="#2B2116" paint-order="stroke" stroke="#fff" stroke-width="'+(u*.9)+'" font-family="system-ui">'+esc(nm)+'</text>'});
  matesOn(c).forEach(function(p,n){var q=COORD[T[Math.min(Math.max(p.st||1,1),T.length)-1]];if(!q)return;var xy=X(q),ox=-u*(4+(n%3)*3.4),oy=-u*(3.6+Math.floor(n/3)*3.4);
