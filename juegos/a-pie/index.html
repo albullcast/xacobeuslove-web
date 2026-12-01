@@ -899,7 +899,7 @@ function startLevel(ci,si,fromCp){
  $('#hL').textContent='Etapa '+(si+1)+' · '+LV.b;state='intro';T=0;introT=0;
  $('#iA').textContent=LV.camino.toUpperCase();$('#iB').textContent=LV.a+' → '+LV.b;$('#iC').textContent='Etapa '+(si+1)+' de '+LV.n+' · '+LV.km+' km · '+LV.lugar;$('#iD').textContent='';
  show('intro');show('hud');show('ctl');show('turboWrap');requestAnimationFrame(joyHome);hide('title');hide('menu');hide('win');hide('lose');hide('pause');updHUD();
- fpsAcc=[];Music.tracks.stage=trackForStage(si);Music.set('stage');}
+ fpsAcc=[];loadVidAudio();Music.tracks.stage=trackForStage(si);Music.set('stage');}
 let tips={},introT=0;
 function genObstacles(){obstacles=[];shells=[];const r=rng(LV.seed+1337),L=world.L,types=LV.obs;let z=-48;const diff=LV.diff;
  const free=z=>world.cps.some(c=>Math.abs(-c-z)<8)||(LV.stairs&&z<world.stairZ+12&&z>world.stairZ-world.stairLen-10)||(LV.bridge&&z<-world.bridgeA+4&&z>-world.bridgeB-4);
@@ -1051,14 +1051,17 @@ function update(dt){T+=dt;
  camShake=Math.max(0,camShake-dt);}
 
 /* vídeo de celebración entre fases (se puede saltar) */
-const vidEl=$('#vidEl');let vidDone=null;
+const vidEl=$('#vidEl');let vidDone=null,vidBuf=null,vidSrc=null,vidWA=false,vidLoad=null;
+function loadVidAudio(){if(vidBuf||vidLoad||!AC)return;vidLoad=fetch('video/celebracion.mp3?v=1').then(r=>r.arrayBuffer()).then(b=>new Promise((ok,ko)=>AC.decodeAudioData(b,ok,ko))).then(b=>{vidBuf=b;}).catch(()=>{vidLoad=null;});}
+function vidAudio(on){if(vidSrc){try{vidSrc.stop();}catch(e){}vidSrc=null;}if(!on||!vidWA||!vidBuf||!AC||Progress.data.sound===0||state!=='video')return;if(AC.state!=='running')AC.resume().catch(()=>{});const s=AC.createBufferSource();s.buffer=vidBuf;s.connect(AC.destination);s.start(0,Math.min(vidEl.currentTime||0,vidBuf.duration-.05));vidSrc=s;}
+vidEl.addEventListener('playing',()=>vidAudio(true));['pause','waiting','ended'].forEach(ev=>vidEl.addEventListener(ev,()=>vidAudio(false)));
 function celebrate(){state='video';$('#warn').style.opacity=0;
  $('#vidTxt').textContent=LV.lm==='obradoiro'?'¡Bienvenido a Santiago!':'¡Etapa '+(curS+1)+' completada!';
- show('vid');if(Music.el)Music.el.pause();vidEl.src='video/celebracion.mp4?v=2';vidEl.currentTime=0;vidEl.muted=Progress.data.sound===0;
- const fin=()=>{if(state!=='video')return;vidEl.pause();vidEl.removeAttribute('src');try{vidEl.load();}catch(_){}hide('vid');winPanel();Music.sync();};vidDone=fin;
- hide('vidSnd');const pr=vidEl.play();if(pr&&pr.catch)pr.catch(()=>{vidEl.muted=true;if(Progress.data.sound!==0)show('vidSnd');vidEl.play().catch(()=>fin());});}
+ show('vid');if(Music.el)Music.el.pause();vidEl.src='video/celebracion.mp4?v=2';vidEl.currentTime=0;vidWA=!!(vidBuf&&AC);vidEl.muted=vidWA||Progress.data.sound===0;
+ const fin=()=>{if(state!=='video')return;vidAudio(false);vidEl.pause();vidEl.removeAttribute('src');try{vidEl.load();}catch(_){}hide('vid');winPanel();Music.sync();};vidDone=fin;
+ hide('vidSnd');const pr=vidEl.play();if(pr&&pr.catch)pr.catch(()=>{vidEl.muted=true;if(Progress.data.sound!==0&&!vidWA)show('vidSnd');vidEl.play().catch(()=>fin());});}
 vidEl.addEventListener('ended',()=>vidDone&&vidDone());vidEl.addEventListener('error',()=>vidDone&&vidDone());
-$('#vidSnd').addEventListener('pointerdown',e=>{e.preventDefault();vidEl.muted=false;vidEl.volume=1;const q=vidEl.play();if(q&&q.catch)q.catch(()=>{});hide('vidSnd');});
+$('#vidSnd').addEventListener('pointerdown',e=>{e.preventDefault();audioInit();vidWA=false;vidAudio(false);vidEl.muted=false;vidEl.volume=1;const q=vidEl.play();if(q&&q.catch)q.catch(()=>{});hide('vidSnd');});
 $('#vidSkip').addEventListener('pointerdown',e=>{e.preventDefault();vidDone&&vidDone();});
 /* se guarda en cuanto se cruza la meta: si el móvil reinicia el juego durante el vídeo, la etapa ya cuenta */
 let winRec=null;
