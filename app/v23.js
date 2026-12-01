@@ -22,3 +22,10 @@ function addGameBtn(){var sos=document.getElementById("sosBtn");if(!sos||documen
  b.style.cssText="margin-right:8px;width:40px;height:40px;border-radius:50%;background:#F5B800;border:0;font-size:20px;line-height:40px;box-shadow:0 0 0 2px #fff,0 3px 10px rgba(0,0,0,.3);cursor:pointer;flex:none";
  b.onclick=openGame;sos.parentNode.insertBefore(b,sos);}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",addGameBtn);else addGameBtn();
+/* Cabecera: el nombre no puede tapar los botones (bici, juego, SOS) en móviles estrechos */
+(function(){var s=document.createElement("style");s.textContent=
+ ".top .brand{flex:1 1 auto;min-width:0;overflow:hidden}"+
+ ".top .brand b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:clamp(10px,3.15vw,15px)!important;letter-spacing:clamp(.02em,.35vw,.16em)!important}"+
+ ".top>*:not(.brand){flex:none}"+
+ "@media (max-width:400px){.top{gap:7px!important;padding-left:10px!important;padding-right:10px!important}#gameBtn{width:36px!important;height:36px!important;font-size:18px!important;line-height:36px!important;margin-right:4px!important}}";
+ document.head.appendChild(s)})();
