@@ -97,7 +97,7 @@ h2{margin:0 0 8px;font-size:22px}
 #intro .d{font-size:60px;font-weight:900;margin-top:16px;color:var(--oro)}
 .compo{border:3px double var(--oro);border-radius:16px;padding:12px;text-align:center;margin:8px 0;background:rgba(245,184,0,.08)}
 .compo i{display:block;font-size:12px;letter-spacing:.2em;opacity:.85}
-#vid{position:fixed;inset:0;background:#000;display:flex;align-items:center;justify-content:center;z-index:20}
+#vid{position:fixed;inset:0;background:#000;display:flex;align-items:center;justify-content:center;z-index:20;transition:opacity .35s}#vid.pre{opacity:0;pointer-events:none}
 #vid video{width:100%;height:100%;object-fit:contain}
 #vidSkip{position:absolute;right:16px;bottom:max(20px,env(safe-area-inset-bottom));height:48px;padding:0 22px;border-radius:16px;background:var(--oro);color:var(--tinta);font-weight:900;font-size:16px}
 #vidSnd{position:absolute;left:16px;bottom:max(20px,env(safe-area-inset-bottom));height:48px;padding:0 18px;border-radius:16px;background:#fff;color:#10202e;font-weight:900;font-size:15px}
@@ -169,7 +169,7 @@ h2{margin:0 0 8px;font-size:22px}
  <h2>Cómo jugar</h2>
  <p class="muted">Elige uno de los Caminos de Santiago y recórrelo etapa a etapa: cada etapa termina en su pueblo o ciudad, con su monumento, y los Caminos acaban en la Praza do Obradoiro.<br><br>
  <b>Joystick</b> (pulgar izquierdo, en cualquier punto abajo a la izquierda): muévelo a los lados para desplazarte; hacia arriba salta; hacia abajo frena.<br>
- <b>SALTAR</b> (botón grande): salta troncos, piedras y vallas. Púlsalo otra vez en el aire para un <b>doble salto</b>: lo necesitas para las piedras y troncos de doble altura, que aparecen más según avanzas.<br>
+ <b>SALTAR</b> (botón grande): salta troncos, piedras y vallas. Púlsalo otra vez en el aire para un <b>doble salto</b> (puedes encadenar hasta <b>4 saltos</b>): lo necesitas para las piedras y troncos de doble altura, que aparecen más según avanzas.<br>
  <b>TURBO</b>: se carga con vieiras; corres más y nada te frena.<br><br>
  Fardos, carros y mojones no se pueden saltar: esquívalos. Encadena vieiras para multiplicar puntos. Recoge poderes: 🧲 imán de vieiras, 🛡 escudo contra un golpe y ❤ vida extra. El turbo se carga con 25 vieiras. Consigue hasta 3 estrellas por etapa. Tienes 3 vidas y dos puntos de control por Camino.<br>
  En ordenador: flechas, espacio, Mayús (turbo), P (pausa).</p>
@@ -885,7 +885,7 @@ function resize(){const dpr=Math.min(window.devicePixelRatio||1,[1,1.5,2][qualit
 addEventListener('resize',resize);
 
 function startLevel(ci,si,fromCp){
- if(!$('#vid').classList.contains('hid')){vidEl.pause();vidEl.removeAttribute('src');hide('vid');}
+ if(!$('#vid').classList.contains('hid')){vidAudio(false);vidEl.pause();hide('vid');}vidPre();
  curC=ci;curS=si;lvIdx=ci*1000+si;LV=makeLevel(ci,si);Progress.data.cam=ci;Progress.data.camN=RUTAS[ci][0];Progress.save();for(const c of chunks.values())dispose(c);chunks.clear();dispose(lmMesh);dispose(bgMesh);
  const L=LV.L;world={L,cps:[Math.round(L/3),Math.round(L*2/3)],bridgeA:L*.86,bridgeB:L*.86+70,stairZ:-L*.5,stairLen:16,stairH:2.4};
  if(LV.bridge){world.bridgeA=L-40;world.bridgeB=L+20;}
@@ -941,7 +941,7 @@ function updHUD(){if(!player)return;$('#pauseBtn').style.visibility=(state==='pl
 /* ---------- entrada ---------- */
 function act(a){if(state!=='play'||!player)return;const p=player;
  const near=Math.round(p.tx/1.75)*1.75;if(a==='L'){p.tx=Math.max(-1.75,near-1.75);SFX.step();}if(a==='R'){p.tx=Math.min(1.75,near+1.75);SFX.step();}
- if(a==='J'){if(p.ground&&p.stun<=0){p.vy=8;p.ground=false;p.dj=false;SFX.jump();}else if(!p.ground&&!p.dj&&p.stun<=0&&p.vy<7){p.dj=true;p.vy=7.2;SFX.jump();tone(620,.18,'triangle',.18,1.6);for(let k=0;k<10;k++)parts.push({p:[p.x,p.y+.2,p.z],v:[(Math.random()-.5)*3,Math.random()*-1.5,(Math.random()-.5)*3],l:.4,c:[1,1,1,.8],s:.07});}else p.jbuf=.18;}
+ if(a==='J'){if(p.ground&&p.stun<=0){p.vy=8;p.ground=false;p.dj=false;p.jn=1;SFX.jump();}else if(!p.ground&&!p.dj&&p.stun<=0&&p.vy<7){p.jn=(p.jn||1)+1;p.dj=p.jn>=4;p.vy=7.2;SFX.jump();tone(620*Math.pow(1.19,p.jn-2),.18,'triangle',.18,1.6);for(let k=0;k<10;k++)parts.push({p:[p.x,p.y+.2,p.z],v:[(Math.random()-.5)*3,Math.random()*-1.5,(Math.random()-.5)*3],l:.4,c:[1,1,1,.8],s:.07});}else p.jbuf=.18;}
  if(a==='T'&&p.meter>=1&&p.turbo<=0){p.turbo=3;p.meter=0;SFX.turbo();toast('¡TURBO!','#ff8a00');}}
 addEventListener('keydown',e=>{if(e.repeat)return;keys[e.code]=true;audioInit();
  if(e.code==='ArrowLeft'||e.code==='KeyA')act('L');if(e.code==='ArrowRight'||e.code==='KeyD')act('R');
@@ -1000,7 +1000,7 @@ function update(dt){T+=dt;
   if(p.turbo>0){p.turbo-=dt;if(p.turbo<=0)p.inv=Math.max(p.inv,.6);}
   const jx=Math.abs(joy.x)>.14?Math.sign(joy.x)*Math.pow((Math.abs(joy.x)-.14)/.86,.8):0;if(jx&&p.stun<=0)p.tx=clamp(p.tx+jx*8.5*dt,-2.7,2.7);const dx=p.tx-p.x;p.x+=dx*Math.min(1,dt*(jx?18:12));p.lean=lerp(p.lean,-dx*.22,1-Math.exp(-dt*10));
   const gy=groundY(p.z);
-  if(!p.ground){p.vy-=24*dt;p.y+=p.vy*dt;if(p.y<=gy){p.y=gy;p.ground=true;p.dj=false;p.vy=0;p.land=.18;SFX.land();if(p.jbuf>0&&p.stun<=0){p.vy=8;p.ground=false;p.land=0;SFX.jump();}}}else p.y=gy;p.jbuf=Math.max(0,p.jbuf-dt);
+  if(!p.ground){p.vy-=24*dt;p.y+=p.vy*dt;if(p.y<=gy){p.y=gy;p.ground=true;p.dj=false;p.jn=0;p.vy=0;p.land=.18;SFX.land();if(p.jbuf>0&&p.stun<=0){p.vy=8;p.ground=false;p.jn=1;p.land=0;SFX.jump();}}}else p.y=gy;p.jbuf=Math.max(0,p.jbuf-dt);
   p.land=Math.max(0,p.land-dt);p.ct-=dt;if(p.ct<=0&&p.combo>0){p.combo=0;}
   p.ph+=dt*Math.PI*2*(1.2+p.speed*.13);
   if(p.ground&&p.speed>2&&Math.floor(p.ph/Math.PI)!==p.lastStep){p.lastStep=Math.floor(p.ph/Math.PI);if(p.speed>4)SFX.step();}
@@ -1051,15 +1051,17 @@ function update(dt){T+=dt;
  camShake=Math.max(0,camShake-dt);}
 
 /* vídeo de celebración entre fases (se puede saltar) */
-const vidEl=$('#vidEl');let vidDone=null,vidBuf=null,vidSrc=null,vidWA=false,vidLoad=null;
+const vidEl=$('#vidEl');let vidShown=false,vidTO=0,vidDone=null,vidBuf=null,vidSrc=null,vidWA=false,vidLoad=null;
+function vidPre(){const u=new URL('video/celebracion.mp4?v=2',location.href).href;if(vidEl.src!==u){vidEl.preload='auto';vidEl.src=u;try{vidEl.load();}catch(e){}}}
+function vidShow(){if(vidShown||state!=='video')return;vidShown=true;clearTimeout(vidTO);$('#vid').classList.remove('pre');}
 function loadVidAudio(){if(vidBuf||vidLoad||!AC)return;vidLoad=fetch('video/celebracion.mp3?v=1').then(r=>r.arrayBuffer()).then(b=>new Promise((ok,ko)=>AC.decodeAudioData(b,ok,ko))).then(b=>{vidBuf=b;}).catch(()=>{vidLoad=null;});}
 function vidAudio(on){if(vidSrc){try{vidSrc.stop();}catch(e){}vidSrc=null;}if(!on||!vidWA||!vidBuf||!AC||Progress.data.sound===0||state!=='video')return;if(AC.state!=='running')AC.resume().catch(()=>{});const s=AC.createBufferSource();s.buffer=vidBuf;s.connect(AC.destination);s.start(0,Math.min(vidEl.currentTime||0,vidBuf.duration-.05));vidSrc=s;}
-vidEl.addEventListener('playing',()=>vidAudio(true));['pause','waiting','ended'].forEach(ev=>vidEl.addEventListener(ev,()=>vidAudio(false)));
+vidEl.addEventListener('playing',()=>{vidShow();vidAudio(true);});['pause','waiting','ended'].forEach(ev=>vidEl.addEventListener(ev,()=>vidAudio(false)));
 function celebrate(){state='video';$('#warn').style.opacity=0;
  $('#vidTxt').textContent=LV.lm==='obradoiro'?'¡Bienvenido a Santiago!':'¡Etapa '+(curS+1)+' completada!';
- show('vid');if(Music.el)Music.el.pause();vidEl.src='video/celebracion.mp4?v=2';vidEl.currentTime=0;vidWA=!!(vidBuf&&AC);vidEl.muted=vidWA||Progress.data.sound===0;
- const fin=()=>{if(state!=='video')return;vidAudio(false);vidEl.pause();vidEl.removeAttribute('src');try{vidEl.load();}catch(_){}hide('vid');winPanel();Music.sync();};vidDone=fin;
- hide('vidSnd');const pr=vidEl.play();if(pr&&pr.catch)pr.catch(()=>{vidEl.muted=true;if(Progress.data.sound!==0&&!vidWA)show('vidSnd');vidEl.play().catch(()=>fin());});}
+ vidShown=false;$('#vid').classList.add('pre');show('vid');vidTO=setTimeout(vidShow,2500);if(Music.el)Music.el.pause();vidPre();try{vidEl.currentTime=0;}catch(_){}vidWA=!!(vidBuf&&AC);vidEl.muted=vidWA||Progress.data.sound===0;
+ const fin=()=>{if(state!=='video')return;vidAudio(false);vidEl.pause();clearTimeout(vidTO);hide('vid');winPanel();Music.sync();};vidDone=fin;
+ hide('vidSnd');const pr=vidEl.play();if(pr&&pr.catch)pr.catch(()=>{vidEl.muted=true;vidShow();if(Progress.data.sound!==0&&!vidWA)show('vidSnd');vidEl.play().catch(()=>fin());});}
 vidEl.addEventListener('ended',()=>vidDone&&vidDone());vidEl.addEventListener('error',()=>vidDone&&vidDone());
 $('#vidSnd').addEventListener('pointerdown',e=>{e.preventDefault();audioInit();vidWA=false;vidAudio(false);vidEl.muted=false;vidEl.volume=1;const q=vidEl.play();if(q&&q.catch)q.catch(()=>{});hide('vidSnd');});
 $('#vidSkip').addEventListener('pointerdown',e=>{e.preventDefault();vidDone&&vidDone();});
@@ -1176,7 +1178,7 @@ function renderLevels(){const sel=$('#camSel');if(!sel.options.length){let h='<o
 function previewLevel(ci,si){lvIdx=ci*1000+si;LV=makeLevel(ci,si);for(const c of chunks.values())dispose(c);chunks.clear();dispose(lmMesh);dispose(bgMesh);
  world={L:LV.L,cps:[],bridgeA:1e9,bridgeB:1e9,stairZ:-1e9,stairLen:1,stairH:0};lmMesh=null;bgMesh=backdrop();obstacles=[];shells=[];pups=[];
  player={x:0,tx:0,lane:1,y:0,vy:0,z:-12,speed:0,ground:true,anim:'idle',lean:0,ph:0,inv:0,turbo:0};}
-function toMenu(){$('#combo').style.opacity=0;$('#pw').innerHTML='';if(state==='video'){vidEl.pause();vidEl.removeAttribute('src');hide('vid');}state='menu';fw=[];sparks=[];Music.set('menu');['hud','ctl','turboWrap','pause','win','lose','intro'].forEach(hide);show('menu');show('title');$('#warn').style.opacity=0;renderLevels();previewLevel(selCam,selStage);}
+function toMenu(){$('#combo').style.opacity=0;$('#pw').innerHTML='';if(state==='video'){vidAudio(false);vidEl.pause();clearTimeout(vidTO);hide('vid');}state='menu';fw=[];sparks=[];Music.set('menu');['hud','ctl','turboWrap','pause','win','lose','intro'].forEach(hide);show('menu');show('title');$('#warn').style.opacity=0;renderLevels();previewLevel(selCam,selStage);}
 $('#play').onclick=()=>{audioInit();SFX.click();startLevel(selCam,selStage,false);};
 $('#camSel').onchange=e=>{selCam=+e.target.value;selStage=unl(selCam)-1;Progress.data.cam=selCam;Progress.data.camN=RUTAS[selCam][0];Progress.save();SFX.click();renderLevels();previewLevel(selCam,selStage);};
 $('#optBtn').onclick=()=>{show('opts');};$('#helpBtn').onclick=()=>show('help');$('#helpClose').onclick=()=>hide('help');
@@ -1193,7 +1195,7 @@ addEventListener('error',e=>{console.error('XL error',e.message);});addEventList
 let last=performance.now();
 function frame(now){if(!running)return;const dt=Math.min(.05,(now-last)/1000);last=now;
  try{if(state==='menu')T+=dt;else if(state!=='paused'&&state!=='lost')update(dt);else if(state==='lost')T+=dt;
-  if(LV&&player&&state!=='video')render();}catch(e){console.error(e);}
+  if(LV&&player&&(state!=='video'||!vidShown))render();}catch(e){console.error(e);}
  requestAnimationFrame(frame);}
 
 /* ---------- arranque ---------- */
