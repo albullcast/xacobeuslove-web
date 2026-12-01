@@ -15,6 +15,7 @@ main{max-width:720px;margin:0 auto;padding:14px}
 button.b{padding:12px;border:0;border-radius:12px;font:800 15px system-ui;color:#fff;background:#2E9E5B}button.r{background:#C0392B}button.o{background:#fff;color:#5a3a1a;border:2px solid var(--g)}
 .tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:10px;background:#FFF4D6;color:#7a5b00;margin-right:4px}
 .empty{text-align:center;color:var(--mut);padding:30px 10px}.msg{background:#FFF4D6;border-left:4px solid #E0A526;padding:12px;border-radius:10px}
+.fg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:8px}.fg label{display:flex;flex-direction:column;font-size:13px;color:var(--mut);gap:3px}.fg label.full{grid-column:1/-1}.fg input,.fg select,.fg textarea{width:100%;min-width:0;font:15px system-ui;padding:9px;border:1px solid #d8c9a6;border-radius:10px;background:#fff;color:var(--ink)}@media(max-width:520px){.fg{grid-template-columns:1fr}}
 </style></head><body>
 <header><b>🛡️ MODERACIÓN</b><a href="./">‹ App</a></header>
 <main id="m"><p class="empty">Cargando…</p></main>
@@ -32,9 +33,54 @@ async function init(){var s=await sb.auth.getSession();ME=s.data.session&&s.data
  draw()}
 async function draw(){var st=(await sb.rpc("admin_stats")).data||{};
  var h='<div class="stats"><div><b>'+(st.users||0)+'</b>peregrinos</div><div><b>'+(st.today||0)+'</b>activos hoy</div><div><b>'+(st.matches||0)+'</b>matches</div><div><b>'+(st.messages||0)+'</b>mensajes</div><div><b>'+(st.pending||0)+'</b>verificaciones</div><div><b>'+(st.reports||0)+'</b>denuncias</div></div>'+
- '<div class="tabs"><button id="tV" class="'+(TAB==="ver"?"on":"")+'">✓ Verificar ('+(st.pending||0)+')</button><button id="tR" class="'+(TAB==="rep"?"on":"")+'">⚠️ Denuncias ('+(st.reports||0)+')</button><button id="tQ" class="'+(TAB==="qr"?"on":"")+'">📜 Sellos QR</button><button id="tE" class="'+(TAB==="err"?"on":"")+'">🩺 Errores</button></div><div id="list"><p class="empty">Cargando…</p></div>';
- $("m").innerHTML='<div class="card" id="estado"><b>🚦 Estado del sistema</b><div id="est" style="font-size:14px;margin-top:6px">Comprobando…</div></div>'+h;estado();$("tV").onclick=function(){TAB="ver";draw()};$("tR").onclick=function(){TAB="rep";draw()};$("tQ").onclick=function(){TAB="qr";draw()};$("tE").onclick=function(){TAB="err";draw()};
- if(TAB==="ver")drawVer();else if(TAB==="qr")drawQR();else if(TAB==="err")drawErr();else drawRep()}
+ '<div class="tabs"><button id="tV" class="'+(TAB==="ver"?"on":"")+'">✓ Verificar ('+(st.pending||0)+')</button><button id="tR" class="'+(TAB==="rep"?"on":"")+'">⚠️ Denuncias ('+(st.reports||0)+')</button><button id="tQ" class="'+(TAB==="qr"?"on":"")+'">📜 Sellos QR</button><button id="tE" class="'+(TAB==="err"?"on":"")+'">🩺 Errores</button><button id="tN" class="'+(TAB==="neg"?"on":"")+'">🏪 Negocios</button></div><div id="list"><p class="empty">Cargando…</p></div>';
+ $("m").innerHTML='<div class="card" id="estado"><b>🚦 Estado del sistema</b><div id="est" style="font-size:14px;margin-top:6px">Comprobando…</div></div>'+h;estado();$("tV").onclick=function(){TAB="ver";draw()};$("tR").onclick=function(){TAB="rep";draw()};$("tQ").onclick=function(){TAB="qr";draw()};$("tE").onclick=function(){TAB="err";draw()};$("tN").onclick=function(){TAB="neg";draw()};
+ if(TAB==="ver")drawVer();else if(TAB==="qr")drawQR();else if(TAB==="err")drawErr();else if(TAB==="neg")drawNeg();else drawRep()}
+/* Alta de negocios: lo que des de alta aquí aparece en la app, en los Caminos que pasan por ese pueblo */
+var NK=[["Alojamiento",[["hotel","Hotel"],["rural","Casa rural"],["pension","Pensión"],["hostal","Hostal"],["camping","Camping"],["caravana","Área de caravanas"]]],
+ ["Ocio",[["ocio:bar","Bar"],["ocio:bodega","Bodega / vino"],["ocio:museo","Museo"],["ocio:act","Actividades"],["ocio:disco","Pub / discoteca"],["ocio:evento","Fiesta / evento (con fecha)"],["ocio:spa","Masajes / spa"],["ocio:tienda","Tienda"]]],
+ ["Bici",[["bici:taller","Taller de bicis"],["bici:alquiler","Alquiler de bicis"],["bici:guarda","Guardar y lavar la bici"]]],
+ ["Traslados",[["traslado:mochila","Traslado de mochila"],["traslado:bicitras","Traslado de bici"],["traslado:taxi","Taxi y furgoneta"],["traslado:inicio","Llegar al inicio (bus, aeropuerto)"],["traslado:cajas","Cajas para la bici"]]],
+ ["Útil",[["util:fisio","Fisio y masaje"],["util:podo","Podología"],["util:farmacia","Farmacia"],["util:lavand","Lavandería"],["util:montana","Tienda de montaña"],["util:alqmat","Alquiler de material"],["util:super","Súper y panadería"],["util:desayuno","Desayuno temprano"],["util:dieta","Sin gluten, vegano, halal"],["util:correos","Envíos a casa"],["util:guia","Guías y excursiones"],["util:visitas","Catedral y visitas"]]]];
+var RUTAS=null,NEGF="real";
+function nkName(k,c){var key=c?k+":"+c:k,n=key;NK.forEach(function(g){g[1].forEach(function(o){if(o[0]===key)n=o[1]})});return n}
+async function drawNeg(){if(!RUTAS){try{RUTAS=(await (await fetch("../rutas-xacobeus.json")).json()).caminos}catch(e){RUTAS=[]}}
+ var opts=NK.map(function(g){return'<optgroup label="'+g[0]+'">'+g[1].map(function(o){return'<option value="'+o[0]+'">'+esc(o[1])+'</option>'}).join("")+'</optgroup>'}).join("");
+ var cams=RUTAS.map(function(c,i){return'<option value="'+i+'">'+esc(c.camino)+'</option>'}).join("");
+ var f='<div class="card"><b>➕ Dar de alta un negocio</b><div class="fg">'+
+  '<label>Tipo<select id="nK">'+opts+'</select></label><label>Nombre<input id="nN" maxlength="80" placeholder="Ej.: Lavandería Concha"></label>'+
+  '<label>Camino<select id="nC">'+cams+'</select></label><label>Pueblo<select id="nT"></select></label>'+
+  '<label>Precio desde (€, opcional)<input id="nP" type="number" min="0" step="0.5"></label><label>Teléfono (opcional)<input id="nF" type="tel" maxlength="30"></label>'+
+  '<label>Web (opcional)<input id="nW" type="url" maxlength="200" placeholder="https://"></label>'+
+  '<label id="nEv" style="display:none">Fecha del evento<input id="nS" type="datetime-local"></label>'+
+  '<label class="full">Descripción (opcional)<textarea id="nD" maxlength="300" rows="2"></textarea></label></div>'+
+  '<button class="b" id="nSave" style="width:100%;margin-top:10px">Guardar negocio</button><p id="nMsg" style="margin:8px 0 0;font-size:14px"></p></div>';
+ $("list").innerHTML=f+'<div class="tabs"><button id="nfR" class="'+(NEGF==="real"?"on":"")+'">Tus negocios</button><button id="nfT" class="'+(NEGF==="test"?"on":"")+'">De prueba</button></div><div id="nList"><p class="empty">Cargando…</p></div>';
+ function towns(){var c=RUTAS[+$("nC").value];if(!c){$("nT").innerHTML="";return}var T=[c.etapas[0].desde].concat(c.etapas.map(function(e){return e.hasta}));
+  $("nT").innerHTML=T.map(function(t,i){return'<option value="'+i+'">'+esc(t.replace(" (en barco)",""))+'</option>'}).join("")}
+ $("nC").onchange=towns;towns();
+ $("nK").onchange=function(){$("nEv").style.display=$("nK").value==="ocio:evento"?"":"none"};
+ $("nfR").onclick=function(){NEGF="real";drawNeg()};$("nfT").onclick=function(){NEGF="test";drawNeg()};
+ $("nSave").onclick=async function(){var kc=$("nK").value.split(":"),c=RUTAS[+$("nC").value],ti=+$("nT").value,name=$("nN").value.trim();
+  if(!name){$("nMsg").textContent="Escribe el nombre.";return}if(!c){$("nMsg").textContent="Elige el Camino.";return}
+  var T=[c.etapas[0].desde].concat(c.etapas.map(function(e){return e.hasta})),town=T[ti].replace(" (en barco)",""),ev=kc[1]==="evento";
+  if(ev&&!$("nS").value){$("nMsg").textContent="Pon la fecha del evento.";return}
+  var url=$("nW").value.trim();if(url&&!/^https:\/\//.test(url)){$("nMsg").textContent="La web tiene que empezar por https://";return}
+  var row={kind:kc[0],category:kc[1]||null,name:name,town:town,camino:c.camino.replace(/ \(desde .*\)$/,""),stage:Math.min(ti+1,c.etapas.length),
+   price_eur:$("nP").value===""?null:+$("nP").value,phone:$("nF").value.trim()||null,url:url||null,description:$("nD").value.trim()||null,test:false};
+  if(ev){row.starts_at=new Date($("nS").value).toISOString()}
+  this.disabled=true;var r=await sb.from("negocios").insert(row);this.disabled=false;
+  if(r.error){$("nMsg").textContent=/policy|permission/i.test(r.error.message)?"Falta ejecutar el SQL nuevo (PASO 1 de la página del SQL).":"No se pudo guardar: "+r.error.message;return}
+  $("nMsg").textContent="✓ Guardado. Ya sale en la app.";$("nN").value="";$("nP").value="";$("nF").value="";$("nW").value="";$("nD").value="";NEGF="real";listNeg()};
+ listNeg()}
+async function listNeg(){var q=await sb.from("negocios").select("id,kind,category,name,town,camino,price_eur,test").eq("test",NEGF==="test").order("created_at",{ascending:false}).limit(1000);
+ if(q.error)q=await sb.from("negocios").select("id,kind,category,name,town,camino,price_eur,test").eq("test",NEGF==="test").limit(1000);
+ if(q.error){$("nList").innerHTML='<div class="msg">Falta ejecutar el SQL de negocios en Supabase.</div>';return}var L=q.data||[];
+ var h=NEGF==="test"&&L.length?'<button class="b r" id="nDelT" style="width:100%;margin-bottom:12px">🗑️ Borrar los '+L.length+' negocios de prueba (al lanzar)</button>':'';
+ h+=L.length?L.map(function(n){return'<div class="card" style="display:flex;gap:10px;align-items:center"><div style="flex:1"><b>'+esc(n.name)+'</b><div style="font-size:13px;color:var(--mut)">'+esc(nkName(n.kind,n.category))+' · 📍 '+esc(n.town)+' · '+esc(n.camino)+(n.price_eur!=null?' · desde '+esc(n.price_eur)+' €':'')+'</div></div><button class="b r" data-nd="'+esc(n.id)+'" style="flex:none;padding:10px 12px">Borrar</button></div>'}).join(""):'<p class="empty">'+(NEGF==="test"?"No quedan negocios de prueba.":"Todavía no has dado de alta ningún negocio.")+'</p>';
+ $("nList").innerHTML=h;
+ var dt=$("nDelT");if(dt)dt.onclick=async function(){if(!confirm("¿Borrar todos los negocios de prueba? No se puede deshacer."))return;await sb.from("negocios").delete().eq("test",true);listNeg()};
+ document.querySelectorAll("[data-nd]").forEach(function(b){b.onclick=async function(){if(!confirm("¿Borrar este negocio de la app?"))return;b.disabled=true;await sb.from("negocios").delete().eq("id",b.dataset.nd);listNeg()}})}
 /* Errores que la app ha encontrado en los móviles de los usuarios (últimos 30 días), agrupados */
 async function drawErr(){var q=await sb.from("app_errors").select("msg,src,line,stack,ua,lang,tab,ver,created_at").order("created_at",{ascending:false}).limit(500);
  if(q.error){$("list").innerHTML='<div class="msg">Falta ejecutar el SQL «SAI · registro de errores» en Supabase.<br><br><a href="sql.html">Abrir la página del SQL ›</a></div>';return}

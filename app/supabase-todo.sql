@@ -3,7 +3,7 @@ create table if not exists public.negocios(id uuid primary key default gen_rando
 alter table public.negocios add column if not exists lat double precision;alter table public.negocios add column if not exists lng double precision;alter table public.negocios add column if not exists starts_at timestamptz;alter table public.negocios add column if not exists ends_at timestamptz;alter table public.negocios add column if not exists test boolean not null default false;
 create index if not exists negocios_camino on public.negocios(camino,stage);
 alter table public.negocios drop constraint if exists negocios_kind_check;
-alter table public.negocios add constraint negocios_kind_check check (kind in ('hotel','rural','pension','hostal','camping','caravana','ocio','bici'));
+alter table public.negocios add constraint negocios_kind_check check (kind in ('hotel','rural','pension','hostal','camping','caravana','ocio','bici','traslado','util'));
 create table if not exists public.albergues(id uuid primary key default gen_random_uuid(),name text not null,town text,camino text,stage int,beds_free int,beds_total int,price_eur numeric);
 create table if not exists public.menus(id uuid primary key default gen_random_uuid(),restaurant text not null,town text,price_eur numeric,items text);
 alter table public.albergues add column if not exists test boolean not null default false;alter table public.menus add column if not exists test boolean not null default false;
@@ -80,7 +80,7 @@ do $$ declare c record; begin
  end if;
  if to_regclass('public.negocios') is not null then
   alter table public.negocios drop constraint if exists negocios_kind_check;
-  alter table public.negocios add constraint negocios_kind_check check (kind in ('hotel','rural','pension','hostal','camping','caravana','ocio','bici'));
+  alter table public.negocios add constraint negocios_kind_check check (kind in ('hotel','rural','pension','hostal','camping','caravana','ocio','bici','traslado','util'));
   delete from public.negocios where test and kind='bici';
   insert into public.negocios(kind,category,name,town,camino,stage,price_eur,description,test)
   select 'bici',b.c,b.n||' · prueba',x.town,x.cam,x.st,b.p,b.d,true from (values

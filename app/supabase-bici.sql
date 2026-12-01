@@ -9,7 +9,7 @@ do $$ declare c record; begin
  end if;
  if to_regclass('public.negocios') is not null then
   alter table public.negocios drop constraint if exists negocios_kind_check;
-  alter table public.negocios add constraint negocios_kind_check check (kind in ('hotel','rural','pension','hostal','camping','caravana','ocio','bici'));
+  alter table public.negocios add constraint negocios_kind_check check (kind in ('hotel','rural','pension','hostal','camping','caravana','ocio','bici','traslado','util'));
   delete from public.negocios where test and kind='bici';
   insert into public.negocios(kind,category,name,town,camino,stage,price_eur,description,test)
   select 'bici',b.c,b.n||' · prueba',x.town,x.cam,x.st,b.p,b.d,true from (values
