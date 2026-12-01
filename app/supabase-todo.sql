@@ -1,4 +1,4 @@
--- XACOBEUS LOVE · TODO EN UNO: modo bici, alojamientos y ocio (con datos de prueba), credencial con sellos, vídeo de perfil, avisos de quedadas y alertas, y registro de errores. Se puede ejecutar varias veces.
+-- XACOBEUS LOVE · TODO EN UNO: modo bici, modo familia, alojamientos y ocio (con datos de prueba), credencial con sellos, vídeo de perfil, avisos de quedadas y alertas, y registro de errores. Se puede ejecutar varias veces.
 create table if not exists public.negocios(id uuid primary key default gen_random_uuid(),kind text not null,category text,name text not null,town text not null,camino text not null default 'Camino Francés',stage int,price_eur numeric,phone text,url text,description text,lat double precision,lng double precision,starts_at timestamptz,ends_at timestamptz,test boolean not null default false,created_at timestamptz not null default now());
 alter table public.negocios add column if not exists lat double precision;alter table public.negocios add column if not exists lng double precision;alter table public.negocios add column if not exists starts_at timestamptz;alter table public.negocios add column if not exists ends_at timestamptz;alter table public.negocios add column if not exists test boolean not null default false;
 create index if not exists negocios_camino on public.negocios(camino,stage);
@@ -82,4 +82,34 @@ do $$ declare c record; begin
   join (values (0,'taller','Ciclos do Camiño',15,'Reparación al momento de pinchazos, cadenas y frenos.'),(1,'alquiler','Bicis Xacobeas',25,'Alquiler de bicis de montaña y eléctricas por días, con recogida en Santiago.'),(2,'guarda','Garaxe Peregrino',3,'Guardabicis vigilado, manguera para lavar y herramientas.')) b(i,c,n,p,d) on (b.i+x.st)%3<>2 or b.i=0;
  end if;
 end $$;
+-- modo familia
+alter table public.profiles add column if not exists family boolean not null default false;
+alter table public.profiles add column if not exists invisible boolean not null default false;
+grant select (family, invisible), update (family, invisible) on public.profiles to authenticated;
+-- invisible: solo te ven tú, las personas con las que ya coincidiste, tus compañeros de quedada y los administradores
+create table if not exists public.admins(user_id uuid primary key references auth.users(id) on delete cascade, created_at timestamptz default now());
+alter table public.admins enable row level security;
+create or replace function public.is_admin() returns boolean language sql stable security definer set search_path = public as $$
+  select exists (select 1 from admins where user_id = auth.uid());
+$$;
+grant execute on function public.is_admin() to authenticated;
+create or replace function public.can_see_hidden(p uuid) returns boolean language sql stable security definer set search_path = public as $$
+  select p = auth.uid()
+    or exists (select 1 from matches m where (m.user_a = auth.uid() and m.user_b = p) or (m.user_b = auth.uid() and m.user_a = p))
+    or exists (select 1 from meetup_members a join meetup_members b on b.meetup_id = a.meetup_id where a.user_id = auth.uid() and b.user_id = p)
+    or exists (select 1 from admins where user_id = auth.uid());
+$$;
+revoke all on function public.can_see_hidden(uuid) from public, anon;
+grant execute on function public.can_see_hidden(uuid) to authenticated;
+drop policy if exists profiles_invisible on public.profiles;
+create policy profiles_invisible on public.profiles as restrictive for select to anon, authenticated
+  using (not invisible or (auth.uid() is not null and public.can_see_hidden(id)));
+-- en modo familia no hay citas +18
+create or replace function public.family_no_date() returns trigger language plpgsql security definer set search_path = public as $$
+begin
+  if new.family then new.modes := array_remove(new.modes, 'date'); end if;
+  return new;
+end $$;
+drop trigger if exists family_no_date on public.profiles;
+create trigger family_no_date before insert or update on public.profiles for each row execute function public.family_no_date();
 select 'XACOBEUS LOVE: todo activado ✓' as resultado;

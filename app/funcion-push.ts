@@ -93,12 +93,12 @@ Deno.serve(async (req) => {
     await sendTo(g.to_id, (l) => ({ title: tr("gift", l), body: tr("giftb", l, { n, t: g.town }), tag: "g" + id }));
   } else if (table === "meetups" || table === "alerts") {
     // peregrinos activos en los 3 últimos días, del mismo Camino y en la misma etapa o la anterior (los que van a pasar por allí)
-    let camino = "", stage = 0, who = "", town = "", onlyBikes = false;
+    let camino = "", stage = 0, who = "", town = "", onlyBikes = false, onlyFamilies = false;
     if (table === "meetups") {
-      const { data: mu } = await sb.from("meetups").select("creator_id,title,stage,place").eq("id", id).maybeSingle();
+      const { data: mu } = await sb.from("meetups").select("creator_id,title,stage,place,type").eq("id", id).maybeSingle();
       if (!mu) return new Response("no");
       const { data: cr } = await sb.from("profiles").select("camino,stage").eq("id", mu.creator_id).maybeSingle();
-      camino = cr?.camino ?? ""; stage = mu.stage ?? cr?.stage ?? 0; who = mu.creator_id; town = mu.title ?? mu.place ?? "";
+      camino = cr?.camino ?? ""; stage = mu.stage ?? cr?.stage ?? 0; who = mu.creator_id; town = mu.title ?? mu.place ?? ""; onlyFamilies = mu.type === "fam";
     } else {
       const { data: al } = await sb.from("alerts").select("user_id,camino,stage,town,kind").eq("id", id).maybeSingle();
       if (!al) return new Response("no");
@@ -108,6 +108,8 @@ Deno.serve(async (req) => {
     const since = new Date(Date.now() - 3 * 864e5).toISOString();
     let pq = sb.from("profiles").select("id").eq("camino", camino).gte("stage", stage - 1).lte("stage", stage).gte("last_seen", since).neq("id", who);
     if (onlyBikes) pq = pq.eq("bike", true);
+    // las quedadas de familias solo se avisan a familias; las demás, a quien no va en familia
+    if (table === "meetups") pq = pq.eq("family", onlyFamilies);
     const { data: ps } = await pq.limit(300);
     for (const p of ps ?? []) {
       if (table === "meetups") await sendTo(p.id, (l) => ({ title: tr("meet", l), body: town || tr("open", l), tag: "u" + id }));
