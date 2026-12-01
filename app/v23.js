@@ -1,5 +1,5 @@
 /* XACOBEUS LOVE · v23: juego «A pie» (XACOBEUS LOVE — The Pilgrims Adventure) dentro de la app.
-   Botón 🎮 en la cabecera, junto al SOS. Abre el juego a pantalla completa (../juegos/a-pie/) y se vuelve con «✕». */
+   Botón 🎮 en la cabecera, junto al SOS. Abre el juego a pantalla completa (../juegos/a-pie/ o ../juegos/en-bici/ según el modo a pie / en bici) y se vuelve con «✕». */
 var V23T={
 "jg_t":["Juego a pie","Walking game","Jogo a pé","Jeu à pied","Spiel zu Fuß","Gioco a piedi","徒歩ゲーム","도보 게임","徒步游戏","Xogo a pé"],
 "jg_x":["Volver a la app","Back to the app","Voltar à app","Retour à l'app","Zurück zur App","Torna all'app","アプリに戻る","앱으로 돌아가기","返回应用","Volver á app"]};
@@ -8,7 +8,7 @@ function jgT(k){try{return t(k)}catch(e){return V23T[k][0]}}
 function openGame(){if(document.getElementById("xlGame"))return;
  var d=document.createElement("div");d.id="xlGame";
  d.style.cssText="position:fixed;inset:0;z-index:2147483000;background:#0b1620";
- var f=document.createElement("iframe");f.src="../juegos/a-pie/";f.title=jgT("jg_t");f.setAttribute("allow","autoplay; fullscreen");
+ var f=document.createElement("iframe");f.src=(typeof isBike==="function"&&isBike())?"../juegos/en-bici/":"../juegos/a-pie/";f.title=jgT("jg_t");f.setAttribute("allow","autoplay; fullscreen");
  f.style.cssText="border:0;width:100%;height:100%;display:block";
  var x=document.createElement("button");x.textContent="✕ "+jgT("jg_x");x.setAttribute("aria-label",jgT("jg_x"));
  x.style.cssText="position:absolute;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 6px);z-index:2;background:rgba(7,17,31,.82);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:20px;padding:6px 14px;font:700 12px system-ui,sans-serif";
