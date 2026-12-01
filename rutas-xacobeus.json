@@ -1,6 +1,6 @@
 {
  "app": "XACOBEUS LOVE",
- "nota": "Rutas, etapas, km y coordenadas (lat,lng) de cada pueblo tal como están en la app",
+ "nota": "Rutas, etapas, km y coordenadas (lat,lng). Los Caminos «completo» van desde la salida original (etapas de la guía Gronze).",
  "caminos": [
   {
    "camino": "Camino Francés",
@@ -928,6 +928,2622 @@
      "coord_desde": [
       42.719,
       -8.651
+     ],
+     "coord_hasta": [
+      42.8806,
+      -8.5448
+     ]
+    }
+   ]
+  },
+  {
+   "camino": "Camino Francés completo (desde Saint-Jean-Pied-de-Port)",
+   "etapas": [
+    {
+     "etapa": 1,
+     "desde": "Saint-Jean-Pied-de-Port",
+     "hasta": "Roncesvalles",
+     "km": 24,
+     "coord_desde": [
+      43.1635,
+      -1.2378
+     ],
+     "coord_hasta": [
+      43.009,
+      -1.3196
+     ]
+    },
+    {
+     "etapa": 2,
+     "desde": "Roncesvalles",
+     "hasta": "Zubiri",
+     "km": 21,
+     "coord_desde": [
+      43.009,
+      -1.3196
+     ],
+     "coord_hasta": [
+      42.9305,
+      -1.5041
+     ]
+    },
+    {
+     "etapa": 3,
+     "desde": "Zubiri",
+     "hasta": "Pamplona",
+     "km": 20,
+     "coord_desde": [
+      42.9305,
+      -1.5041
+     ],
+     "coord_hasta": [
+      42.8183,
+      -1.644
+     ]
+    },
+    {
+     "etapa": 4,
+     "desde": "Pamplona",
+     "hasta": "Puente la Reina",
+     "km": 24,
+     "coord_desde": [
+      42.8183,
+      -1.644
+     ],
+     "coord_hasta": [
+      42.6719,
+      -1.8146
+     ]
+    },
+    {
+     "etapa": 5,
+     "desde": "Puente la Reina",
+     "hasta": "Estella",
+     "km": 22,
+     "coord_desde": [
+      42.6719,
+      -1.8146
+     ],
+     "coord_hasta": [
+      42.6714,
+      -2.0306
+     ]
+    },
+    {
+     "etapa": 6,
+     "desde": "Estella",
+     "hasta": "Los Arcos",
+     "km": 21,
+     "coord_desde": [
+      42.6714,
+      -2.0306
+     ],
+     "coord_hasta": [
+      42.5694,
+      -2.1917
+     ]
+    },
+    {
+     "etapa": 7,
+     "desde": "Los Arcos",
+     "hasta": "Logroño",
+     "km": 28,
+     "coord_desde": [
+      42.5694,
+      -2.1917
+     ],
+     "coord_hasta": [
+      42.465,
+      -2.4456
+     ]
+    },
+    {
+     "etapa": 8,
+     "desde": "Logroño",
+     "hasta": "Nájera",
+     "km": 28,
+     "coord_desde": [
+      42.465,
+      -2.4456
+     ],
+     "coord_hasta": [
+      42.4161,
+      -2.7322
+     ]
+    },
+    {
+     "etapa": 9,
+     "desde": "Nájera",
+     "hasta": "Santo Domingo de la Calzada",
+     "km": 21,
+     "coord_desde": [
+      42.4161,
+      -2.7322
+     ],
+     "coord_hasta": [
+      42.4406,
+      -2.953
+     ]
+    },
+    {
+     "etapa": 10,
+     "desde": "Santo Domingo de la Calzada",
+     "hasta": "Belorado",
+     "km": 22,
+     "coord_desde": [
+      42.4406,
+      -2.953
+     ],
+     "coord_hasta": [
+      42.4199,
+      -3.1906
+     ]
+    },
+    {
+     "etapa": 11,
+     "desde": "Belorado",
+     "hasta": "San Juan de Ortega",
+     "km": 24,
+     "coord_desde": [
+      42.4199,
+      -3.1906
+     ],
+     "coord_hasta": [
+      42.3757,
+      -3.4367
+     ]
+    },
+    {
+     "etapa": 12,
+     "desde": "San Juan de Ortega",
+     "hasta": "Burgos",
+     "km": 26,
+     "coord_desde": [
+      42.3757,
+      -3.4367
+     ],
+     "coord_hasta": [
+      42.3409,
+      -3.7044
+     ]
+    },
+    {
+     "etapa": 13,
+     "desde": "Burgos",
+     "hasta": "Hornillos del Camino",
+     "km": 20,
+     "coord_desde": [
+      42.3409,
+      -3.7044
+     ],
+     "coord_hasta": [
+      42.3386,
+      -3.9247
+     ]
+    },
+    {
+     "etapa": 14,
+     "desde": "Hornillos del Camino",
+     "hasta": "Castrojeriz",
+     "km": 20,
+     "coord_desde": [
+      42.3386,
+      -3.9247
+     ],
+     "coord_hasta": [
+      42.2886,
+      -4.1378
+     ]
+    },
+    {
+     "etapa": 15,
+     "desde": "Castrojeriz",
+     "hasta": "Frómista",
+     "km": 25,
+     "coord_desde": [
+      42.2886,
+      -4.1378
+     ],
+     "coord_hasta": [
+      42.2672,
+      -4.4061
+     ]
+    },
+    {
+     "etapa": 16,
+     "desde": "Frómista",
+     "hasta": "Carrión de los Condes",
+     "km": 19,
+     "coord_desde": [
+      42.2672,
+      -4.4061
+     ],
+     "coord_hasta": [
+      42.3381,
+      -4.6026
+     ]
+    },
+    {
+     "etapa": 17,
+     "desde": "Carrión de los Condes",
+     "hasta": "Terradillos de los Templarios",
+     "km": 26,
+     "coord_desde": [
+      42.3381,
+      -4.6026
+     ],
+     "coord_hasta": [
+      42.363,
+      -4.8906
+     ]
+    },
+    {
+     "etapa": 18,
+     "desde": "Terradillos de los Templarios",
+     "hasta": "Bercianos del Real Camino",
+     "km": 23,
+     "coord_desde": [
+      42.363,
+      -4.8906
+     ],
+     "coord_hasta": [
+      42.3883,
+      -5.1447
+     ]
+    },
+    {
+     "etapa": 19,
+     "desde": "Bercianos del Real Camino",
+     "hasta": "Mansilla de las Mulas",
+     "km": 26,
+     "coord_desde": [
+      42.3883,
+      -5.1447
+     ],
+     "coord_hasta": [
+      42.4983,
+      -5.4169
+     ]
+    },
+    {
+     "etapa": 20,
+     "desde": "Mansilla de las Mulas",
+     "hasta": "León",
+     "km": 18,
+     "coord_desde": [
+      42.4983,
+      -5.4169
+     ],
+     "coord_hasta": [
+      42.5987,
+      -5.5671
+     ]
+    },
+    {
+     "etapa": 21,
+     "desde": "León",
+     "hasta": "San Martín del Camino",
+     "km": 25,
+     "coord_desde": [
+      42.5987,
+      -5.5671
+     ],
+     "coord_hasta": [
+      42.495,
+      -5.809
+     ]
+    },
+    {
+     "etapa": 22,
+     "desde": "San Martín del Camino",
+     "hasta": "Astorga",
+     "km": 24,
+     "coord_desde": [
+      42.495,
+      -5.809
+     ],
+     "coord_hasta": [
+      42.4588,
+      -6.0559
+     ]
+    },
+    {
+     "etapa": 23,
+     "desde": "Astorga",
+     "hasta": "Foncebadón",
+     "km": 26,
+     "coord_desde": [
+      42.4588,
+      -6.0559
+     ],
+     "coord_hasta": [
+      42.491,
+      -6.3433
+     ]
+    },
+    {
+     "etapa": 24,
+     "desde": "Foncebadón",
+     "hasta": "Ponferrada",
+     "km": 27,
+     "coord_desde": [
+      42.491,
+      -6.3433
+     ],
+     "coord_hasta": [
+      42.5461,
+      -6.5983
+     ]
+    },
+    {
+     "etapa": 25,
+     "desde": "Ponferrada",
+     "hasta": "Villafranca del Bierzo",
+     "km": 23,
+     "coord_desde": [
+      42.5461,
+      -6.5983
+     ],
+     "coord_hasta": [
+      42.6066,
+      -6.8106
+     ]
+    },
+    {
+     "etapa": 26,
+     "desde": "Villafranca del Bierzo",
+     "hasta": "O Cebreiro",
+     "km": 28,
+     "coord_desde": [
+      42.6066,
+      -6.8106
+     ],
+     "coord_hasta": [
+      42.7077,
+      -7.043
+     ]
+    },
+    {
+     "etapa": 27,
+     "desde": "O Cebreiro",
+     "hasta": "Triacastela",
+     "km": 21,
+     "coord_desde": [
+      42.7077,
+      -7.043
+     ],
+     "coord_hasta": [
+      42.7563,
+      -7.24
+     ]
+    },
+    {
+     "etapa": 28,
+     "desde": "Triacastela",
+     "hasta": "Sarria",
+     "km": 18,
+     "coord_desde": [
+      42.7563,
+      -7.24
+     ],
+     "coord_hasta": [
+      42.781,
+      -7.414
+     ]
+    },
+    {
+     "etapa": 29,
+     "desde": "Sarria",
+     "hasta": "Portomarín",
+     "km": 22,
+     "coord_desde": [
+      42.781,
+      -7.414
+     ],
+     "coord_hasta": [
+      42.807,
+      -7.616
+     ]
+    },
+    {
+     "etapa": 30,
+     "desde": "Portomarín",
+     "hasta": "Palas de Rei",
+     "km": 25,
+     "coord_desde": [
+      42.807,
+      -7.616
+     ],
+     "coord_hasta": [
+      42.873,
+      -7.869
+     ]
+    },
+    {
+     "etapa": 31,
+     "desde": "Palas de Rei",
+     "hasta": "Arzúa",
+     "km": 29,
+     "coord_desde": [
+      42.873,
+      -7.869
+     ],
+     "coord_hasta": [
+      42.927,
+      -8.163
+     ]
+    },
+    {
+     "etapa": 32,
+     "desde": "Arzúa",
+     "hasta": "O Pedrouzo",
+     "km": 19,
+     "coord_desde": [
+      42.927,
+      -8.163
+     ],
+     "coord_hasta": [
+      42.905,
+      -8.36
+     ]
+    },
+    {
+     "etapa": 33,
+     "desde": "O Pedrouzo",
+     "hasta": "Santiago de Compostela",
+     "km": 20,
+     "coord_desde": [
+      42.905,
+      -8.36
+     ],
+     "coord_hasta": [
+      42.8806,
+      -8.5448
+     ]
+    }
+   ]
+  },
+  {
+   "camino": "Camino Portugués completo (desde Lisboa)",
+   "etapas": [
+    {
+     "etapa": 1,
+     "desde": "Lisboa",
+     "hasta": "Vila Franca de Xira",
+     "km": 34,
+     "coord_desde": [
+      38.7098,
+      -9.1335
+     ],
+     "coord_hasta": [
+      38.9553,
+      -8.9897
+     ]
+    },
+    {
+     "etapa": 2,
+     "desde": "Vila Franca de Xira",
+     "hasta": "Azambuja",
+     "km": 20,
+     "coord_desde": [
+      38.9553,
+      -8.9897
+     ],
+     "coord_hasta": [
+      39.0699,
+      -8.8682
+     ]
+    },
+    {
+     "etapa": 3,
+     "desde": "Azambuja",
+     "hasta": "Santarém",
+     "km": 33,
+     "coord_desde": [
+      39.0699,
+      -8.8682
+     ],
+     "coord_hasta": [
+      39.2362,
+      -8.686
+     ]
+    },
+    {
+     "etapa": 4,
+     "desde": "Santarém",
+     "hasta": "Golegã",
+     "km": 31,
+     "coord_desde": [
+      39.2362,
+      -8.686
+     ],
+     "coord_hasta": [
+      39.4041,
+      -8.4867
+     ]
+    },
+    {
+     "etapa": 5,
+     "desde": "Golegã",
+     "hasta": "Tomar",
+     "km": 30,
+     "coord_desde": [
+      39.4041,
+      -8.4867
+     ],
+     "coord_hasta": [
+      39.6036,
+      -8.4128
+     ]
+    },
+    {
+     "etapa": 6,
+     "desde": "Tomar",
+     "hasta": "Alvaiázere",
+     "km": 31,
+     "coord_desde": [
+      39.6036,
+      -8.4128
+     ],
+     "coord_hasta": [
+      39.8257,
+      -8.3836
+     ]
+    },
+    {
+     "etapa": 7,
+     "desde": "Alvaiázere",
+     "hasta": "Alvorge",
+     "km": 23,
+     "coord_desde": [
+      39.8257,
+      -8.3836
+     ],
+     "coord_hasta": [
+      39.9985,
+      -8.404
+     ]
+    },
+    {
+     "etapa": 8,
+     "desde": "Alvorge",
+     "hasta": "Cernache",
+     "km": 26,
+     "coord_desde": [
+      39.9985,
+      -8.404
+     ],
+     "coord_hasta": [
+      40.151,
+      -8.474
+     ]
+    },
+    {
+     "etapa": 9,
+     "desde": "Cernache",
+     "hasta": "Coimbra",
+     "km": 11,
+     "coord_desde": [
+      40.151,
+      -8.474
+     ],
+     "coord_hasta": [
+      40.2083,
+      -8.4292
+     ]
+    },
+    {
+     "etapa": 10,
+     "desde": "Coimbra",
+     "hasta": "Sernadelo",
+     "km": 25,
+     "coord_desde": [
+      40.2083,
+      -8.4292
+     ],
+     "coord_hasta": [
+      40.37,
+      -8.443
+     ]
+    },
+    {
+     "etapa": 11,
+     "desde": "Sernadelo",
+     "hasta": "Águeda",
+     "km": 24,
+     "coord_desde": [
+      40.37,
+      -8.443
+     ],
+     "coord_hasta": [
+      40.5744,
+      -8.4481
+     ]
+    },
+    {
+     "etapa": 12,
+     "desde": "Águeda",
+     "hasta": "Albergaria-a-Velha",
+     "km": 16,
+     "coord_desde": [
+      40.5744,
+      -8.4481
+     ],
+     "coord_hasta": [
+      40.6932,
+      -8.4805
+     ]
+    },
+    {
+     "etapa": 13,
+     "desde": "Albergaria-a-Velha",
+     "hasta": "São João da Madeira",
+     "km": 29,
+     "coord_desde": [
+      40.6932,
+      -8.4805
+     ],
+     "coord_hasta": [
+      40.9004,
+      -8.4901
+     ]
+    },
+    {
+     "etapa": 14,
+     "desde": "São João da Madeira",
+     "hasta": "Grijó",
+     "km": 19,
+     "coord_desde": [
+      40.9004,
+      -8.4901
+     ],
+     "coord_hasta": [
+      41.0287,
+      -8.5822
+     ]
+    },
+    {
+     "etapa": 15,
+     "desde": "Grijó",
+     "hasta": "Porto",
+     "km": 15,
+     "coord_desde": [
+      41.0287,
+      -8.5822
+     ],
+     "coord_hasta": [
+      41.1427,
+      -8.611
+     ]
+    },
+    {
+     "etapa": 16,
+     "desde": "Porto",
+     "hasta": "Vilarinho",
+     "km": 26,
+     "coord_desde": [
+      41.1427,
+      -8.611
+     ],
+     "coord_hasta": [
+      41.307,
+      -8.62
+     ]
+    },
+    {
+     "etapa": 17,
+     "desde": "Vilarinho",
+     "hasta": "Barcelos",
+     "km": 28,
+     "coord_desde": [
+      41.307,
+      -8.62
+     ],
+     "coord_hasta": [
+      41.5317,
+      -8.6177
+     ]
+    },
+    {
+     "etapa": 18,
+     "desde": "Barcelos",
+     "hasta": "Ponte de Lima",
+     "km": 34,
+     "coord_desde": [
+      41.5317,
+      -8.6177
+     ],
+     "coord_hasta": [
+      41.7676,
+      -8.5838
+     ]
+    },
+    {
+     "etapa": 19,
+     "desde": "Ponte de Lima",
+     "hasta": "Rubiães",
+     "km": 17,
+     "coord_desde": [
+      41.7676,
+      -8.5838
+     ],
+     "coord_hasta": [
+      41.887,
+      -8.606
+     ]
+    },
+    {
+     "etapa": 20,
+     "desde": "Rubiães",
+     "hasta": "Tui",
+     "km": 19,
+     "coord_desde": [
+      41.887,
+      -8.606
+     ],
+     "coord_hasta": [
+      42.047,
+      -8.644
+     ]
+    },
+    {
+     "etapa": 21,
+     "desde": "Tui",
+     "hasta": "O Porriño",
+     "km": 16,
+     "coord_desde": [
+      42.047,
+      -8.644
+     ],
+     "coord_hasta": [
+      42.161,
+      -8.62
+     ]
+    },
+    {
+     "etapa": 22,
+     "desde": "O Porriño",
+     "hasta": "Redondela",
+     "km": 16,
+     "coord_desde": [
+      42.161,
+      -8.62
+     ],
+     "coord_hasta": [
+      42.283,
+      -8.609
+     ]
+    },
+    {
+     "etapa": 23,
+     "desde": "Redondela",
+     "hasta": "Pontevedra",
+     "km": 20,
+     "coord_desde": [
+      42.283,
+      -8.609
+     ],
+     "coord_hasta": [
+      42.431,
+      -8.644
+     ]
+    },
+    {
+     "etapa": 24,
+     "desde": "Pontevedra",
+     "hasta": "Caldas de Reis",
+     "km": 21,
+     "coord_desde": [
+      42.431,
+      -8.644
+     ],
+     "coord_hasta": [
+      42.604,
+      -8.642
+     ]
+    },
+    {
+     "etapa": 25,
+     "desde": "Caldas de Reis",
+     "hasta": "Padrón",
+     "km": 19,
+     "coord_desde": [
+      42.604,
+      -8.642
+     ],
+     "coord_hasta": [
+      42.739,
+      -8.66
+     ]
+    },
+    {
+     "etapa": 26,
+     "desde": "Padrón",
+     "hasta": "Santiago de Compostela",
+     "km": 25,
+     "coord_desde": [
+      42.739,
+      -8.66
+     ],
+     "coord_hasta": [
+      42.8806,
+      -8.5448
+     ]
+    }
+   ]
+  },
+  {
+   "camino": "Portugués por la Costa completo (desde Porto)",
+   "etapas": [
+    {
+     "etapa": 1,
+     "desde": "Porto",
+     "hasta": "Labruge",
+     "km": 24,
+     "coord_desde": [
+      41.1427,
+      -8.611
+     ],
+     "coord_hasta": [
+      41.276,
+      -8.727
+     ]
+    },
+    {
+     "etapa": 2,
+     "desde": "Labruge",
+     "hasta": "Póvoa de Varzim",
+     "km": 14,
+     "coord_desde": [
+      41.276,
+      -8.727
+     ],
+     "coord_hasta": [
+      41.3832,
+      -8.7636
+     ]
+    },
+    {
+     "etapa": 3,
+     "desde": "Póvoa de Varzim",
+     "hasta": "Marinhas",
+     "km": 24,
+     "coord_desde": [
+      41.3832,
+      -8.7636
+     ],
+     "coord_hasta": [
+      41.56,
+      -8.783
+     ]
+    },
+    {
+     "etapa": 4,
+     "desde": "Marinhas",
+     "hasta": "Viana do Castelo",
+     "km": 21,
+     "coord_desde": [
+      41.56,
+      -8.783
+     ],
+     "coord_hasta": [
+      41.6932,
+      -8.8329
+     ]
+    },
+    {
+     "etapa": 5,
+     "desde": "Viana do Castelo",
+     "hasta": "Caminha",
+     "km": 27,
+     "coord_desde": [
+      41.6932,
+      -8.8329
+     ],
+     "coord_hasta": [
+      41.8752,
+      -8.8382
+     ]
+    },
+    {
+     "etapa": 6,
+     "desde": "Caminha",
+     "hasta": "A Guarda (en barco)",
+     "km": 6,
+     "coord_desde": [
+      41.8752,
+      -8.8382
+     ],
+     "coord_hasta": [
+      41.901,
+      -8.874
+     ]
+    },
+    {
+     "etapa": 7,
+     "desde": "A Guarda",
+     "hasta": "Oia",
+     "km": 13,
+     "coord_desde": [
+      41.901,
+      -8.874
+     ],
+     "coord_hasta": [
+      42.001,
+      -8.874
+     ]
+    },
+    {
+     "etapa": 8,
+     "desde": "Oia",
+     "hasta": "Baiona",
+     "km": 17,
+     "coord_desde": [
+      42.001,
+      -8.874
+     ],
+     "coord_hasta": [
+      42.118,
+      -8.85
+     ]
+    },
+    {
+     "etapa": 9,
+     "desde": "Baiona",
+     "hasta": "Vigo",
+     "km": 25,
+     "coord_desde": [
+      42.118,
+      -8.85
+     ],
+     "coord_hasta": [
+      42.24,
+      -8.72
+     ]
+    },
+    {
+     "etapa": 10,
+     "desde": "Vigo",
+     "hasta": "Redondela",
+     "km": 15,
+     "coord_desde": [
+      42.24,
+      -8.72
+     ],
+     "coord_hasta": [
+      42.283,
+      -8.609
+     ]
+    },
+    {
+     "etapa": 11,
+     "desde": "Redondela",
+     "hasta": "Pontevedra",
+     "km": 20,
+     "coord_desde": [
+      42.283,
+      -8.609
+     ],
+     "coord_hasta": [
+      42.431,
+      -8.644
+     ]
+    },
+    {
+     "etapa": 12,
+     "desde": "Pontevedra",
+     "hasta": "Caldas de Reis",
+     "km": 21,
+     "coord_desde": [
+      42.431,
+      -8.644
+     ],
+     "coord_hasta": [
+      42.604,
+      -8.642
+     ]
+    },
+    {
+     "etapa": 13,
+     "desde": "Caldas de Reis",
+     "hasta": "Padrón",
+     "km": 19,
+     "coord_desde": [
+      42.604,
+      -8.642
+     ],
+     "coord_hasta": [
+      42.739,
+      -8.66
+     ]
+    },
+    {
+     "etapa": 14,
+     "desde": "Padrón",
+     "hasta": "Santiago de Compostela",
+     "km": 25,
+     "coord_desde": [
+      42.739,
+      -8.66
+     ],
+     "coord_hasta": [
+      42.8806,
+      -8.5448
+     ]
+    }
+   ]
+  },
+  {
+   "camino": "Camino del Norte completo (desde Irún)",
+   "etapas": [
+    {
+     "etapa": 1,
+     "desde": "Irún",
+     "hasta": "San Sebastián",
+     "km": 25,
+     "coord_desde": [
+      43.339,
+      -1.7894
+     ],
+     "coord_hasta": [
+      43.3183,
+      -1.9812
+     ]
+    },
+    {
+     "etapa": 2,
+     "desde": "San Sebastián",
+     "hasta": "Zarautz",
+     "km": 22,
+     "coord_desde": [
+      43.3183,
+      -1.9812
+     ],
+     "coord_hasta": [
+      43.2846,
+      -2.1694
+     ]
+    },
+    {
+     "etapa": 3,
+     "desde": "Zarautz",
+     "hasta": "Deba",
+     "km": 21,
+     "coord_desde": [
+      43.2846,
+      -2.1694
+     ],
+     "coord_hasta": [
+      43.2953,
+      -2.3527
+     ]
+    },
+    {
+     "etapa": 4,
+     "desde": "Deba",
+     "hasta": "Markina-Xemein",
+     "km": 23,
+     "coord_desde": [
+      43.2953,
+      -2.3527
+     ],
+     "coord_hasta": [
+      43.2675,
+      -2.497
+     ]
+    },
+    {
+     "etapa": 5,
+     "desde": "Markina-Xemein",
+     "hasta": "Gernika",
+     "km": 25,
+     "coord_desde": [
+      43.2675,
+      -2.497
+     ],
+     "coord_hasta": [
+      43.317,
+      -2.678
+     ]
+    },
+    {
+     "etapa": 6,
+     "desde": "Gernika",
+     "hasta": "Lezama",
+     "km": 20,
+     "coord_desde": [
+      43.317,
+      -2.678
+     ],
+     "coord_hasta": [
+      43.273,
+      -2.834
+     ]
+    },
+    {
+     "etapa": 7,
+     "desde": "Lezama",
+     "hasta": "Bilbao",
+     "km": 11,
+     "coord_desde": [
+      43.273,
+      -2.834
+     ],
+     "coord_hasta": [
+      43.2569,
+      -2.9236
+     ]
+    },
+    {
+     "etapa": 8,
+     "desde": "Bilbao",
+     "hasta": "Portugalete",
+     "km": 19,
+     "coord_desde": [
+      43.2569,
+      -2.9236
+     ],
+     "coord_hasta": [
+      43.3209,
+      -3.0201
+     ]
+    },
+    {
+     "etapa": 9,
+     "desde": "Portugalete",
+     "hasta": "Castro Urdiales",
+     "km": 32,
+     "coord_desde": [
+      43.3209,
+      -3.0201
+     ],
+     "coord_hasta": [
+      43.3826,
+      -3.2152
+     ]
+    },
+    {
+     "etapa": 10,
+     "desde": "Castro Urdiales",
+     "hasta": "Laredo",
+     "km": 30,
+     "coord_desde": [
+      43.3826,
+      -3.2152
+     ],
+     "coord_hasta": [
+      43.4096,
+      -3.4167
+     ]
+    },
+    {
+     "etapa": 11,
+     "desde": "Laredo",
+     "hasta": "Güemes",
+     "km": 29,
+     "coord_desde": [
+      43.4096,
+      -3.4167
+     ],
+     "coord_hasta": [
+      43.428,
+      -3.687
+     ]
+    },
+    {
+     "etapa": 12,
+     "desde": "Güemes",
+     "hasta": "Santander",
+     "km": 15,
+     "coord_desde": [
+      43.428,
+      -3.687
+     ],
+     "coord_hasta": [
+      43.4623,
+      -3.81
+     ]
+    },
+    {
+     "etapa": 13,
+     "desde": "Santander",
+     "hasta": "Santillana del Mar",
+     "km": 36,
+     "coord_desde": [
+      43.4623,
+      -3.81
+     ],
+     "coord_hasta": [
+      43.3896,
+      -4.1063
+     ]
+    },
+    {
+     "etapa": 14,
+     "desde": "Santillana del Mar",
+     "hasta": "Comillas",
+     "km": 22,
+     "coord_desde": [
+      43.3896,
+      -4.1063
+     ],
+     "coord_hasta": [
+      43.3858,
+      -4.2918
+     ]
+    },
+    {
+     "etapa": 15,
+     "desde": "Comillas",
+     "hasta": "Colombres",
+     "km": 28,
+     "coord_desde": [
+      43.3858,
+      -4.2918
+     ],
+     "coord_hasta": [
+      43.374,
+      -4.539
+     ]
+    },
+    {
+     "etapa": 16,
+     "desde": "Colombres",
+     "hasta": "Llanes",
+     "km": 23,
+     "coord_desde": [
+      43.374,
+      -4.539
+     ],
+     "coord_hasta": [
+      43.4199,
+      -4.7549
+     ]
+    },
+    {
+     "etapa": 17,
+     "desde": "Llanes",
+     "hasta": "Ribadesella",
+     "km": 30,
+     "coord_desde": [
+      43.4199,
+      -4.7549
+     ],
+     "coord_hasta": [
+      43.4627,
+      -5.0597
+     ]
+    },
+    {
+     "etapa": 18,
+     "desde": "Ribadesella",
+     "hasta": "Colunga",
+     "km": 20,
+     "coord_desde": [
+      43.4627,
+      -5.0597
+     ],
+     "coord_hasta": [
+      43.4859,
+      -5.2705
+     ]
+    },
+    {
+     "etapa": 19,
+     "desde": "Colunga",
+     "hasta": "Villaviciosa",
+     "km": 18,
+     "coord_desde": [
+      43.4859,
+      -5.2705
+     ],
+     "coord_hasta": [
+      43.481,
+      -5.4352
+     ]
+    },
+    {
+     "etapa": 20,
+     "desde": "Villaviciosa",
+     "hasta": "Gijón",
+     "km": 30,
+     "coord_desde": [
+      43.481,
+      -5.4352
+     ],
+     "coord_hasta": [
+      43.5453,
+      -5.662
+     ]
+    },
+    {
+     "etapa": 21,
+     "desde": "Gijón",
+     "hasta": "Avilés",
+     "km": 25,
+     "coord_desde": [
+      43.5453,
+      -5.662
+     ],
+     "coord_hasta": [
+      43.5547,
+      -5.9248
+     ]
+    },
+    {
+     "etapa": 22,
+     "desde": "Avilés",
+     "hasta": "Muros de Nalón",
+     "km": 21,
+     "coord_desde": [
+      43.5547,
+      -5.9248
+     ],
+     "coord_hasta": [
+      43.547,
+      -6.1
+     ]
+    },
+    {
+     "etapa": 23,
+     "desde": "Muros de Nalón",
+     "hasta": "Soto de Luiña",
+     "km": 15,
+     "coord_desde": [
+      43.547,
+      -6.1
+     ],
+     "coord_hasta": [
+      43.56,
+      -6.224
+     ]
+    },
+    {
+     "etapa": 24,
+     "desde": "Soto de Luiña",
+     "hasta": "Cadavedo",
+     "km": 18,
+     "coord_desde": [
+      43.56,
+      -6.224
+     ],
+     "coord_hasta": [
+      43.548,
+      -6.404
+     ]
+    },
+    {
+     "etapa": 25,
+     "desde": "Cadavedo",
+     "hasta": "Luarca",
+     "km": 16,
+     "coord_desde": [
+      43.548,
+      -6.404
+     ],
+     "coord_hasta": [
+      43.543,
+      -6.536
+     ]
+    },
+    {
+     "etapa": 26,
+     "desde": "Luarca",
+     "hasta": "La Caridad",
+     "km": 30,
+     "coord_desde": [
+      43.543,
+      -6.536
+     ],
+     "coord_hasta": [
+      43.552,
+      -6.827
+     ]
+    },
+    {
+     "etapa": 27,
+     "desde": "La Caridad",
+     "hasta": "Ribadeo",
+     "km": 21,
+     "coord_desde": [
+      43.552,
+      -6.827
+     ],
+     "coord_hasta": [
+      43.536,
+      -7.04
+     ]
+    },
+    {
+     "etapa": 28,
+     "desde": "Ribadeo",
+     "hasta": "Lourenzá",
+     "km": 28,
+     "coord_desde": [
+      43.536,
+      -7.04
+     ],
+     "coord_hasta": [
+      43.471,
+      -7.298
+     ]
+    },
+    {
+     "etapa": 29,
+     "desde": "Lourenzá",
+     "hasta": "Abadín",
+     "km": 25,
+     "coord_desde": [
+      43.471,
+      -7.298
+     ],
+     "coord_hasta": [
+      43.364,
+      -7.474
+     ]
+    },
+    {
+     "etapa": 30,
+     "desde": "Abadín",
+     "hasta": "Vilalba",
+     "km": 21,
+     "coord_desde": [
+      43.364,
+      -7.474
+     ],
+     "coord_hasta": [
+      43.298,
+      -7.681
+     ]
+    },
+    {
+     "etapa": 31,
+     "desde": "Vilalba",
+     "hasta": "Baamonde",
+     "km": 19,
+     "coord_desde": [
+      43.298,
+      -7.681
+     ],
+     "coord_hasta": [
+      43.176,
+      -7.758
+     ]
+    },
+    {
+     "etapa": 32,
+     "desde": "Baamonde",
+     "hasta": "Sobrado dos Monxes",
+     "km": 40,
+     "coord_desde": [
+      43.176,
+      -7.758
+     ],
+     "coord_hasta": [
+      43.038,
+      -8.023
+     ]
+    },
+    {
+     "etapa": 33,
+     "desde": "Sobrado dos Monxes",
+     "hasta": "Arzúa",
+     "km": 22,
+     "coord_desde": [
+      43.038,
+      -8.023
+     ],
+     "coord_hasta": [
+      42.927,
+      -8.163
+     ]
+    },
+    {
+     "etapa": 34,
+     "desde": "Arzúa",
+     "hasta": "O Pedrouzo",
+     "km": 19,
+     "coord_desde": [
+      42.927,
+      -8.163
+     ],
+     "coord_hasta": [
+      42.905,
+      -8.36
+     ]
+    },
+    {
+     "etapa": 35,
+     "desde": "O Pedrouzo",
+     "hasta": "Santiago de Compostela",
+     "km": 20,
+     "coord_desde": [
+      42.905,
+      -8.36
+     ],
+     "coord_hasta": [
+      42.8806,
+      -8.5448
+     ]
+    }
+   ]
+  },
+  {
+   "camino": "Camino Primitivo completo (desde Oviedo)",
+   "etapas": [
+    {
+     "etapa": 1,
+     "desde": "Oviedo",
+     "hasta": "Grado",
+     "km": 25,
+     "coord_desde": [
+      43.3614,
+      -5.8493
+     ],
+     "coord_hasta": [
+      43.388,
+      -6.073
+     ]
+    },
+    {
+     "etapa": 2,
+     "desde": "Grado",
+     "hasta": "Salas",
+     "km": 22,
+     "coord_desde": [
+      43.388,
+      -6.073
+     ],
+     "coord_hasta": [
+      43.409,
+      -6.26
+     ]
+    },
+    {
+     "etapa": 3,
+     "desde": "Salas",
+     "hasta": "Tineo",
+     "km": 20,
+     "coord_desde": [
+      43.409,
+      -6.26
+     ],
+     "coord_hasta": [
+      43.337,
+      -6.415
+     ]
+    },
+    {
+     "etapa": 4,
+     "desde": "Tineo",
+     "hasta": "Borres",
+     "km": 16,
+     "coord_desde": [
+      43.337,
+      -6.415
+     ],
+     "coord_hasta": [
+      43.32,
+      -6.545
+     ]
+    },
+    {
+     "etapa": 5,
+     "desde": "Borres",
+     "hasta": "Berducedo",
+     "km": 24,
+     "coord_desde": [
+      43.32,
+      -6.545
+     ],
+     "coord_hasta": [
+      43.237,
+      -6.736
+     ]
+    },
+    {
+     "etapa": 6,
+     "desde": "Berducedo",
+     "hasta": "Grandas de Salime",
+     "km": 20,
+     "coord_desde": [
+      43.237,
+      -6.736
+     ],
+     "coord_hasta": [
+      43.217,
+      -6.878
+     ]
+    },
+    {
+     "etapa": 7,
+     "desde": "Grandas de Salime",
+     "hasta": "A Fonsagrada",
+     "km": 25,
+     "coord_desde": [
+      43.217,
+      -6.878
+     ],
+     "coord_hasta": [
+      43.124,
+      -7.068
+     ]
+    },
+    {
+     "etapa": 8,
+     "desde": "A Fonsagrada",
+     "hasta": "O Cádavo",
+     "km": 24,
+     "coord_desde": [
+      43.124,
+      -7.068
+     ],
+     "coord_hasta": [
+      43.023,
+      -7.231
+     ]
+    },
+    {
+     "etapa": 9,
+     "desde": "O Cádavo",
+     "hasta": "Lugo",
+     "km": 30,
+     "coord_desde": [
+      43.023,
+      -7.231
+     ],
+     "coord_hasta": [
+      43.012,
+      -7.556
+     ]
+    },
+    {
+     "etapa": 10,
+     "desde": "Lugo",
+     "hasta": "San Romao da Retorta",
+     "km": 20,
+     "coord_desde": [
+      43.012,
+      -7.556
+     ],
+     "coord_hasta": [
+      42.951,
+      -7.735
+     ]
+    },
+    {
+     "etapa": 11,
+     "desde": "San Romao da Retorta",
+     "hasta": "Melide",
+     "km": 29,
+     "coord_desde": [
+      42.951,
+      -7.735
+     ],
+     "coord_hasta": [
+      42.914,
+      -8.014
+     ]
+    },
+    {
+     "etapa": 12,
+     "desde": "Melide",
+     "hasta": "Arzúa",
+     "km": 14,
+     "coord_desde": [
+      42.914,
+      -8.014
+     ],
+     "coord_hasta": [
+      42.927,
+      -8.163
+     ]
+    },
+    {
+     "etapa": 13,
+     "desde": "Arzúa",
+     "hasta": "O Pedrouzo",
+     "km": 19,
+     "coord_desde": [
+      42.927,
+      -8.163
+     ],
+     "coord_hasta": [
+      42.905,
+      -8.36
+     ]
+    },
+    {
+     "etapa": 14,
+     "desde": "O Pedrouzo",
+     "hasta": "Santiago de Compostela",
+     "km": 20,
+     "coord_desde": [
+      42.905,
+      -8.36
+     ],
+     "coord_hasta": [
+      42.8806,
+      -8.5448
+     ]
+    }
+   ]
+  },
+  {
+   "camino": "Vía de la Plata completa (desde Sevilla)",
+   "etapas": [
+    {
+     "etapa": 1,
+     "desde": "Sevilla",
+     "hasta": "Guillena",
+     "km": 22,
+     "coord_desde": [
+      37.3891,
+      -5.9845
+     ],
+     "coord_hasta": [
+      37.542,
+      -6.056
+     ]
+    },
+    {
+     "etapa": 2,
+     "desde": "Guillena",
+     "hasta": "Castilblanco de los Arroyos",
+     "km": 18,
+     "coord_desde": [
+      37.542,
+      -6.056
+     ],
+     "coord_hasta": [
+      37.676,
+      -5.988
+     ]
+    },
+    {
+     "etapa": 3,
+     "desde": "Castilblanco de los Arroyos",
+     "hasta": "Almadén de la Plata",
+     "km": 28,
+     "coord_desde": [
+      37.676,
+      -5.988
+     ],
+     "coord_hasta": [
+      37.873,
+      -6.08
+     ]
+    },
+    {
+     "etapa": 4,
+     "desde": "Almadén de la Plata",
+     "hasta": "Monesterio",
+     "km": 34,
+     "coord_desde": [
+      37.873,
+      -6.08
+     ],
+     "coord_hasta": [
+      38.085,
+      -6.266
+     ]
+    },
+    {
+     "etapa": 5,
+     "desde": "Monesterio",
+     "hasta": "Fuente de Cantos",
+     "km": 21,
+     "coord_desde": [
+      38.085,
+      -6.266
+     ],
+     "coord_hasta": [
+      38.25,
+      -6.303
+     ]
+    },
+    {
+     "etapa": 6,
+     "desde": "Fuente de Cantos",
+     "hasta": "Zafra",
+     "km": 24,
+     "coord_desde": [
+      38.25,
+      -6.303
+     ],
+     "coord_hasta": [
+      38.425,
+      -6.418
+     ]
+    },
+    {
+     "etapa": 7,
+     "desde": "Zafra",
+     "hasta": "Villafranca de los Barros",
+     "km": 20,
+     "coord_desde": [
+      38.425,
+      -6.418
+     ],
+     "coord_hasta": [
+      38.564,
+      -6.338
+     ]
+    },
+    {
+     "etapa": 8,
+     "desde": "Villafranca de los Barros",
+     "hasta": "Torremejía",
+     "km": 27,
+     "coord_desde": [
+      38.564,
+      -6.338
+     ],
+     "coord_hasta": [
+      38.792,
+      -6.375
+     ]
+    },
+    {
+     "etapa": 9,
+     "desde": "Torremejía",
+     "hasta": "Mérida",
+     "km": 15,
+     "coord_desde": [
+      38.792,
+      -6.375
+     ],
+     "coord_hasta": [
+      38.9161,
+      -6.3437
+     ]
+    },
+    {
+     "etapa": 10,
+     "desde": "Mérida",
+     "hasta": "Alcuéscar",
+     "km": 36,
+     "coord_desde": [
+      38.9161,
+      -6.3437
+     ],
+     "coord_hasta": [
+      39.18,
+      -6.229
+     ]
+    },
+    {
+     "etapa": 11,
+     "desde": "Alcuéscar",
+     "hasta": "Cáceres",
+     "km": 37,
+     "coord_desde": [
+      39.18,
+      -6.229
+     ],
+     "coord_hasta": [
+      39.4753,
+      -6.3724
+     ]
+    },
+    {
+     "etapa": 12,
+     "desde": "Cáceres",
+     "hasta": "Embalse de Alcántara",
+     "km": 34,
+     "coord_desde": [
+      39.4753,
+      -6.3724
+     ],
+     "coord_hasta": [
+      39.688,
+      -6.443
+     ]
+    },
+    {
+     "etapa": 13,
+     "desde": "Embalse de Alcántara",
+     "hasta": "Grimaldo",
+     "km": 20,
+     "coord_desde": [
+      39.688,
+      -6.443
+     ],
+     "coord_hasta": [
+      39.8,
+      -6.404
+     ]
+    },
+    {
+     "etapa": 14,
+     "desde": "Grimaldo",
+     "hasta": "Carcaboso",
+     "km": 30,
+     "coord_desde": [
+      39.8,
+      -6.404
+     ],
+     "coord_hasta": [
+      40.051,
+      -6.212
+     ]
+    },
+    {
+     "etapa": 15,
+     "desde": "Carcaboso",
+     "hasta": "Aldeanueva del Camino",
+     "km": 38,
+     "coord_desde": [
+      40.051,
+      -6.212
+     ],
+     "coord_hasta": [
+      40.258,
+      -5.937
+     ]
+    },
+    {
+     "etapa": 16,
+     "desde": "Aldeanueva del Camino",
+     "hasta": "La Calzada de Béjar",
+     "km": 22,
+     "coord_desde": [
+      40.258,
+      -5.937
+     ],
+     "coord_hasta": [
+      40.406,
+      -5.816
+     ]
+    },
+    {
+     "etapa": 17,
+     "desde": "La Calzada de Béjar",
+     "hasta": "Fuenterroble de Salvatierra",
+     "km": 20,
+     "coord_desde": [
+      40.406,
+      -5.816
+     ],
+     "coord_hasta": [
+      40.564,
+      -5.739
+     ]
+    },
+    {
+     "etapa": 18,
+     "desde": "Fuenterroble de Salvatierra",
+     "hasta": "San Pedro de Rozados",
+     "km": 28,
+     "coord_desde": [
+      40.564,
+      -5.739
+     ],
+     "coord_hasta": [
+      40.793,
+      -5.736
+     ]
+    },
+    {
+     "etapa": 19,
+     "desde": "San Pedro de Rozados",
+     "hasta": "Salamanca",
+     "km": 24,
+     "coord_desde": [
+      40.793,
+      -5.736
+     ],
+     "coord_hasta": [
+      40.9701,
+      -5.6635
+     ]
+    },
+    {
+     "etapa": 20,
+     "desde": "Salamanca",
+     "hasta": "El Cubo del Vino",
+     "km": 36,
+     "coord_desde": [
+      40.9701,
+      -5.6635
+     ],
+     "coord_hasta": [
+      41.247,
+      -5.726
+     ]
+    },
+    {
+     "etapa": 21,
+     "desde": "El Cubo del Vino",
+     "hasta": "Zamora",
+     "km": 32,
+     "coord_desde": [
+      41.247,
+      -5.726
+     ],
+     "coord_hasta": [
+      41.5034,
+      -5.7468
+     ]
+    },
+    {
+     "etapa": 22,
+     "desde": "Zamora",
+     "hasta": "Montamarta",
+     "km": 19,
+     "coord_desde": [
+      41.5034,
+      -5.7468
+     ],
+     "coord_hasta": [
+      41.646,
+      -5.803
+     ]
+    },
+    {
+     "etapa": 23,
+     "desde": "Montamarta",
+     "hasta": "Granja de Moreruela",
+     "km": 23,
+     "coord_desde": [
+      41.646,
+      -5.803
+     ],
+     "coord_hasta": [
+      41.811,
+      -5.738
+     ]
+    },
+    {
+     "etapa": 24,
+     "desde": "Granja de Moreruela",
+     "hasta": "Tábara",
+     "km": 25,
+     "coord_desde": [
+      41.811,
+      -5.738
+     ],
+     "coord_hasta": [
+      41.824,
+      -5.964
+     ]
+    },
+    {
+     "etapa": 25,
+     "desde": "Tábara",
+     "hasta": "Santa Marta de Tera",
+     "km": 23,
+     "coord_desde": [
+      41.824,
+      -5.964
+     ],
+     "coord_hasta": [
+      41.97,
+      -6.005
+     ]
+    },
+    {
+     "etapa": 26,
+     "desde": "Santa Marta de Tera",
+     "hasta": "Mombuey",
+     "km": 36,
+     "coord_desde": [
+      41.97,
+      -6.005
+     ],
+     "coord_hasta": [
+      42.023,
+      -6.333
+     ]
+    },
+    {
+     "etapa": 27,
+     "desde": "Mombuey",
+     "hasta": "Puebla de Sanabria",
+     "km": 32,
+     "coord_desde": [
+      42.023,
+      -6.333
+     ],
+     "coord_hasta": [
+      42.055,
+      -6.633
+     ]
+    },
+    {
+     "etapa": 28,
+     "desde": "Puebla de Sanabria",
+     "hasta": "Lubián",
+     "km": 28,
+     "coord_desde": [
+      42.055,
+      -6.633
+     ],
+     "coord_hasta": [
+      42.035,
+      -6.845
+     ]
+    },
+    {
+     "etapa": 29,
+     "desde": "Lubián",
+     "hasta": "A Gudiña",
+     "km": 24,
+     "coord_desde": [
+      42.035,
+      -6.845
+     ],
+     "coord_hasta": [
+      42.06,
+      -7.139
+     ]
+    },
+    {
+     "etapa": 30,
+     "desde": "A Gudiña",
+     "hasta": "Laza",
+     "km": 34,
+     "coord_desde": [
+      42.06,
+      -7.139
+     ],
+     "coord_hasta": [
+      42.061,
+      -7.461
+     ]
+    },
+    {
+     "etapa": 31,
+     "desde": "Laza",
+     "hasta": "Xunqueira de Ambía",
+     "km": 33,
+     "coord_desde": [
+      42.061,
+      -7.461
+     ],
+     "coord_hasta": [
+      42.205,
+      -7.735
+     ]
+    },
+    {
+     "etapa": 32,
+     "desde": "Xunqueira de Ambía",
+     "hasta": "Ourense",
+     "km": 22,
+     "coord_desde": [
+      42.205,
+      -7.735
+     ],
+     "coord_hasta": [
+      42.336,
+      -7.864
+     ]
+    },
+    {
+     "etapa": 33,
+     "desde": "Ourense",
+     "hasta": "Cea",
+     "km": 22,
+     "coord_desde": [
+      42.336,
+      -7.864
+     ],
+     "coord_hasta": [
+      42.468,
+      -7.988
+     ]
+    },
+    {
+     "etapa": 34,
+     "desde": "Cea",
+     "hasta": "Castro Dozón",
+     "km": 19,
+     "coord_desde": [
+      42.468,
+      -7.988
+     ],
+     "coord_hasta": [
+      42.583,
+      -8.02
+     ]
+    },
+    {
+     "etapa": 35,
+     "desde": "Castro Dozón",
+     "hasta": "Silleda",
+     "km": 29,
+     "coord_desde": [
+      42.583,
+      -8.02
+     ],
+     "coord_hasta": [
+      42.697,
+      -8.246
+     ]
+    },
+    {
+     "etapa": 36,
+     "desde": "Silleda",
+     "hasta": "Ponte Ulla",
+     "km": 21,
+     "coord_desde": [
+      42.697,
+      -8.246
+     ],
+     "coord_hasta": [
+      42.784,
+      -8.413
+     ]
+    },
+    {
+     "etapa": 37,
+     "desde": "Ponte Ulla",
+     "hasta": "Santiago de Compostela",
+     "km": 20,
+     "coord_desde": [
+      42.784,
+      -8.413
+     ],
+     "coord_hasta": [
+      42.8806,
+      -8.5448
+     ]
+    }
+   ]
+  },
+  {
+   "camino": "Camino de Invierno completo (desde Ponferrada)",
+   "etapas": [
+    {
+     "etapa": 1,
+     "desde": "Ponferrada",
+     "hasta": "Las Médulas",
+     "km": 28,
+     "coord_desde": [
+      42.5461,
+      -6.5983
+     ],
+     "coord_hasta": [
+      42.461,
+      -6.766
+     ]
+    },
+    {
+     "etapa": 2,
+     "desde": "Las Médulas",
+     "hasta": "O Barco de Valdeorras",
+     "km": 27,
+     "coord_desde": [
+      42.461,
+      -6.766
+     ],
+     "coord_hasta": [
+      42.416,
+      -6.982
+     ]
+    },
+    {
+     "etapa": 3,
+     "desde": "O Barco de Valdeorras",
+     "hasta": "A Rúa de Valdeorras",
+     "km": 13,
+     "coord_desde": [
+      42.416,
+      -6.982
+     ],
+     "coord_hasta": [
+      42.394,
+      -7.114
+     ]
+    },
+    {
+     "etapa": 4,
+     "desde": "A Rúa de Valdeorras",
+     "hasta": "Quiroga",
+     "km": 28,
+     "coord_desde": [
+      42.394,
+      -7.114
+     ],
+     "coord_hasta": [
+      42.476,
+      -7.272
+     ]
+    },
+    {
+     "etapa": 5,
+     "desde": "Quiroga",
+     "hasta": "A Pobra do Brollón",
+     "km": 24,
+     "coord_desde": [
+      42.476,
+      -7.272
+     ],
+     "coord_hasta": [
+      42.556,
+      -7.392
+     ]
+    },
+    {
+     "etapa": 6,
+     "desde": "A Pobra do Brollón",
+     "hasta": "Monforte de Lemos",
+     "km": 12,
+     "coord_desde": [
+      42.556,
+      -7.392
+     ],
+     "coord_hasta": [
+      42.522,
+      -7.514
+     ]
+    },
+    {
+     "etapa": 7,
+     "desde": "Monforte de Lemos",
+     "hasta": "Chantada",
+     "km": 32,
+     "coord_desde": [
+      42.522,
+      -7.514
+     ],
+     "coord_hasta": [
+      42.609,
+      -7.771
+     ]
+    },
+    {
+     "etapa": 8,
+     "desde": "Chantada",
+     "hasta": "Rodeiro",
+     "km": 26,
+     "coord_desde": [
+      42.609,
+      -7.771
+     ],
+     "coord_hasta": [
+      42.651,
+      -7.95
+     ]
+    },
+    {
+     "etapa": 9,
+     "desde": "Rodeiro",
+     "hasta": "A Laxe",
+     "km": 26,
+     "coord_desde": [
+      42.651,
+      -7.95
+     ],
+     "coord_hasta": [
+      42.66,
+      -8.11
+     ]
+    },
+    {
+     "etapa": 10,
+     "desde": "A Laxe",
+     "hasta": "Ponte Ulla",
+     "km": 26,
+     "coord_desde": [
+      42.66,
+      -8.11
+     ],
+     "coord_hasta": [
+      42.784,
+      -8.413
+     ]
+    },
+    {
+     "etapa": 11,
+     "desde": "Ponte Ulla",
+     "hasta": "Santiago de Compostela",
+     "km": 20,
+     "coord_desde": [
+      42.784,
+      -8.413
+     ],
+     "coord_hasta": [
+      42.8806,
+      -8.5448
+     ]
+    }
+   ]
+  },
+  {
+   "camino": "Camino Sanabrés completo (desde Granja de Moreruela)",
+   "etapas": [
+    {
+     "etapa": 1,
+     "desde": "Granja de Moreruela",
+     "hasta": "Tábara",
+     "km": 25,
+     "coord_desde": [
+      41.811,
+      -5.738
+     ],
+     "coord_hasta": [
+      41.824,
+      -5.964
+     ]
+    },
+    {
+     "etapa": 2,
+     "desde": "Tábara",
+     "hasta": "Santa Marta de Tera",
+     "km": 23,
+     "coord_desde": [
+      41.824,
+      -5.964
+     ],
+     "coord_hasta": [
+      41.97,
+      -6.005
+     ]
+    },
+    {
+     "etapa": 3,
+     "desde": "Santa Marta de Tera",
+     "hasta": "Mombuey",
+     "km": 36,
+     "coord_desde": [
+      41.97,
+      -6.005
+     ],
+     "coord_hasta": [
+      42.023,
+      -6.333
+     ]
+    },
+    {
+     "etapa": 4,
+     "desde": "Mombuey",
+     "hasta": "Puebla de Sanabria",
+     "km": 32,
+     "coord_desde": [
+      42.023,
+      -6.333
+     ],
+     "coord_hasta": [
+      42.055,
+      -6.633
+     ]
+    },
+    {
+     "etapa": 5,
+     "desde": "Puebla de Sanabria",
+     "hasta": "Lubián",
+     "km": 28,
+     "coord_desde": [
+      42.055,
+      -6.633
+     ],
+     "coord_hasta": [
+      42.035,
+      -6.845
+     ]
+    },
+    {
+     "etapa": 6,
+     "desde": "Lubián",
+     "hasta": "A Gudiña",
+     "km": 24,
+     "coord_desde": [
+      42.035,
+      -6.845
+     ],
+     "coord_hasta": [
+      42.06,
+      -7.139
+     ]
+    },
+    {
+     "etapa": 7,
+     "desde": "A Gudiña",
+     "hasta": "Laza",
+     "km": 35,
+     "coord_desde": [
+      42.06,
+      -7.139
+     ],
+     "coord_hasta": [
+      42.061,
+      -7.461
+     ]
+    },
+    {
+     "etapa": 8,
+     "desde": "Laza",
+     "hasta": "Xunqueira de Ambía",
+     "km": 33,
+     "coord_desde": [
+      42.061,
+      -7.461
+     ],
+     "coord_hasta": [
+      42.205,
+      -7.735
+     ]
+    },
+    {
+     "etapa": 9,
+     "desde": "Xunqueira de Ambía",
+     "hasta": "Ourense",
+     "km": 22,
+     "coord_desde": [
+      42.205,
+      -7.735
+     ],
+     "coord_hasta": [
+      42.336,
+      -7.864
+     ]
+    },
+    {
+     "etapa": 10,
+     "desde": "Ourense",
+     "hasta": "Cea",
+     "km": 22,
+     "coord_desde": [
+      42.336,
+      -7.864
+     ],
+     "coord_hasta": [
+      42.468,
+      -7.988
+     ]
+    },
+    {
+     "etapa": 11,
+     "desde": "Cea",
+     "hasta": "Castro Dozón",
+     "km": 19,
+     "coord_desde": [
+      42.468,
+      -7.988
+     ],
+     "coord_hasta": [
+      42.583,
+      -8.02
+     ]
+    },
+    {
+     "etapa": 12,
+     "desde": "Castro Dozón",
+     "hasta": "Silleda",
+     "km": 29,
+     "coord_desde": [
+      42.583,
+      -8.02
+     ],
+     "coord_hasta": [
+      42.697,
+      -8.246
+     ]
+    },
+    {
+     "etapa": 13,
+     "desde": "Silleda",
+     "hasta": "Ponte Ulla",
+     "km": 21,
+     "coord_desde": [
+      42.697,
+      -8.246
+     ],
+     "coord_hasta": [
+      42.784,
+      -8.413
+     ]
+    },
+    {
+     "etapa": 14,
+     "desde": "Ponte Ulla",
+     "hasta": "Santiago de Compostela",
+     "km": 20,
+     "coord_desde": [
+      42.784,
+      -8.413
      ],
      "coord_hasta": [
       42.8806,

@@ -38,7 +38,7 @@ function mapSVG(c){var ci=camIdx(c),T=townsList(c),pts=T.map(function(x){return 
  var k=.735,pad=.1,x0=(Math.min.apply(0,lo)-pad)*k,x1=(Math.max.apply(0,lo)+pad)*k,y0=-(Math.max.apply(0,la)+pad),y1=-(Math.min.apply(0,la)-pad),w=x1-x0,h=y1-y0,d;
  x1+=w*.28;w=x1-x0;if(w<h*.9){d=(h*.9-w)/2;x0-=d;w=h*.9}if(h<w*.62){d=(w*.62-h)/2;y0-=d;h=w*.62}
  var u=w/100;function P(p){return(p[1]*k).toFixed(4)+","+(-p[0]).toFixed(4)}function X(p){return P(p).split(",")}
- var g='<svg viewBox="'+x0+' '+y0+' '+w+' '+h+'" class="map" role="img" aria-label="'+esc(camName(c))+'"><rect x="'+x0+'" y="'+y0+'" width="'+w+'" height="'+h+'" fill="#EEE8DC"/><path d="M'+[[44.6,-7.04]].concat(GAL.slice(0,26),[[41,-8.85],[41,-10.7],[44.6,-10.7]]).map(P).join("L")+'Z" fill="#CFE6F2"/>'+
+ var g='<svg viewBox="'+x0+' '+y0+' '+w+' '+h+'" class="map" role="img" aria-label="'+esc(camName(c))+'"><rect x="'+x0+'" y="'+y0+'" width="'+w+'" height="'+h+'" fill="#EEE8DC"/>'+(Math.min.apply(0,la)>41.4&&Math.max.apply(0,lo)<-6.4?'<path d="M'+[[44.6,-7.04]].concat(GAL.slice(0,26),[[41,-8.85],[41,-10.7],[44.6,-10.7]]).map(P).join("L")+'Z" fill="#CFE6F2"/>':'')+
   '<path d="M'+GAL.map(P).join("L")+'Z" fill="#E6F0DA" stroke="#9DBF8F" stroke-width="'+(u*.4)+'"/>';
  ROUTES.forEach(function(r,j){if(j===ci)return;var q=townsList(CAMINOS[j]).map(function(x){return COORD[x]}).filter(Boolean);
   g+='<polyline points="'+q.map(P).join(" ")+'" fill="none" stroke="#C8B48A" stroke-width="'+(u*.45)+'" stroke-dasharray="'+u+' '+u+'"/>'});
@@ -52,7 +52,11 @@ function mapSVG(c){var ci=camIdx(c),T=townsList(c),pts=T.map(function(x){return 
   var best=null,bo=1e9;for(var n=0;n<c.length;n++){var L0=c[n][2]==="start"?c[n][0]:c[n][2]==="end"?c[n][0]-tw:c[n][0]-tw/2,bx=[L0,c[n][1]-fs*.85,L0+tw,c[n][1]+fs*.2];if(!hit(bx)){placed.push(bx);return c[n]}
    var ov=0;placed.forEach(function(o){var ix=Math.min(bx[2],o[2])-Math.max(bx[0],o[0]),iy=Math.min(bx[3],o[3])-Math.max(bx[1],o[1]);if(ix>0&&iy>0)ov+=ix*iy});if(bx[0]<x0||bx[2]>x0+w)ov+=1e6;if(ov<bo){bo=ov;best=[c[n],bx]}}
   placed.push(best[1]);return best[0]}
- T.forEach(function(town,i){var p=COORD[town];if(!p)return;var got=S.masc&&S.masc[ci+":"+town],cur=i===S.me.stage-1,gi=giftsAt(ci,town).length,xy=X(p),nm=town.replace(" de Compostela","")+(gi?" 🎁":""),lp=lab(+xy[0],+xy[1],nm);
+ var kL=T.length>14?Math.ceil(T.length/8):1,sI=S.me.stage-1;
+ T.forEach(function(town,i){var p=COORD[town];if(!p)return;var got=S.masc&&S.masc[ci+":"+town],cur=i===sI,gi=giftsAt(ci,town).length,xy=X(p),nm=town.replace(" de Compostela","").replace(" (en barco)","")+(gi?" 🎁":"");
+  /* en los Caminos largos solo se rotulan el inicio, el final, tu zona y algunos pueblos repartidos */
+  if(!(kL===1||i===0||i===T.length-1||Math.abs(i-sI)<=1||gi||got||i%kL===0)){g+='<circle cx="'+xy[0]+'" cy="'+xy[1]+'" r="'+(u*1.2)+'" fill="#fff" stroke="#3A2A12" stroke-width="'+(u*.35)+'"/>';return}
+  var lp=lab(+xy[0],+xy[1],nm);
   g+='<circle cx="'+xy[0]+'" cy="'+xy[1]+'" r="'+(u*(cur?2.3:1.7))+'" fill="'+(got?"#1F7A4D":cur?"#1F74B8":"#fff")+'" stroke="#3A2A12" stroke-width="'+(u*.4)+'"/>'+
   '<text x="'+lp[0]+'" y="'+lp[1]+'" text-anchor="'+lp[2]+'" font-size="'+fs+'" font-weight="'+(cur?800:600)+'" fill="#2B2116" paint-order="stroke" stroke="#fff" stroke-width="'+(u*.9)+'" font-family="system-ui">'+esc(nm)+'</text>'});
  matesOn(c).forEach(function(p,n){var q=COORD[T[Math.min(Math.max(p.st||1,1),T.length)-1]];if(!q)return;var xy=X(q),ox=-u*(4+(n%3)*3.4),oy=-u*(3.6+Math.floor(n/3)*3.4);
