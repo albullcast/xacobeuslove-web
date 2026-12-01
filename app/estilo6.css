@@ -111,7 +111,7 @@ main{padding-bottom:120px}
 .mi b{font-family:var(--sans)!important;font-size:11px;color:var(--ivory)}
 .lkb{background:rgba(201,164,92,.14)!important;border:1px solid var(--gold)!important;color:var(--ivory)!important;box-shadow:none!important}
 .giftb{background:rgba(201,164,92,.14)!important;color:var(--goldl)!important}
-.phs{background:rgba(244,238,225,.05)!important;border:1px dashed var(--line2)!important;color:var(--goldl)!important;border-radius:16px}
+.phs{background-color:rgba(244,238,225,.05)!important;border:1px dashed var(--line2)!important;color:var(--goldl)!important;border-radius:16px}
 .phs:not(.add){border-style:solid!important;border-color:var(--gold)!important}
 .bcover{background:linear-gradient(160deg,#173659,#0B1A2E)!important;border:1px solid var(--gold)!important;color:var(--ivory)!important}
 .dn{background:var(--gold)!important;color:#1B1408!important}
