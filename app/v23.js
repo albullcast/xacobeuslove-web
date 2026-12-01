@@ -55,3 +55,15 @@ setTimeout(modeSw,0);setTimeout(modeSw,1500);
  "@media (max-width:460px){.top .brand b{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.05!important;font-size:clamp(12px,3.6vw,16px)!important;letter-spacing:.08em!important;word-spacing:100vw}"+
  ".top .brand{overflow:visible!important}#modeSw{margin-right:0}}";
  document.head.appendChild(s)})();
+/* Modo privado hasta el lanzamiento: solo entran cuentas que ya existen (contraseña o enlace por correo).
+   No se pueden crear cuentas nuevas, salvo desde el navegador del propietario. Para abrir el registro: XL_PRIVADO=false */
+var XL_PRIVADO=true;
+function xlOwner(){try{var h=document.getElementById("xlGate");return !!localStorage.getItem("xl_owner_v1")}catch(e){return false}}
+if(typeof loginScreen==="function"){var _loginScreen23=loginScreen;loginScreen=function(){var r=_loginScreen23.apply(this,arguments);
+ if(XL_PRIVADO&&!xlOwner()){var up=document.getElementById("lUp");if(up){var br=up.previousElementSibling;up.remove();if(br&&br.tagName==="BR"){var b2=br.previousElementSibling;br.remove();if(b2&&b2.tagName==="BR")b2.remove();}}
+  var ln=document.getElementById("lLink");if(ln)ln.onclick=async function(ev){ev.preventDefault();var e=(document.getElementById("lEmail").value||"").trim(),m=document.getElementById("lMsg");
+   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){toast(t("err_email"));return}
+   try{var q=await sb.auth.signInWithOtp({email:e,options:{emailRedirectTo:location.origin+location.pathname,shouldCreateUser:false}});
+    m.textContent=q.error?(/signups?\s*not\s*allowed|not\s*found|otp_disabled/i.test(q.error.message)?jgT2("priv_no","Esta cuenta no está registrada. El registro abrirá próximamente."):t("err_net")+" ("+q.error.message+")"):t("link_sent").replace("{e}",e);}catch(x){m.textContent=t("err_net")}};
+  var f=document.querySelector("#onb .frame");if(f&&!document.getElementById("privNote"))f.insertAdjacentHTML("beforeend",'<p id="privNote" style="font-size:13px;opacity:.75;margin-top:10px">'+jgT2("priv_note","Acceso solo para usuarios registrados. El registro abrirá próximamente.")+'</p>');}
+ return r}}
