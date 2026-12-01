@@ -33,9 +33,9 @@ async function init(){var s=await sb.auth.getSession();ME=s.data.session&&s.data
  draw()}
 async function draw(){var st=(await sb.rpc("admin_stats")).data||{};
  var h='<div class="stats"><div><b>'+(st.users||0)+'</b>peregrinos</div><div><b>'+(st.today||0)+'</b>activos hoy</div><div><b>'+(st.matches||0)+'</b>matches</div><div><b>'+(st.messages||0)+'</b>mensajes</div><div><b>'+(st.pending||0)+'</b>verificaciones</div><div><b>'+(st.reports||0)+'</b>denuncias</div></div>'+
- '<div class="tabs"><button id="tV" class="'+(TAB==="ver"?"on":"")+'">✓ Verificar ('+(st.pending||0)+')</button><button id="tR" class="'+(TAB==="rep"?"on":"")+'">⚠️ Denuncias ('+(st.reports||0)+')</button><button id="tQ" class="'+(TAB==="qr"?"on":"")+'">📜 Sellos QR</button><button id="tE" class="'+(TAB==="err"?"on":"")+'">🩺 Errores</button><button id="tN" class="'+(TAB==="neg"?"on":"")+'">🏪 Negocios</button></div><div id="list"><p class="empty">Cargando…</p></div>';
- $("m").innerHTML='<div class="card" id="estado"><b>🚦 Estado del sistema</b><div id="est" style="font-size:14px;margin-top:6px">Comprobando…</div></div>'+h;estado();$("tV").onclick=function(){TAB="ver";draw()};$("tR").onclick=function(){TAB="rep";draw()};$("tQ").onclick=function(){TAB="qr";draw()};$("tE").onclick=function(){TAB="err";draw()};$("tN").onclick=function(){TAB="neg";draw()};
- if(TAB==="ver")drawVer();else if(TAB==="qr")drawQR();else if(TAB==="err")drawErr();else if(TAB==="neg")drawNeg();else drawRep()}
+ '<div class="tabs"><button id="tV" class="'+(TAB==="ver"?"on":"")+'">✓ Verificar ('+(st.pending||0)+')</button><button id="tR" class="'+(TAB==="rep"?"on":"")+'">⚠️ Denuncias ('+(st.reports||0)+')</button><button id="tQ" class="'+(TAB==="qr"?"on":"")+'">📜 Sellos QR</button><button id="tE" class="'+(TAB==="err"?"on":"")+'">🩺 Errores</button><button id="tN" class="'+(TAB==="neg"?"on":"")+'">🏪 Negocios</button><button id="tS" class="'+(TAB==="shop"?"on":"")+'">🛍️ Tienda</button></div><div id="list"><p class="empty">Cargando…</p></div>';
+ $("m").innerHTML='<div class="card" id="estado"><b>🚦 Estado del sistema</b><div id="est" style="font-size:14px;margin-top:6px">Comprobando…</div></div>'+h;estado();$("tV").onclick=function(){TAB="ver";draw()};$("tR").onclick=function(){TAB="rep";draw()};$("tQ").onclick=function(){TAB="qr";draw()};$("tE").onclick=function(){TAB="err";draw()};$("tN").onclick=function(){TAB="neg";draw()};$("tS").onclick=function(){TAB="shop";draw()};
+ if(TAB==="ver")drawVer();else if(TAB==="qr")drawQR();else if(TAB==="err")drawErr();else if(TAB==="neg")drawNeg();else if(TAB==="shop")drawShop();else drawRep()}
 /* Alta de negocios: lo que des de alta aquí aparece en la app, en los Caminos que pasan por ese pueblo */
 var NK=[["Alojamiento",[["hotel","Hotel"],["rural","Casa rural"],["pension","Pensión"],["hostal","Hostal"],["camping","Camping"],["caravana","Área de caravanas"]]],
  ["Ocio",[["ocio:bar","Bar"],["ocio:bodega","Bodega / vino"],["ocio:museo","Museo"],["ocio:act","Actividades"],["ocio:disco","Pub / discoteca"],["ocio:evento","Fiesta / evento (con fecha)"],["ocio:spa","Masajes / spa"],["ocio:tienda","Tienda"]]],
@@ -53,7 +53,8 @@ async function drawNeg(){if(!RUTAS){try{RUTAS=(await (await fetch("../rutas-xaco
   '<label>Precio desde (€, opcional)<input id="nP" type="number" min="0" step="0.5"></label><label>Teléfono (opcional)<input id="nF" type="tel" maxlength="30"></label>'+
   '<label>Web (opcional)<input id="nW" type="url" maxlength="200" placeholder="https://"></label>'+
   '<label id="nEv" style="display:none">Fecha del evento<input id="nS" type="datetime-local"></label>'+
-  '<label class="full">Descripción (opcional)<textarea id="nD" maxlength="300" rows="2"></textarea></label></div>'+
+  '<label class="full">Descripción (opcional)<textarea id="nD" maxlength="300" rows="2"></textarea></label>'+
+  '<label class="full" style="flex-direction:row;align-items:center;gap:8px;color:var(--ink);font-size:15px"><input id="nPV" type="checkbox" style="width:auto"> 🐚 Punto de venta oficial (vende camisetas, vieiras y recuerdos)</label></div>'+
   '<button class="b" id="nSave" style="width:100%;margin-top:10px">Guardar negocio</button><p id="nMsg" style="margin:8px 0 0;font-size:14px"></p></div>';
  $("list").innerHTML=f+'<div class="tabs"><button id="nfR" class="'+(NEGF==="real"?"on":"")+'">Tus negocios</button><button id="nfT" class="'+(NEGF==="test"?"on":"")+'">De prueba</button></div><div id="nList"><p class="empty">Cargando…</p></div>';
  function towns(){var c=RUTAS[+$("nC").value];if(!c){$("nT").innerHTML="";return}var T=[c.etapas[0].desde].concat(c.etapas.map(function(e){return e.hasta}));
@@ -67,20 +68,40 @@ async function drawNeg(){if(!RUTAS){try{RUTAS=(await (await fetch("../rutas-xaco
   if(ev&&!$("nS").value){$("nMsg").textContent="Pon la fecha del evento.";return}
   var url=$("nW").value.trim();if(url&&!/^https:\/\//.test(url)){$("nMsg").textContent="La web tiene que empezar por https://";return}
   var row={kind:kc[0],category:kc[1]||null,name:name,town:town,camino:c.camino.replace(/ \(desde .*\)$/,""),stage:Math.min(ti+1,c.etapas.length),
-   price_eur:$("nP").value===""?null:+$("nP").value,phone:$("nF").value.trim()||null,url:url||null,description:$("nD").value.trim()||null,test:false};
+   price_eur:$("nP").value===""?null:+$("nP").value,phone:$("nF").value.trim()||null,url:url||null,description:$("nD").value.trim()||null,test:false};if($("nPV").checked)row.punto_venta=true;
   if(ev){row.starts_at=new Date($("nS").value).toISOString()}
   this.disabled=true;var r=await sb.from("negocios").insert(row);this.disabled=false;
   if(r.error){$("nMsg").textContent=/policy|permission/i.test(r.error.message)?"Falta ejecutar el SQL nuevo (PASO 1 de la página del SQL).":"No se pudo guardar: "+r.error.message;return}
-  $("nMsg").textContent="✓ Guardado. Ya sale en la app.";$("nN").value="";$("nP").value="";$("nF").value="";$("nW").value="";$("nD").value="";NEGF="real";listNeg()};
+  $("nMsg").textContent="✓ Guardado. Ya sale en la app.";$("nPV").checked=false;$("nN").value="";$("nP").value="";$("nF").value="";$("nW").value="";$("nD").value="";NEGF="real";listNeg()};
  listNeg()}
-async function listNeg(){var q=await sb.from("negocios").select("id,kind,category,name,town,camino,price_eur,test").eq("test",NEGF==="test").order("created_at",{ascending:false}).limit(1000);
+async function listNeg(){var q=await sb.from("negocios").select("id,kind,category,name,town,camino,price_eur,test,punto_venta").eq("test",NEGF==="test").order("created_at",{ascending:false}).limit(1000);
  if(q.error)q=await sb.from("negocios").select("id,kind,category,name,town,camino,price_eur,test").eq("test",NEGF==="test").limit(1000);
  if(q.error){$("nList").innerHTML='<div class="msg">Falta ejecutar el SQL de negocios en Supabase.</div>';return}var L=q.data||[];
  var h=NEGF==="test"&&L.length?'<button class="b r" id="nDelT" style="width:100%;margin-bottom:12px">🗑️ Borrar los '+L.length+' negocios de prueba (al lanzar)</button>':'';
- h+=L.length?L.map(function(n){return'<div class="card" style="display:flex;gap:10px;align-items:center"><div style="flex:1"><b>'+esc(n.name)+'</b><div style="font-size:13px;color:var(--mut)">'+esc(nkName(n.kind,n.category))+' · 📍 '+esc(n.town)+' · '+esc(n.camino)+(n.price_eur!=null?' · desde '+esc(n.price_eur)+' €':'')+'</div></div><button class="b r" data-nd="'+esc(n.id)+'" style="flex:none;padding:10px 12px">Borrar</button></div>'}).join(""):'<p class="empty">'+(NEGF==="test"?"No quedan negocios de prueba.":"Todavía no has dado de alta ningún negocio.")+'</p>';
+ h+=L.length?L.map(function(n){return'<div class="card" style="display:flex;gap:10px;align-items:center"><div style="flex:1"><b>'+esc(n.name)+'</b><div style="font-size:13px;color:var(--mut)">'+esc(nkName(n.kind,n.category))+' · 📍 '+esc(n.town)+' · '+esc(n.camino)+(n.price_eur!=null?' · desde '+esc(n.price_eur)+' €':'')+(n.punto_venta?' · 🐚 punto de venta':'')+'</div></div><button class="b r" data-nd="'+esc(n.id)+'" style="flex:none;padding:10px 12px">Borrar</button></div>'}).join(""):'<p class="empty">'+(NEGF==="test"?"No quedan negocios de prueba.":"Todavía no has dado de alta ningún negocio.")+'</p>';
  $("nList").innerHTML=h;
  var dt=$("nDelT");if(dt)dt.onclick=async function(){if(!confirm("¿Borrar todos los negocios de prueba? No se puede deshacer."))return;await sb.from("negocios").delete().eq("test",true);listNeg()};
  document.querySelectorAll("[data-nd]").forEach(function(b){b.onclick=async function(){if(!confirm("¿Borrar este negocio de la app?"))return;b.disabled=true;await sb.from("negocios").delete().eq("id",b.dataset.nd);listNeg()}})}
+/* Tienda: precios de los productos y encargos para llevar al hotel en Santiago (se paga al entregar) */
+var SHF="pend";
+async function drawShop(){var pq=await sb.from("tienda_productos").select("code,name,price_eur,active,sort").order("sort");
+ if(pq.error){$("list").innerHTML='<div class="msg">Falta ejecutar el SQL nuevo (PASO 1 de la página del SQL).</div>';return}
+ var h='<div class="card"><b>🏷️ Productos</b><p style="font-size:13px;color:var(--mut);margin:4px 0 8px">Pon el precio que ve el peregrino y marca lo que está a la venta.</p>'+(pq.data||[]).map(function(p){return'<div style="display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap"><div style="flex:1 1 160px">'+esc(p.name)+'</div><input data-pp="'+esc(p.code)+'" type="number" min="0" step="0.5" value="'+(p.price_eur==null?"":esc(p.price_eur))+'" placeholder="€" style="width:90px;padding:8px;border:1px solid #d8c9a6;border-radius:10px;font-size:15px"><label style="display:flex;align-items:center;gap:4px;font-size:14px"><input data-pa="'+esc(p.code)+'" type="checkbox"'+(p.active?" checked":"")+'> A la venta</label></div>'}).join("")+'<button class="b" id="pSave" style="width:100%;margin-top:12px">Guardar productos</button><p id="pMsg" style="font-size:14px;margin:6px 0 0"></p></div>';
+ h+='<div class="tabs"><button id="sfP" class="'+(SHF==="pend"?"on":"")+'">📦 Por entregar</button><button id="sfA" class="'+(SHF==="all"?"on":"")+'">Todos los encargos</button></div><div id="oList"><p class="empty">Cargando…</p></div>';
+ $("list").innerHTML=h;$("sfP").onclick=function(){SHF="pend";drawShop()};$("sfA").onclick=function(){SHF="all";drawShop()};
+ $("pSave").onclick=async function(){this.disabled=true;var ok=true;
+  for(const p of pq.data||[]){var v=document.querySelector('[data-pp="'+p.code+'"]').value,a=document.querySelector('[data-pa="'+p.code+'"]').checked;
+   var r=await sb.from("tienda_productos").update({price_eur:v===""?null:+v,active:a}).eq("code",p.code);if(r.error)ok=false}
+  this.disabled=false;$("pMsg").textContent=ok?"✓ Guardado. Ya sale en la app.":"No se pudo guardar algún producto."};
+ var q=sb.from("tienda_pedidos").select("id,items,name,contact,hotel,arrival,note,status,created_at").order("arrival",{ascending:true}).limit(500);
+ if(SHF==="pend")q=q.in("status",["nuevo","preparado"]);var o=await q;var L=o.data||[];
+ var col={nuevo:"#E0A526",preparado:"#1F74B8",entregado:"#2E9E5B",cancelado:"#8A8F99"};
+ $("oList").innerHTML=L.length?L.map(function(x){return'<div class="card"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b>📅 '+esc(x.arrival)+' · 🏨 '+esc(x.hotel)+'</b><span class="tag" style="background:'+col[x.status]+';color:#fff">'+esc(x.status)+'</span></div>'+
+  '<div style="font-size:14px;margin-top:6px">👤 '+esc(x.name)+' · 📞 '+esc(x.contact)+'</div>'+
+  '<ul style="margin:6px 0 0;padding-left:20px;font-size:14px">'+(x.items||[]).map(function(it){return'<li>'+esc(it.qty)+' × '+esc(it.name||it.code)+(it.size?' · talla '+esc(it.size):'')+(it.color?' · '+esc(it.color):'')+'</li>'}).join("")+'</ul>'+
+  (x.note?'<div style="font-size:13px;color:var(--mut);margin-top:4px">📝 '+esc(x.note)+'</div>':'')+
+  (x.status==="nuevo"||x.status==="preparado"?'<div class="row" style="margin-top:10px">'+(x.status==="nuevo"?'<button class="b o" data-os="'+esc(x.id)+':preparado">Preparado</button>':'')+'<button class="b" data-os="'+esc(x.id)+':entregado">✓ Entregado</button><button class="b r" data-os="'+esc(x.id)+':cancelado">Cancelar</button></div>':'')+'</div>'}).join(""):'<p class="empty">'+(SHF==="pend"?"No hay encargos por entregar.":"Todavía no hay encargos.")+'</p>';
+ document.querySelectorAll("[data-os]").forEach(function(b){b.onclick=async function(){var a=b.dataset.os.split(":");if(a[1]==="cancelado"&&!confirm("¿Cancelar este encargo?"))return;b.disabled=true;await sb.from("tienda_pedidos").update({status:a[1]}).eq("id",+a[0]);drawShop()}})}
 /* Errores que la app ha encontrado en los móviles de los usuarios (últimos 30 días), agrupados */
 async function drawErr(){var q=await sb.from("app_errors").select("msg,src,line,stack,ua,lang,tab,ver,created_at").order("created_at",{ascending:false}).limit(500);
  if(q.error){$("list").innerHTML='<div class="msg">Falta ejecutar el SQL «SAI · registro de errores» en Supabase.<br><br><a href="sql.html">Abrir la página del SQL ›</a></div>';return}

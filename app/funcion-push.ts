@@ -102,6 +102,12 @@ Deno.serve(async (req) => {
     if (!g) return new Response("no");
     const n = await nameOf(g.from_id);
     await sendTo(g.to_id, (l) => ({ title: tr("gift", l), body: tr("giftb", l, { n, t: g.town }), tag: "g" + id }));
+  } else if (table === "tienda_pedidos") {
+    // encargo nuevo en la tienda: aviso a los administradores para llevarlo al hotel en Santiago
+    const o = row as any;
+    const { data: ad } = await sb.from("admins").select("user_id");
+    const n = (o.items ?? []).reduce((a: number, it: any) => a + (+it.qty || 0), 0);
+    await sendMany((ad ?? []).map((a: any) => a.user_id), (u) => sendTo(u, () => ({ title: "🛍️ Nuevo encargo", body: `${n} artículo(s) · ${o.hotel} · ${o.arrival}`, tag: "t" + id })));
   } else if (table === "meetups" || table === "alerts") {
     // peregrinos activos en los 3 últimos días, del mismo Camino y en la misma etapa o la anterior (los que van a pasar por allí)
     let camino = "", stage = 0, who = "", town = "", onlyBikes = false, onlyFamilies = false;

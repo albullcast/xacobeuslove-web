@@ -25,7 +25,8 @@ var V7T={
 var ALOJ_K=[["hotel","🏨","aloj_hot","hotel"],["rural","🏡","aloj_rur","casa rural"],["pension","🏠","aloj_pen","pensión"],["hostal","🛎️","aloj_hos","hostal"]];
 var OCIO_K=[["bar","🍺","o_bar","bar"],["bodega","🍷","o_bodega","bodega vino"],["museo","🏛️","o_museo","museo"],["act","🧭","o_act","actividades turismo"],["disco","🪩","o_disco","pub discoteca"],["evento","🎉","o_evento","fiestas eventos"],["spa","💆","o_spa","masajes"],["tienda","🛍️","o_tienda","tienda"]];
 
-async function loadNeg(){if(!cloud())return;var b="id,kind,category,name,town,camino,stage,price_eur,phone,url,description",q=await sb.from("negocios").select(b+",lat,lng,starts_at,ends_at").limit(1000);
+async function loadNeg(){if(!cloud())return;var b="id,kind,category,name,town,camino,stage,price_eur,phone,url,description",q=await sb.from("negocios").select(b+",lat,lng,starts_at,ends_at,punto_venta").limit(1000);
+ if(q.error)q=await sb.from("negocios").select(b+",lat,lng,starts_at,ends_at").limit(1000);
  if(q.error)q=await sb.from("negocios").select(b).limit(1000);if(!q.error)R.neg=q.data||[]}
 /* distancia (km) de un punto a la ruta del Camino */
 function kmToRoute(lat,lng,cam){var T=townsList(cam).map(function(x){return COORD[x]}).filter(Boolean),best=1e9,c=Math.cos(lat*Math.PI/180);
