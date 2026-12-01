@@ -51,6 +51,13 @@ begin begin perform net.http_post(url:='https://bvvtizzwafehrcmergrw.supabase.co
 do $$ declare t text; begin foreach t in array array['messages','matches','gifts','meetup_messages','meetups','alerts'] loop
  if to_regclass('public.'||t) is not null then execute format('drop trigger if exists %I on public.%I','push_'||t,t);
   execute format('create trigger %I after insert on public.%I for each row execute function public.notify_push()','push_'||t,t); end if; end loop; end $$;
+-- administradores (antes que el registro de errores, que lo necesita)
+create table if not exists public.admins(user_id uuid primary key references auth.users(id) on delete cascade, created_at timestamptz default now());
+alter table public.admins enable row level security;
+create or replace function public.is_admin() returns boolean language sql stable security definer set search_path = public as $$
+  select exists (select 1 from admins where user_id = auth.uid());
+$$;
+grant execute on function public.is_admin() to authenticated;
 -- registro de errores de la app
 create table if not exists public.app_errors(id uuid primary key default gen_random_uuid(),user_id uuid default auth.uid(),msg text not null check (char_length(msg)<=500),src text check (char_length(src)<=300),line int,stack text check (char_length(stack)<=2000),ua text check (char_length(ua)<=300),lang text check (char_length(lang)<=10),tab text check (char_length(tab)<=20),ver text check (char_length(ver)<=20),url text check (char_length(url)<=200),at timestamptz,created_at timestamptz not null default now());
 alter table public.app_errors enable row level security;drop policy if exists "errores enviar" on public.app_errors;
@@ -87,12 +94,6 @@ alter table public.profiles add column if not exists family boolean not null def
 alter table public.profiles add column if not exists invisible boolean not null default false;
 grant select (family, invisible), update (family, invisible) on public.profiles to authenticated;
 -- invisible: solo te ven tú, las personas con las que ya coincidiste, tus compañeros de quedada y los administradores
-create table if not exists public.admins(user_id uuid primary key references auth.users(id) on delete cascade, created_at timestamptz default now());
-alter table public.admins enable row level security;
-create or replace function public.is_admin() returns boolean language sql stable security definer set search_path = public as $$
-  select exists (select 1 from admins where user_id = auth.uid());
-$$;
-grant execute on function public.is_admin() to authenticated;
 create or replace function public.can_see_hidden(p uuid) returns boolean language sql stable security definer set search_path = public as $$
   select p = auth.uid()
     or exists (select 1 from matches m where (m.user_a = auth.uid() and m.user_b = p) or (m.user_b = auth.uid() and m.user_a = p))

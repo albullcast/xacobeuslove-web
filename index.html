@@ -221,6 +221,7 @@ footer a{color:var(--iv2)}
 :focus-visible{outline:2px solid var(--g2);outline-offset:3px}
 @media(max-width:600px){.brand{font-size:15px;letter-spacing:.14em;white-space:nowrap}.brand .lg{width:32px;height:32px}.hero{padding:48px 0 72px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:959px){header .bar{flex-wrap:wrap;row-gap:4px;height:auto!important;min-height:62px;padding:8px 0 6px}header nav{display:flex!important;order:3;width:100%;overflow-x:auto;gap:18px;font-size:13px;white-space:nowrap;padding:2px 0 4px;scrollbar-width:none}header nav::-webkit-scrollbar{display:none}}
 </style>
 </head>
 <body>
@@ -376,7 +377,7 @@ footer a{color:var(--iv2)}
 <footer class="wood">
 <div class="wrap">
 <div class="row"><div><b style="color:#fff;font-family:Georgia,serif">XACOBEUS <span style="color:#F5B800">LOVE</span></b> — The Pilgrims App</div><div><a href="mailto:privacidad@xacobeuslove.com">privacidad@xacobeuslove.com</a></div></div>
-<small data-i="foot_priv"></small><small>© 2026 Xacobeus Love · xacobeuslove.com</small>
+<small data-i="foot_priv"></small><small class="flinks"><a href="app/privacidad.html" data-i="f_priv"></a> · <a href="app/normas.html" data-i="f_rules"></a></small><small>© 2026 Xacobeus Love · xacobeuslove.com</small>
 </div>
 </footer>
 
@@ -414,8 +415,9 @@ if(FOTOS.madera){var c=q(".js-crestimg")[0];c.style.backgroundImage="url('"+FOTO
 if(FOTOS.mascotas){q(".js-mband")[0].style.display="block";}
 if(FOTOS.app){var s=q(".js-appsrc")[0];s.src=FOTOS.app;q(".js-appimg")[0].style.display="block";}
 }
-document.getElementById("lang").addEventListener("change",function(){setLang(this.value)});
-var nl=(navigator.language||"es").slice(0,2).toLowerCase();
+document.getElementById("lang").addEventListener("change",function(){setLang(this.value);try{localStorage.setItem("xlWebLang",this.value)}catch(e){}});
+(function(){var P={es:["Privacidad y aviso legal","Normas de la comunidad"],gl:["Privacidade e aviso legal","Normas da comunidade"],en:["Privacy & legal notice","Community rules"],pt:["Privacidade e aviso legal","Normas da comunidade"],fr:["Confidentialité et mentions légales","Règles de la communauté"],de:["Datenschutz & Impressum","Community-Regeln"],it:["Privacy e note legali","Regole della comunità"],ja:["プライバシーと法的情報","コミュニティ規約"],ko:["개인정보 및 법적 고지","커뮤니티 규칙"],zh:["隐私与法律声明","社区规则"]};for(var l in P)if(T[l]){T[l].f_priv=P[l][0];T[l].f_rules=P[l][1]}})();
+var nl=(navigator.language||"es").slice(0,2).toLowerCase();try{var sl=localStorage.getItem("xlWebLang");if(sl&&T[sl])nl=sl}catch(e){}
 setLang(T[nl]?nl:"es");
 fotos();
 /* Vídeo de presentación al entrar en la web (una vez por visita), con Saltar y Sonido */

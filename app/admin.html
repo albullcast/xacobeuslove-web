@@ -27,7 +27,8 @@ function when(d){try{return new Date(d).toLocaleString("es-ES",{day:"2-digit",mo
 async function init(){var s=await sb.auth.getSession();ME=s.data.session&&s.data.session.user;
  if(!ME){$("m").innerHTML='<div class="msg">Abre primero la app en este mismo navegador e inicia sesión con tu cuenta. Después vuelve a esta página.<br><br><a href="./">Ir a la app ›</a></div>';return}
  var c=await sb.rpc("claim_admin");if(c.error){$("m").innerHTML='<div class="msg">Falta ejecutar la <b>parte 3</b> del SQL en Supabase.<br><br><a href="sql.html">Abrir la página del SQL ›</a></div>';return}
- if(!c.data){$("m").innerHTML='<div class="msg">Esta cuenta no es de administrador.</div>';return}
+ if(!c.data){$("m").innerHTML='<div class="msg">Esta cuenta aún no es de administrador.<br><br>Escribe el <b>código de administrador</b> que salió al ejecutar el SQL en Supabase (columna «codigo_admin»):<br><br><input id="aCode" autocomplete="off" style="padding:10px;border-radius:10px;border:1px solid #ccc;font-size:16px;text-transform:uppercase"> <button id="aGo" style="padding:10px 16px;border-radius:10px">Entrar</button><p id="aErr" style="color:#C0392B"></p></div>';
+  $("aGo").onclick=async function(){var r=await sb.rpc("claim_admin_code",{p_code:$("aCode").value});if(r.error){$("aErr").textContent="Falta ejecutar el SQL nuevo (PASO 1 de la página del SQL).";return}if(!r.data){$("aErr").textContent="Código incorrecto.";return}draw()};return}
  draw()}
 async function draw(){var st=(await sb.rpc("admin_stats")).data||{};
  var h='<div class="stats"><div><b>'+(st.users||0)+'</b>peregrinos</div><div><b>'+(st.today||0)+'</b>activos hoy</div><div><b>'+(st.matches||0)+'</b>matches</div><div><b>'+(st.messages||0)+'</b>mensajes</div><div><b>'+(st.pending||0)+'</b>verificaciones</div><div><b>'+(st.reports||0)+'</b>denuncias</div></div>'+

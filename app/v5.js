@@ -50,12 +50,12 @@ function decorateCards(){document.querySelectorAll("#stack .pc").forEach(functio
   if(ph.length>1&&e.clientY<r.bottom-70){idx=(idx+(e.clientX>r.left+r.width/2?1:-1)+ph.length)%ph.length;box.style.backgroundImage="url('"+ph[idx]+"')";
    box.querySelectorAll(".bars i").forEach(function(b,i){b.classList.toggle("on",i===idx)});buzz(5);return}
   openProfile(p.id,true)})})}
-function openProfile(id,fromDeck){var p=person(id);if(!p)return;var ph=photosOf(p),s=stageOf(p.cam||S.me.camino,p.st);
+function openProfile(id,fromDeck){var p=person(id);if(!p)return;var ph=photosOf(p),s=stageOf((typeof camOfP==="function"?camOfP(p):p.cam||S.me.camino),p.st);
  modal('<div class="pgal">'+(ph.length?ph.map(function(u){return'<img src="'+esc(u)+'" alt="">'}).join(""):'<div class="pnoph" style="background:linear-gradient(160deg,'+col(id)+',#0A345A)">'+esc(p.n.charAt(0))+'</div>')+'</div>'+
   '<h2 style="margin-top:12px">'+esc(p.n)+(p.age?', '+p.age:'')+' '+esc(p.c||p.country)+'</h2>'+shell(p,1)+
   '<div style="margin:8px 0">'+p.modes.map(function(m){return'<span class="tag'+(m==="dine"?" g":m==="date"?" p":"")+'">'+t(m)+'</span>'}).join("")+(p.langs?'<span class="tag">'+esc(p.langs)+'</span>':'')+'</div>'+
   (tx(p.bio)?'<p style="margin:8px 0">'+esc(tx(p.bio))+'</p>':'')+
-  '<p class="sub" style="margin:6px 0 14px">🥾 '+esc(camName(p.cam||S.me.camino))+' · '+t("stage_lbl")+' '+s.id+': '+esc(s.a)+' → '+esc(s.b)+'</p>'+
+  '<p class="sub" style="margin:6px 0 14px">🥾 '+esc(camName((typeof camOfP==="function"?camOfP(p):p.cam||S.me.camino)))+' · '+t("stage_lbl")+' '+s.id+': '+esc(s.a)+' → '+esc(s.b)+'</p>'+
   (fromDeck?'<div class="acts" style="margin-bottom:14px"><button class="ab" id="opNo">✖️</button><button class="ab big" id="opSup">⭐</button><button class="ab" id="opGift">🎁</button><button class="ab" id="opYes">💚</button></div>':'<button class="btn full" id="opGift">'+t("gift_btn")+'</button><br><br>')+
   '<div class="row"><button class="btn s o grow" id="opRep">⚠️ '+t("report")+'</button><button class="btn s o grow" id="opX">'+t("close")+'</button></div>');
  $("opX").onclick=closeModal;$("opRep").onclick=function(){reportUser(id)};$("opGift").onclick=function(){closeModal();openGift(id)};

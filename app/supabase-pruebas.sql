@@ -1,10 +1,10 @@
 -- XACOBEUS LOVE · Usuarios de prueba para quedadas (50 cuentas)
 -- Pega todo en Supabase › SQL Editor › Run. Se puede ejecutar varias veces: no duplica nada.
 -- Cuentas: prueba01@xacobeuslove.com … prueba50@xacobeuslove.com
--- Contraseña de todas las cuentas de prueba (cámbiala aquí si quieres, antes de ejecutar):
+-- Las cuentas de prueba reciben una contraseña aleatoria que nadie conoce: sirven para ver la app llena, no para entrar con ellas.
 do $$
 declare
-  v_pass text := 'Peregrino-2026';
+  v_pass text := md5(random()::text || clock_timestamp()::text);
   v_id uuid; v_ids uuid[] := array[]::uuid[]; v_m uuid; r record; k int;
 begin
   for r in select * from (values

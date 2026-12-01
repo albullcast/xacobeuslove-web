@@ -25,7 +25,25 @@ jobs:
           for f in app/*.js; do node --check "$f" 2>/tmp/err.txt || fallos="$fallos\n- $f: $(head -c 300 /tmp/err.txt)"; done
           for f in app/index.html index.html; do grep -q "</html>" "$f" || fallos="$fallos\n- $f incompleto"; done
           for s in $(grep -o 'src="v[0-9]*\.js?v=[0-9]*"\|src="[a-z0-9]*\.js?v=[0-9]*"' app/index.html | sed 's/src="//;s/?.*//'); do [ -f "app/$s" ] || fallos="$fallos\n- falta app/$s"; done
+          # scripts metidos dentro de las páginas
+          python3 - <<'P' || fallos="$fallos\n- un script dentro de una página está roto"
+          import re,subprocess
+          for f in ["index.html","app/index.html","app/admin.html","app/sql.html"]:
+            for s in re.findall(r'<script(?![^>]*src)[^>]*>(.*?)</script>',open(f,encoding="utf-8").read(),re.S):
+              open("/tmp/i.js","w",encoding="utf-8").write(s);subprocess.run(["node","--check","/tmp/i.js"],check=True)
+          P
+          # estilos y archivos que el móvil guarda para funcionar sin conexión
+          for s in $(grep -o 'href="estilo[0-9]*\.css' app/index.html | sed 's/href="//'); do [ -f "app/$s" ] || fallos="$fallos\n- falta app/$s"; done
+          for s in $(sed -n 's/.*F=\[\([^]]*\)\].*/\1/p' app/sw.js | head -1 | tr ',' '\n' | tr -d '"' | sed 's/?.*//' | grep -v '^\./$'); do [ -f "app/$s" ] || fallos="$fallos\n- sw.js pide app/$s y no existe"; done
           if [ -n "$fallos" ]; then printf "%b" "$fallos" > /tmp/codigo.txt; exit 1; fi
+      - name: Probar la app en un navegador de verdad
+        id: humo
+        continue-on-error: true
+        run: |
+          python3 -m http.server 8099 >/dev/null 2>&1 &
+          sleep 1
+          npm i --no-save --silent playwright-core@1 >/dev/null 2>&1
+          node .github/vigilante/humo.js > /tmp/humo.txt 2>&1 || { cp /tmp/humo.txt /tmp/humo_fallo.txt; exit 1; }
       - name: Comprobar que todo responde
         id: web
         if: github.event_name != 'push'
@@ -42,6 +60,7 @@ jobs:
             chk -r 0-1000 https://xacobeuslove.com/app/media/intro.mp4
             chk https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js
             chk -H "apikey: sb_publishable_rv392YkUvguImZMQBauYrQ_Cl61ClwL" https://bvvtizzwafehrcmergrw.supabase.co/auth/v1/health
+            chk -H "apikey: sb_publishable_rv392YkUvguImZMQBauYrQ_Cl61ClwL" "https://bvvtizzwafehrcmergrw.supabase.co/rest/v1/negocios?select=id&limit=1"
             [ -z "$fallos" ] && break
             sleep 90
           done
@@ -53,10 +72,11 @@ jobs:
         run: |
           T="🚨 XACOBEUS LOVE: algo no funciona"
           abierto=$(gh issue list --state open --search "in:title \"$T\"" --json number --jq '.[0].number' || true)
-          if [ "${{ steps.codigo.outcome }}" = "failure" ] || [ "${{ steps.web.outcome }}" = "failure" ]; then
+          if [ "${{ steps.codigo.outcome }}" = "failure" ] || [ "${{ steps.humo.outcome }}" = "failure" ] || [ "${{ steps.web.outcome }}" = "failure" ]; then
             {
               echo "El vigilante ha encontrado un problema ($(TZ=Europe/Madrid date '+%d/%m/%Y %H:%M') hora de Madrid):"; echo
               [ -f /tmp/codigo.txt ] && { echo "**Código de la app**"; cat /tmp/codigo.txt; echo; }
+              [ -f /tmp/humo_fallo.txt ] && { echo "**La app da errores al usarla**"; cat /tmp/humo_fallo.txt; echo; }
               [ -f /tmp/web.txt ] && { echo "**No responde**"; cat /tmp/web.txt; echo; }
               echo; echo "Pásale este aviso a Claude para que lo arregle. Este aviso se cerrará solo cuando todo vuelva a funcionar."
             } > /tmp/cuerpo.md

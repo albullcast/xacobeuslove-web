@@ -45,7 +45,7 @@ var _loadPeople19=loadPeople;loadPeople=async function(){var r=await _loadPeople
 /* al guardar el perfil, el modo familia se conserva y sigue sin citas */
 var _readForm19=readForm;readForm=function(){var r=_readForm19.apply(this,arguments);if(r&&S.me){r.fam=!!S.me.fam;r.hid=!!S.me.hid;if(r.fam)r.modes=(r.modes||[]).filter(function(m){return m!=="date"});if(r.fam&&!r.modes.length)r.modes=["walk"]}return r};
 /* familias de prueba */
-PEOPLE.forEach(function(p){if(["p4","p6","p8"].indexOf(p.id)>-1){p.fam=true;if(p.modes)p.modes=p.modes.filter(function(m){return m!=="date"})}});
+/* las familias de prueba (f1, f2) se añaden en v20.js */
 /* una familia nunca aparece con «Citas +18» */
 var _mapProfile19b=mapProfile;mapProfile=function(r){var p=_mapProfile19b(r);if(p.fam&&p.modes)p.modes=p.modes.filter(function(m){return m!=="date"});return p};
 

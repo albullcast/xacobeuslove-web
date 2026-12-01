@@ -25,6 +25,12 @@ async function keys() {
   webpush.setVapidDetails("mailto:soporte@xacobeuslove.com", PUB, PRIV);
   READY = true;
 }
+// km que faltan hasta Santiago al empezar cada etapa, y familia de cada Camino (generado desde la app)
+const KM: Record<string, [number, number[]]> = {"Camino Francés":[0,[115,93,68,39,20]],"Camino Portugués":[1,[117,101,85,65,44,25]],"Portugués por la Costa":[2,[155,142,125,100,85,65,44,25]],"Camino del Norte":[3,[194,166,141,120,101,61,39,20]],"Camino Primitivo":[4,[102,82,53,39,20]],"Camino Inglés":[5,[118,90,69,41,17]],"Vía de la Plata":[6,[111,89,70,41,20]],"Camino de Invierno":[7,[130,98,72,46,20]],"Camino Sanabrés":[8,[201,166,133,111,89,70,41,20]],"Fisterra – Muxía":[9,[114,93,60,29]],"Ruta del Mar de Arousa":[10,[98,77,53,25]],"Camino Francés completo":[0,[765,741,720,700,676,654,633,605,577,556,534,510,484,464,444,419,400,374,351,325,307,282,258,232,205,182,154,133,115,93,68,39,20]],"Camino Portugués completo":[1,[608,574,554,521,490,460,429,406,380,369,344,320,304,275,256,241,215,187,153,136,117,101,85,65,44,25]],"Portugués por la Costa completo":[2,[271,247,233,209,188,161,155,142,125,100,85,65,44,25]],"Camino del Norte completo":[3,[819,794,772,751,728,703,683,672,653,621,591,562,547,511,489,461,438,408,388,370,340,315,294,279,261,245,215,194,166,141,120,101,61,39,20]],"Camino Primitivo completo":[4,[308,283,261,241,225,201,181,156,132,102,82,53,39,20]],"Vía de la Plata completa":[6,[976,954,936,908,874,853,829,809,782,767,731,694,660,640,610,572,550,530,502,478,442,410,391,368,343,320,284,252,224,200,166,133,111,89,70,41,20]],"Camino de Invierno completo":[7,[262,234,207,194,166,142,130,98,72,46,20]],"Camino Sanabrés completo":[8,[369,344,321,285,253,225,201,166,133,111,89,70,41,20]],"Vía Podiensis desde Le Puy":[0,[1508,1485,1465,1446,1418,1392,1360,1339,1316,1304,1281,1257,1226,1199,1167,1144,1120,1092,1071,1039,1008,975,954,927,893,863,831,811,787,765,741,720,700,676,654,633,605,577,556,534,510,484,464,444,419,400,374,351,325,307,282,258,232,205,182,154,133,115,93,68,39,20]],"Vía Gebennensis desde Ginebra":[0,[1856,1834,1813,1789,1761,1737,1707,1682,1660,1641,1623,1597,1580,1563,1540,1526,1508,1485,1465,1446,1418,1392,1360,1339,1316,1304,1281,1257,1226,1199,1167,1144,1120,1092,1071,1039,1008,975,954,927,893,863,831,811,787,765,741,720,700,676,654,633,605,577,556,534,510,484,464,444,419,400,374,351,325,307,282,258,232,205,182,154,133,115,93,68,39,20]],"Vía Lemovicensis desde Vézelay":[0,[1685,1660,1639,1604,1574,1542,1516,1487,1462,1444,1423,1410,1391,1366,1344,1312,1294,1270,1240,1214,1196,1178,1155,1123,1099,1068,1039,1019,999,983,966,931,902,882,866,848,836,813,787,765,741,720,700,676,654,633,605,577,556,534,510,484,464,444,419,400,374,351,325,307,282,258,232,205,182,154,133,115,93,68,39,20]],"Vía Turonensis desde París":[0,[1708,1681,1648,1624,1590,1566,1538,1504,1482,1461,1433,1411,1391,1367,1350,1315,1287,1267,1251,1217,1194,1161,1139,1108,1091,1069,1037,1025,990,961,932,906,881,859,835,814,787,765,741,720,700,676,654,633,605,577,556,534,510,484,464,444,419,400,374,351,325,307,282,258,232,205,182,154,133,115,93,68,39,20]],"Vía Tolosana desde Arlés":[0,[1618,1598,1567,1539,1527,1507,1485,1463,1448,1422,1394,1372,1351,1332,1312,1295,1273,1239,1215,1188,1154,1130,1099,1082,1059,1036,1005,978,949,929,899,878,856,838,808,783,756,734,707,676,654,633,605,577,556,534,510,484,464,444,419,400,374,351,325,307,282,258,232,205,182,154,133,115,93,68,39,20]],"Camino Aragonés desde Somport":[0,[838,808,783,756,734,707,676,654,633,605,577,556,534,510,484,464,444,419,400,374,351,325,307,282,258,232,205,182,154,133,115,93,68,39,20]],"Camino del Baztán desde Bayona":[0,[807,783,762,744,724,700,676,654,633,605,577,556,534,510,484,464,444,419,400,374,351,325,307,282,258,232,205,182,154,133,115,93,68,39,20]],"Camino del Norte desde Bayona":[3,[862,834,819,794,772,751,728,703,683,672,653,621,591,562,547,511,489,461,438,408,388,370,340,315,294,279,261,245,215,194,166,141,120,101,61,39,20]],"Camino Vasco del Interior desde Irún":[0,[758,734,714,695,678,655,627,608,577,556,534,510,484,464,444,419,400,374,351,325,307,282,258,232,205,182,154,133,115,93,68,39,20]],"Camino de Madrid desde Madrid":[0,[682,657,632,612,582,549,527,503,478,451,427,402,380,361,351,325,307,282,258,232,205,182,154,133,115,93,68,39,20]],"Camino del Salvador desde León":[4,[428,401,378,364,340,326,308,283,261,241,225,201,181,156,132,102,82,53,39,20]],"Camino Portugués Interior desde Coimbra":[6,[511,485,459,427,400,385,361,341,324,302,284,254,236,218,190,169,153,133,111,89,70,41,20]],"Camino de Levante desde Valencia":[6,[1211,1172,1141,1113,1096,1068,1029,1000,984,944,910,886,854,827,798,773,734,699,674,643,625,610,586,564,536,502,477,446,410,391,368,343,320,284,252,224,200,166,133,111,89,70,41,20]],"Camino Mozárabe desde Granada":[6,[1190,1171,1157,1134,1111,1085,1065,1042,1016,998,978,944,922,888,870,850,821,795,767,731,694,660,640,610,572,550,530,502,478,442,410,391,368,343,320,284,252,224,200,166,133,111,89,70,41,20]],"Camino Mozárabe desde Almería":[6,[1383,1368,1345,1317,1297,1278,1256,1234,1207,1190,1171,1157,1134,1111,1085,1065,1042,1016,998,978,944,922,888,870,850,821,795,767,731,694,660,640,610,572,550,530,502,478,442,410,391,368,343,320,284,252,224,200,166,133,111,89,70,41,20]],"Camino Mozárabe desde Málaga":[6,[1238,1216,1196,1179,1155,1139,1119,1094,1085,1065,1042,1016,998,978,944,922,888,870,850,821,795,767,731,694,660,640,610,572,550,530,502,478,442,410,391,368,343,320,284,252,224,200,166,133,111,89,70,41,20]],"Camino del Sur desde Huelva":[6,[1024,1005,978,951,931,911,886,870,851,829,809,782,767,731,694,660,640,610,572,550,530,502,478,442,410,391,368,343,320,284,252,224,200,166,133,111,89,70,41,20]],"Vía Augusta desde Cádiz":[6,[1156,1129,1103,1074,1046,1013,994,976,954,936,908,874,853,829,809,782,767,731,694,660,640,610,572,550,530,502,478,442,410,391,368,343,320,284,252,224,200,166,133,111,89,70,41,20]],"Camino del Ebro desde Deltebre":[0,[1046,1023,995,982,955,925,904,874,840,810,792,763,742,706,682,657,637,605,577,556,534,510,484,464,444,419,400,374,351,325,307,282,258,232,205,182,154,133,115,93,68,39,20]],"Camino Catalán desde Barcelona":[0,[1176,1156,1126,1114,1088,1066,1037,1013,983,962,941,922,893,875,853,824,793,783,756,734,707,676,654,633,605,577,556,534,510,484,464,444,419,400,374,351,325,307,282,258,232,205,182,154,133,115,93,68,39,20]],"Camino Olvidado desde Bilbao":[0,[676,648,625,597,574,547,522,499,471,451,434,416,394,367,347,334,318,301,273,254,235,218,198,182,154,133,115,93,68,39,20]],"Camino Vadiniense desde San Vicente de la Barquera":[0,[540,514,498,478,452,428,408,388,371,348,325,307,282,258,232,205,182,154,133,115,93,68,39,20]],"Camino Muros–Noia desde Muros":[41,[79,57,39,20]]};
+function kmLeft(c: string, st: number): number | null { const r = KM[c]; if (!r) return null; const k = r[1]; return k[Math.min(Math.max(st || 1, 1), k.length) - 1]; }
+function famOf(c: string): number { return KM[c]?.[0] ?? -1; }
+// manda en tandas en paralelo, para no pasarse del tiempo de la función con muchos destinatarios
+async function sendMany(ids: string[], f: (id: string) => Promise<void>) { for (let i = 0; i < ids.length; i += 25) await Promise.allSettled(ids.slice(i, i + 25).map(f)); }
 const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type" };
 
 const TX: Record<string, string[]> = {
@@ -69,6 +75,11 @@ Deno.serve(async (req) => {
   let table = "", id = "";
   try { ({ table, id } = await req.json()); } catch { return new Response("bad", { status: 400 }); }
   if (!["messages", "matches", "gifts", "meetup_messages", "meetups", "alerts"].includes(table) || !id) return new Response("bad", { status: 400 });
+  // la fila tiene que existir y ser reciente (así nadie puede «gastar» avisos de mensajes futuros llamando a mano)
+  const { data: row } = await sb.from(table).select("*").eq("id", id).maybeSingle();
+  if (!row) return new Response("no");
+  const ts = Date.parse((row as any).created_at ?? (row as any).at ?? "");
+  if (!isNaN(ts) && Date.now() - ts > 10 * 60_000) return new Response("antiguo");
   // cada aviso se manda una sola vez, aunque alguien llame a la función a mano
   const log = await sb.from("push_log").insert({ tbl: table, rid: String(id) });
   if (log.error) return new Response("ya enviado");
@@ -106,21 +117,32 @@ Deno.serve(async (req) => {
     }
     if (!camino || !stage) return new Response("no");
     const since = new Date(Date.now() - 3 * 864e5).toISOString();
-    let pq = sb.from("profiles").select("id").eq("camino", camino).gte("stage", stage - 1).lte("stage", stage).gte("last_seen", since).neq("id", who);
+    // mismo Camino o la otra versión del mismo (tramo final / completo): se compara por km que faltan a Santiago
+    const fam = famOf(camino), here = kmLeft(camino, stage);
+    const cams = fam < 0 ? [camino] : Object.keys(KM).filter((c) => famOf(c) === fam);
+    let pq = sb.from("profiles").select("id,camino,stage").in("camino", cams).gte("last_seen", since).neq("id", who);
     if (onlyBikes) pq = pq.eq("bike", true);
     // las quedadas de familias solo se avisan a familias; las demás, a quien no va en familia
     if (table === "meetups") pq = pq.eq("family", onlyFamilies);
-    const { data: ps } = await pq.limit(300);
-    for (const p of ps ?? []) {
-      if (table === "meetups") await sendTo(p.id, (l) => ({ title: tr("meet", l), body: town || tr("open", l), tag: "u" + id }));
-      else await sendTo(p.id, (l) => ({ title: tr("alert", l), body: tr("near", l, { t: town }), tag: "a" + id }));
-    }
+    const { data: ps } = await pq.limit(1000);
+    // quien se va a cruzar con el sitio: está ahí o un poco antes (hasta 35 km)
+    const near = (ps ?? []).filter((p) => {
+      if (here == null) return p.camino === camino && p.stage >= stage - 1 && p.stage <= stage;
+      const k = kmLeft(p.camino, p.stage); return k != null && k - here >= -5 && k - here <= 35;
+    }).slice(0, 300);
+    // nadie recibe avisos de alguien a quien ha bloqueado (ni al revés)
+    const { data: bl } = await sb.from("blocks").select("blocker_id,blocked_id").or(`blocker_id.eq.${who},blocked_id.eq.${who}`);
+    const blocked = new Set((bl ?? []).map((b: any) => (b.blocker_id === who ? b.blocked_id : b.blocker_id)));
+    const ids = near.map((p) => p.id).filter((x) => !blocked.has(x));
+    await sendMany(ids, (pid) => table === "meetups"
+      ? sendTo(pid, (l) => ({ title: tr("meet", l), body: town || tr("open", l), tag: "u" + id }))
+      : sendTo(pid, (l) => ({ title: tr("alert", l), body: tr("near", l, { t: town }), tag: "a" + id })));
   } else {
     const { data: m } = await sb.from("meetup_messages").select("meetup_id,sender_id").eq("id", id).maybeSingle();
     if (!m) return new Response("no");
     const { data: mu } = await sb.from("meetups").select("title").eq("id", m.meetup_id).maybeSingle();
     const { data: mem } = await sb.from("meetup_members").select("user_id").eq("meetup_id", m.meetup_id);
-    for (const x of mem ?? []) if (x.user_id !== m.sender_id) await sendTo(x.user_id, (l) => ({ title: tr("group", l, { t: mu?.title ?? "" }), body: tr("open", l), tag: "q" + m.meetup_id }));
+    await sendMany((mem ?? []).map((x) => x.user_id).filter((u) => u !== m.sender_id), (u) => sendTo(u, (l) => ({ title: tr("group", l, { t: mu?.title ?? "" }), body: tr("open", l), tag: "q" + m.meetup_id })));
   }
   return new Response("ok");
 });
