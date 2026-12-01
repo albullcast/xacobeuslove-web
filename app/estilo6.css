@@ -132,3 +132,8 @@ main{padding-bottom:120px}
 .trch{margin-top:2px}
 .alban{background:rgba(224,160,60,.14)!important;color:#F3CB86!important;border:1px solid rgba(224,160,60,.45)!important}
 :focus-visible{outline:2px solid var(--gold2)!important;outline-offset:2px}
+
+.alk{background:rgba(244,238,225,.06)!important;color:var(--ivory)!important;border:1px solid var(--line2)!important;box-shadow:none!important}
+.alk.on,.alk[aria-pressed="true"]{background:rgba(201,164,92,.18)!important;border-color:var(--gold)!important}
+.alk span{color:inherit}
+@media(max-width:420px){.brand b{font-size:15px!important;letter-spacing:.16em!important;white-space:nowrap}}

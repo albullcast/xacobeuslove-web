@@ -1,9 +1,9 @@
--- XACOBEUS LOVE · TODO EN UNO: alojamientos y ocio (con datos de prueba), credencial con sellos, vídeo de perfil, avisos de quedadas y alertas, y registro de errores. Se puede ejecutar varias veces.
+-- XACOBEUS LOVE · TODO EN UNO: modo bici, alojamientos y ocio (con datos de prueba), credencial con sellos, vídeo de perfil, avisos de quedadas y alertas, y registro de errores. Se puede ejecutar varias veces.
 create table if not exists public.negocios(id uuid primary key default gen_random_uuid(),kind text not null,category text,name text not null,town text not null,camino text not null default 'Camino Francés',stage int,price_eur numeric,phone text,url text,description text,lat double precision,lng double precision,starts_at timestamptz,ends_at timestamptz,test boolean not null default false,created_at timestamptz not null default now());
 alter table public.negocios add column if not exists lat double precision;alter table public.negocios add column if not exists lng double precision;alter table public.negocios add column if not exists starts_at timestamptz;alter table public.negocios add column if not exists ends_at timestamptz;alter table public.negocios add column if not exists test boolean not null default false;
 create index if not exists negocios_camino on public.negocios(camino,stage);
 alter table public.negocios drop constraint if exists negocios_kind_check;
-alter table public.negocios add constraint negocios_kind_check check (kind in ('hotel','rural','pension','hostal','camping','caravana','ocio'));
+alter table public.negocios add constraint negocios_kind_check check (kind in ('hotel','rural','pension','hostal','camping','caravana','ocio','bici'));
 create table if not exists public.albergues(id uuid primary key default gen_random_uuid(),name text not null,town text,camino text,stage int,beds_free int,beds_total int,price_eur numeric);
 create table if not exists public.menus(id uuid primary key default gen_random_uuid(),restaurant text not null,town text,price_eur numeric,items text);
 alter table public.albergues add column if not exists test boolean not null default false;alter table public.menus add column if not exists test boolean not null default false;
@@ -62,4 +62,24 @@ do $$ begin if to_regprocedure('public.is_admin()') is not null then
  create policy "errores admin borrar" on public.app_errors for delete to authenticated using (public.is_admin());
  grant select,delete on public.app_errors to authenticated; end if; end $$;
 delete from public.app_errors where created_at<now()-interval '30 days';
+-- modo bici
+alter table public.profiles add column if not exists bike boolean not null default false;
+grant select (bike), update (bike) on public.profiles to authenticated;
+do $$ declare c record; begin
+ for c in select conname from pg_constraint where conrelid='public.meetups'::regclass and contype='c' and pg_get_constraintdef(oid) ilike '%type%' loop execute format('alter table public.meetups drop constraint %I',c.conname); end loop;
+ if to_regclass('public.alerts') is not null then
+  for c in select conname from pg_constraint where conrelid='public.alerts'::regclass and contype='c' and pg_get_constraintdef(oid) ilike '%kind%' loop execute format('alter table public.alerts drop constraint %I',c.conname); end loop;
+  alter table public.alerts add constraint alerts_kind_check check (kind in ('animal','power','tree','path','weather','suspicious','fight','accident','bike','bikehelp','other'));
+ end if;
+ if to_regclass('public.negocios') is not null then
+  alter table public.negocios drop constraint if exists negocios_kind_check;
+  alter table public.negocios add constraint negocios_kind_check check (kind in ('hotel','rural','pension','hostal','camping','caravana','ocio','bici'));
+  delete from public.negocios where test and kind='bici';
+  insert into public.negocios(kind,category,name,town,camino,stage,price_eur,description,test)
+  select 'bici',b.c,b.n||' · prueba',x.town,x.cam,x.st,b.p,b.d,true from (values
+   ('Camino Francés','Sarria',1),('Camino Francés','Portomarín',2),('Camino Francés','Palas de Rei',3),('Camino Francés','Arzúa',4),('Camino Francés','O Pedrouzo',5),('Camino Francés','Santiago de Compostela',6),
+   ('Camino Portugués','Tui',1),('Camino Portugués','O Porriño',2),('Camino Portugués','Redondela',3),('Camino Portugués','Pontevedra',4),('Camino Portugués','Caldas de Reis',5),('Camino Portugués','Padrón',6),('Camino Portugués','Santiago de Compostela',7)) x(cam,town,st)
+  join (values (0,'taller','Ciclos do Camiño',15,'Reparación al momento de pinchazos, cadenas y frenos.'),(1,'alquiler','Bicis Xacobeas',25,'Alquiler de bicis de montaña y eléctricas por días, con recogida en Santiago.'),(2,'guarda','Garaxe Peregrino',3,'Guardabicis vigilado, manguera para lavar y herramientas.')) b(i,c,n,p,d) on (b.i+x.st)%3<>2 or b.i=0;
+ end if;
+end $$;
 select 'XACOBEUS LOVE: todo activado ✓' as resultado;

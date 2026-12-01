@@ -23,7 +23,7 @@ create table if not exists public.negocios(
   created_at timestamptz not null default now());
 create index if not exists negocios_camino on public.negocios(camino, stage);
 alter table public.negocios drop constraint if exists negocios_kind_check;
-alter table public.negocios add constraint negocios_kind_check check (kind in ('hotel','rural','pension','hostal','camping','caravana','ocio'));
+alter table public.negocios add constraint negocios_kind_check check (kind in ('hotel','rural','pension','hostal','camping','caravana','ocio','bici'));
 alter table public.negocios add column if not exists lat double precision;
 alter table public.negocios add column if not exists lng double precision;
 alter table public.negocios add column if not exists starts_at timestamptz;
