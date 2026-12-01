@@ -45,7 +45,7 @@ function mapSVG(c){var ci=camIdx(c),T=townsList(c),pts=T.map(function(x){return 
  var line=pts.map(P).join(" "),dn=pts.slice(0,Math.max(1,S.me.stage));
  g+='<polyline points="'+line+'" fill="none" stroke="#fff" stroke-width="'+(u*2.4)+'" stroke-linejoin="round" stroke-linecap="round"/><polyline points="'+line+'" fill="none" stroke="#E0A526" stroke-width="'+(u*1.4)+'" stroke-linejoin="round" stroke-linecap="round"/>';
  if(dn.length>1)g+='<polyline points="'+dn.map(P).join(" ")+'" fill="none" stroke="#1F7A4D" stroke-width="'+(u*1.4)+'" stroke-linejoin="round" stroke-linecap="round"/>';
- var placed=[],fs=u*3.3,mk=S.me&&typeof meMarkPos==="function"?meMarkPos(c,u):null;if(mk)placed.push([mk.x-mk.r*1.5,mk.y-mk.r*1.5,mk.x+mk.r*1.5,mk.y+mk.r+u*3.4]);var dots=T.map(function(x){var q=COORD[x];return q?X(q).map(Number):null}).filter(Boolean);
+ var placed=[],fs=u*3.3,mk=S.me&&typeof meMarkPos==="function"?meMarkPos(c,u):null;if(mk)placed.push([mk.x-mk.r*2.7,mk.y-mk.r*1.5,mk.x+mk.r*2.7,mk.y+mk.r+u*3.4]);var dots=T.map(function(x){var q=COORD[x];return q?X(q).map(Number):null}).filter(Boolean);
  function hit(b){for(var j=0;j<placed.length;j++){var o=placed[j];if(b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1])return 1}for(var k2=0;k2<dots.length;k2++){var d=dots[k2];if(d[0]>b[0]-u*1.2&&d[0]<b[2]+u*1.2&&d[1]>b[1]-u*1.2&&d[1]<b[3]+u*1.2)return 1}return b[0]<x0||b[2]>x0+w||b[1]<y0||b[3]>y0+h}
  /* coloca cada nombre donde no tape a otro nombre ni a un punto de la ruta */
  function lab(x,y,s){var tw=s.length*fs*.56,c=[[x+u*2,y-u*1.6,"start"],[x+u*2,y+u*4.4,"start"],[x-u*2,y-u*1.6,"end"],[x-u*2,y+u*4.4,"end"],[x,y-u*3.2,"middle"],[x,y+u*6,"middle"]];

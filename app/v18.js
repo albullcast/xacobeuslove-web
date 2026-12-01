@@ -198,3 +198,18 @@ if(typeof loadImg==="function"){var _loadImg18=loadImg;loadImg=function(src,cors
  "#bkSplash div{text-align:center;max-width:420px}#bkSplash b{display:block;font:700 34px var(--serif,Georgia,serif);color:var(--gold2,#E3C27E)}#bkSplash span{display:block;margin-top:6px;color:var(--ivory2,#D9D2C3);font-size:15px}"+
  ".bkav{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:50% 30%;flex:none;box-shadow:0 0 0 1px var(--gold,#C9A45C)}.bkday{gap:10px}.bkday>span{flex:1}"+
  ".bkban{display:block;width:calc(100% + 26px);margin:-13px -13px 12px;aspect-ratio:16/9;object-fit:cover;border-radius:20px 20px 0 0}";document.head.appendChild(s)})();
+
+/* ---------- Mapa: tus mascotas acompañan tu foto (a pie: mascotas del Camino; en bici: mascotas ciclistas) ---------- */
+function mapBuddies(){if(isBike())return[BIKE_IMG.solo,BIKE_IMG.tres];
+ var a=[];try{a=myMasc().slice().sort(function(x,y){return(y.at||0)-(x.at||0)}).map(function(x){return x.m})}catch(e){}
+ var u=[];a.forEach(function(m){if(u.indexOf(m)<0&&m>=0&&m<10)u.push(m)});if(u.length<2)[0,1].forEach(function(m){if(u.length<2&&u.indexOf(m)<0)u.push(m)});
+ return u.slice(0,2).map(function(m){return"media/masc"+(m+1)+".jpg"})}
+if(typeof mapSVG==="function"){var _mapSVG18=mapSVG;mapSVG=function(c){var g=_mapSVG18(c);if(!g||!S.me||typeof meMarkPos!=="function")return g;
+ var vb=(g.match(/viewBox="([^"]+)"/)||[])[1];if(!vb)return g;var u=+vb.split(" ")[2]/100,mp=meMarkPos(c,u);if(!mp)return g;
+ var r=mp.r*.85,b=mapBuddies(),out='<g class="meBud">';
+ [-1,1].forEach(function(sd,i){var src=b[i];if(!src)return;var x=mp.x+sd*mp.r*1.75,y=mp.y+mp.r*.35,id="bud"+i;
+  out+='<g><animateTransform attributeName="transform" type="translate" values="0 0;0 '+(-u*.6)+';0 0" dur="'+(1.6+i*.3)+'s" repeatCount="indefinite"/><clipPath id="'+id+'"><circle cx="'+x+'" cy="'+y+'" r="'+r+'"/></clipPath><circle cx="'+x+'" cy="'+y+'" r="'+(r+u*.45)+'" fill="#C9A24B" stroke="#3A2A12" stroke-width="'+(u*.3)+'"/>'+
+  '<image href="'+src+'" x="'+(x-r)+'" y="'+(y-r)+'" width="'+(2*r)+'" height="'+(2*r)+'" preserveAspectRatio="xMidYMid slice" clip-path="url(#'+id+')"/></g>'});
+ out+='</g>';
+ /* debajo de la foto, para que la foto quede encima */
+ return g.indexOf('<g class="meMk">')>=0?g.replace('<g class="meMk">',out+'<g class="meMk">'):g.replace(/<\/svg>\s*$/,out+'</svg>')}}
