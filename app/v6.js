@@ -1,4 +1,4 @@
-/* XACOBEUS LOVE · v6.0 · leído y escribiendo, filtros, «les gustas», verificación con selfie,
+/* XACOBEUSLOVE · v6.0 · leído y escribiendo, filtros, «les gustas», verificación con selfie,
    chat de grupo, fotos difuminadas, «¿seguro?», mascotas talladas, notificaciones e iPhone */
 (function(){var LG=["es","en","pt","fr","de","it","ja","ko","zh","gl"];for(var k in V6T)LG.forEach(function(l,i){if(L[l])L[l][k]=V6T[k][i]})})();
 var IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
@@ -217,7 +217,7 @@ async function enablePush(){if(IOS&&!STANDALONE){iosGuide(true);return}
  try{if(cloud()&&pushOk()){var reg=await navigator.serviceWorker.ready,sub=await reg.pushManager.getSubscription();
    if(!sub){var kr=await fetch(SUPA_URL+"/functions/v1/push",{headers:{apikey:SUPA_KEY}}),kj=await kr.json();if(!kj.key)throw new Error("key");sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(kj.key)})}
    var j=sub.toJSON(),r=await sb.from("push_subs").upsert({endpoint:j.endpoint,user_id:ME_ID,p256dh:j.keys.p256dh,auth:j.keys.auth,lang:S.lang},{onConflict:"endpoint"});if(r.error)throw r.error}
-  toast(t("not_on"));localNotify("XACOBEUS LOVE",t("not_on"),"hello")}catch(e){toast(t("not_err"))}
+  toast(t("not_on"));localNotify("XACOBEUSLOVE",t("not_on"),"hello")}catch(e){toast(t("not_err"))}
  if(S.tab==="me")vMe()}
 function localNotify(title,body,tag){if(!S.notif||notifState()!=="granted"||document.visibilityState==="visible"&&tag!=="hello")return;
  try{navigator.serviceWorker.ready.then(function(r){r.showNotification(title,{body:body||"",tag:tag,icon:"icon-192.png",badge:"icon-192.png",data:{url:location.href.split("#")[0]}})})}catch(e){}}

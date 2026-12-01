@@ -1,4 +1,4 @@
-/* XACOBEUS LOVE · v19: modo familia. Para adultos que hacen el Camino con niños, a pie o en bici:
+/* XACOBEUSLOVE · v19: modo familia. Para adultos que hacen el Camino con niños, a pie o en bici:
    solo ven a otras familias, quedadas de familias, sin citas +18, y opción de ser invisibles */
 var V19T={
 "fm_t":["Modo familia","Family mode","Modo família","Mode famille","Familienmodus","Modalità famiglia","ファミリーモード","가족 모드","家庭模式","Modo familia"],

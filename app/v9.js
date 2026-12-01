@@ -1,4 +1,4 @@
-/* XACOBEUS LOVE · v9: fotos privadas y fotos de una vista en el chat */
+/* XACOBEUSLOVE · v9: fotos privadas y fotos de una vista en el chat */
 var V9T={
 "ph_kind_t":["¿Cómo quieres enviarla?","How do you want to send it?","Como queres enviá-la?","Comment voulez-vous l'envoyer ?","Wie möchtest du es senden?","Come vuoi inviarla?","送信方法を選んでください","어떻게 보낼까요?","你想怎么发送？","Como queres enviala?"],
 "ph_normal":["📷 Normal","📷 Normal","📷 Normal","📷 Normale","📷 Normal","📷 Normale","📷 通常","📷 일반","📷 普通","📷 Normal"],

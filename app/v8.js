@@ -1,4 +1,4 @@
-/* XACOBEUS LOVE · v8: vídeo de presentación y las mascotas de madera de verdad */
+/* XACOBEUSLOVE · v8: vídeo de presentación y las mascotas de madera de verdad */
 var V8T={
 "intro_sound":["🔊 Poner sonido", "🔊 Sound on", "🔊 Pôr som", "🔊 Activer le son", "🔊 Ton an", "🔊 Attiva audio", "🔊 音を出す", "🔊 소리 켜기", "🔊 打开声音", "🔊 Poñer son"],
 "intro_mute":["🔇 Quitar sonido", "🔇 Mute", "🔇 Tirar som", "🔇 Couper le son", "🔇 Ton aus", "🔇 Togli audio", "🔇 消音", "🔇 소리 끄기", "🔇 静音", "🔇 Quitar son"],

@@ -1,4 +1,4 @@
-/* XACOBEUS LOVE · v17: piel «Noche y oro» (iconos de trazo fino, letra de joyería) */
+/* XACOBEUSLOVE · v17: piel «Noche y oro» (iconos de trazo fino, letra de joyería) */
 (function(){var l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@500;600;700;800&display=swap";document.head.appendChild(l)})();
 var NAVI={
  comp:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',

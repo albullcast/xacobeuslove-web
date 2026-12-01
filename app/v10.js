@@ -1,4 +1,4 @@
-/* XACOBEUS LOVE · v10: Camino Alerta — avisos de peligros y cortes en el Camino */
+/* XACOBEUSLOVE · v10: Camino Alerta — avisos de peligros y cortes en el Camino */
 var V10T={
 "al_tab":["⚠️ Avisos","⚠️ Alerts","⚠️ Avisos","⚠️ Alertes","⚠️ Warnungen","⚠️ Avvisi","⚠️ 注意","⚠️ 경고","⚠️ 警报","⚠️ Avisos"],
 "al_t":["Camino Alerta","Camino Alert","Alerta do Caminho","Alerte Chemin","Camino-Warnung","Allerta Cammino","カミーノ警報","카미노 경고","朝圣路警报","Camiño Alerta"],
@@ -52,7 +52,7 @@ function listenAlerts(){if(!cloud()||listenAlerts.on)return;listenAlerts.on=1;
   if(R.alerts.some(function(x){return x.id===a.id}))return;R.alerts.unshift(a);
   var near=camIdx(a.camino)===camIdx(S.me.camino)&&(a.stage==null||Math.abs(a.stage-(S.me.stage||1))<=2);
   if(near&&a.user_id!==ME_ID){var msg=t("al_new_push").replace("{k}",alLabel(a.kind)).replace("{t}",a.town||"");toast(msg);buzz([60,40,60]);
-   try{if(document.visibilityState!=="visible"&&window.Notification&&Notification.permission==="granted"){navigator.serviceWorker&&navigator.serviceWorker.ready.then(function(r){r.showNotification("XACOBEUS LOVE",{body:msg,icon:"icon-192.png",tag:"al-"+a.id})})}}catch(e){}}
+   try{if(document.visibilityState!=="visible"&&window.Notification&&Notification.permission==="granted"){navigator.serviceWorker&&navigator.serviceWorker.ready.then(function(r){r.showNotification("XACOBEUSLOVE",{body:msg,icon:"icon-192.png",tag:"al-"+a.id})})}}catch(e){}}
   if(["comp","map"].indexOf(S.tab)>-1){var y=window.scrollY;QUIET=1;go(S.tab);QUIET=0;window.scrollTo(0,y)}}).subscribe()}
 setInterval(function(){if(cloud()&&typeof ME_ID!=="undefined"&&ME_ID)listenAlerts()},3000);
 

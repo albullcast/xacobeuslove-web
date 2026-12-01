@@ -1,4 +1,4 @@
-/* XACOBEUS LOVE · v11: celebración al llegar a la Praza do Obradoiro */
+/* XACOBEUSLOVE · v11: celebración al llegar a la Praza do Obradoiro */
 var V11T={
 "obr_t":["¡Has llegado al Obradoiro!","You've reached the Obradoiro!","Chegaste ao Obradoiro!","Vous êtes arrivé à l'Obradoiro !","Du hast den Obradoiro erreicht!","Sei arrivato all'Obradoiro!","オブラドイロに到着！","오브라도이로에 도착했어요!","你到达了奥布拉多伊罗广场！","Chegaches ao Obradoiro!"],
 "obr_s":["Tu Camino de Santiago está completo. ¡Enhorabuena, peregrino!","Your Camino de Santiago is complete. Congratulations, pilgrim!","O teu Caminho de Santiago está completo. Parabéns, peregrino!","Votre Chemin de Saint-Jacques est accompli. Félicitations, pèlerin !","Dein Jakobsweg ist geschafft. Glückwunsch, Pilger!","Il tuo Cammino di Santiago è completo. Congratulazioni, pellegrino!","サンティアゴ巡礼を達成しました。おめでとう、巡礼者！","산티아고 순례길을 완주했어요. 축하해요, 순례자님!","你的圣地亚哥朝圣之路已完成。恭喜你，朝圣者！","O teu Camiño de Santiago está completo. Parabéns, peregrino!"],

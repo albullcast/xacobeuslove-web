@@ -1,4 +1,4 @@
-/* XACOBEUS LOVE · v12: «Servicios» (antes Albergues) con tejado en el icono, camping y parques de caravanas */
+/* XACOBEUSLOVE · v12: «Servicios» (antes Albergues) con tejado en el icono, camping y parques de caravanas */
 var V12T={
 "n_alb":["Servicios","Services","Serviços","Services","Services","Servizi","サービス","서비스","服务","Servizos"],
 "alb_t":["Servicios del Camino","Camino services","Serviços do Caminho","Services du Chemin","Camino-Services","Servizi del Cammino","カミーノのサービス","카미노 서비스","朝圣路服务","Servizos do Camiño"],

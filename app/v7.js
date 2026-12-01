@@ -1,4 +1,4 @@
-/* XACOBEUS LOVE · v7: alojamientos y ocio con datos reales de la base de datos, fáciles de usar */
+/* XACOBEUSLOVE · v7: alojamientos y ocio con datos reales de la base de datos, fáciles de usar */
 var V7T={
 "o_disco":["Discos y pubs", "Clubs & pubs", "Discotecas e pubs", "Boîtes et pubs", "Clubs & Pubs", "Discoteche e pub", "クラブ・パブ", "클럽·펍", "夜店和酒吧", "Discotecas e pubs"],
 "o_evento":["Eventos y fiestas", "Events & fiestas", "Eventos e festas", "Événements et fêtes", "Events & Feste", "Eventi e feste", "イベント・祭り", "행사·축제", "活动和节庆", "Eventos e festas"],

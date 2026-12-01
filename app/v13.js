@@ -1,4 +1,4 @@
-/* XACOBEUS LOVE · v13: tarjetas con física de verdad (más fluidas que Tinder, Badoo o Tantan)
+/* XACOBEUSLOVE · v13: tarjetas con física de verdad (más fluidas que Tinder, Badoo o Tantan)
    - El dedo mueve la tarjeta a 60 fps (solo transform, en requestAnimationFrame)
    - El giro depende de dónde la agarras (arriba gira al revés que abajo), como una carta real
    - Lanzamiento por velocidad: un gesto rápido basta, no hace falta arrastrar lejos

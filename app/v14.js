@@ -1,4 +1,4 @@
-/* XACOBEUS LOVE · v14: calidad — aviso sin conexión, accesibilidad y botones cómodos para el dedo */
+/* XACOBEUSLOVE · v14: calidad — aviso sin conexión, accesibilidad y botones cómodos para el dedo */
 var V14T={
 "off_t":["Sin conexión · el mapa, las etapas y tus chats guardados siguen funcionando","Offline · the map, stages and your saved chats still work","Sem ligação · o mapa, as etapas e os teus chats guardados continuam a funcionar","Hors ligne · la carte, les étapes et vos discussions enregistrées fonctionnent toujours","Offline · Karte, Etappen und gespeicherte Chats funktionieren weiter","Offline · mappa, tappe e chat salvate funzionano ancora","オフライン · 地図、ステージ、保存済みチャットは使えます","오프라인 · 지도, 구간, 저장된 채팅은 계속 사용할 수 있어요","离线 · 地图、路段和已保存的聊天仍可使用","Sen conexión · o mapa, as etapas e os teus chats gardados seguen funcionando"],
 "on_t":["Conexión recuperada ✓","Back online ✓","Ligação recuperada ✓","Connexion rétablie ✓","Wieder online ✓","Connessione ripristinata ✓","オンラインに戻りました ✓","다시 연결됨 ✓","已恢复连接 ✓","Conexión recuperada ✓"],

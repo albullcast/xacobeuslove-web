@@ -1,4 +1,4 @@
-/* XACOBEUS LOVE · v18: el Camino en bici. Un interruptor «A pie / En bici» y toda la app cambia:
+/* XACOBEUSLOVE · v18: el Camino en bici. Un interruptor «A pie / En bici» y toda la app cambia:
    compañeros solo ciclistas, quedadas para rodar, servicios para bici, avisos de tramos malos y la regla de los 200 km */
 var V18T={
 "bk_walk":["A pie","On foot","A pé","À pied","Zu Fuß","A piedi","徒歩","도보","步行","A pé"],

@@ -1,4 +1,4 @@
-/* XACOBEUS LOVE · v23: juego «A pie» (XACOBEUS LOVE — The Pilgrims Adventure) dentro de la app.
+/* XACOBEUSLOVE · v23: juego «A pie» (XACOBEUSLOVE — The Pilgrims Adventure) dentro de la app.
    Botón 🎮 en la cabecera, junto al SOS. Abre el juego a pantalla completa (../juegos/a-pie/ o ../juegos/en-bici/ según el modo a pie / en bici) y se vuelve con «✕». */
 var V23T={
 "jg_t":["Juego a pie","Walking game","Jogo a pé","Jeu à pied","Spiel zu Fuß","Gioco a piedi","徒歩ゲーム","도보 게임","徒步游戏","Xogo a pé"],
@@ -52,8 +52,8 @@ setTimeout(modeSw,0);setTimeout(modeSw,1500);
 (function(){var s=document.createElement("style");s.textContent=
  "#modeSw svg{border:0!important;padding:0!important;background:none!important;box-shadow:none!important;border-radius:0!important}"+
  "#modeSw button{border:0!important;outline:0}"+
- "@media (max-width:460px){.top .brand b{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.05!important;font-size:clamp(12px,3.6vw,16px)!important;letter-spacing:.08em!important;word-spacing:100vw}"+
- ".top .brand{overflow:visible!important}#modeSw{margin-right:0}}";
+ "@media (max-width:460px){.top .brand b{white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;font-size:clamp(11px,3.45vw,16px)!important;letter-spacing:.03em!important}"+
+ ".top .brand{overflow:visible!important}#modeSw{margin-right:0}}@media (max-width:352px){.top .brand b{font-size:10.5px!important;letter-spacing:0!important}}";
  document.head.appendChild(s)})();
 /* Modo privado hasta el lanzamiento: solo entran cuentas que ya existen (contraseña o enlace por correo).
    No se pueden crear cuentas nuevas, salvo desde el navegador del propietario. Para abrir el registro: XL_PRIVADO=false */
@@ -67,3 +67,10 @@ if(typeof loginScreen==="function"){var _loginScreen23=loginScreen;loginScreen=f
     m.textContent=q.error?(/signups?\s*not\s*allowed|not\s*found|otp_disabled/i.test(q.error.message)?jgT2("priv_no","Esta cuenta no está registrada. El registro abrirá próximamente."):t("err_net")+" ("+q.error.message+")"):t("link_sent").replace("{e}",e);}catch(x){m.textContent=t("err_net")}};
   var f=document.querySelector("#onb .frame");if(f&&!document.getElementById("privNote"))f.insertAdjacentHTML("beforeend",'<p id="privNote" style="font-size:13px;opacity:.75;margin-top:10px">'+jgT2("priv_note","Acceso solo para usuarios registrados. El registro abrirá próximamente.")+'</p>');}
  return r}}
+
+/* Logo de la concha y nombre al comienzo de la app (sobre el vídeo de apertura) */
+(function(){var st=document.createElement("style");st.textContent="#introBrand{position:absolute;top:max(18px,env(safe-area-inset-top));left:0;right:0;display:flex;align-items:center;justify-content:center;gap:10px;pointer-events:none;animation:ibIn .8s ease both}"+
+ "#introBrand svg{width:46px;height:46px;border-radius:12px;box-shadow:0 0 0 2px #D4A63A,0 4px 14px rgba(0,0,0,.5)}#introBrand b{font:700 22px/1 Georgia,serif;letter-spacing:.06em;color:#F4EEE1;text-shadow:0 2px 8px rgba(0,0,0,.7)}#introBrand b i{font-style:normal;color:#F5B800}"+
+ "@keyframes ibIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}";document.head.appendChild(st);
+ function add(){var d=document.getElementById("introV");if(d&&!document.getElementById("introBrand"))d.insertAdjacentHTML("beforeend",'<div id="introBrand"><svg><use href="#logo"/></svg><b>XACOBEUS<i>LOVE</i></b></div>')}
+ if(typeof showIntro==="function"){var _si23=showIntro;showIntro=function(){var r=_si23.apply(this,arguments);add();return r}}add();setTimeout(add,300)})();

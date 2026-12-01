@@ -1,4 +1,4 @@
-/* XACOBEUS LOVE · v15: credencial con sellos, compañeros de etapa y ritmo, tiempo de la etapa,
+/* XACOBEUSLOVE · v15: credencial con sellos, compañeros de etapa y ritmo, tiempo de la etapa,
    traducción dentro del chat, tarjeta del peregrino para compartir y vídeo de perfil */
 var V15T={
 "cr_tab":["📜 Sellos","📜 Stamps","📜 Carimbos","📜 Tampons","📜 Stempel","📜 Timbri","📜 スタンプ","📜 스탬프","📜 印章","📜 Selos"],
@@ -33,7 +33,7 @@ var V15T={
 "cd_st":["sellos","stamps","carimbos","tampons","Stempel","timbri","スタンプ","스탬프","印章","selos"],
 "cd_share":["📤 Compartir","📤 Share","📤 Partilhar","📤 Partager","📤 Teilen","📤 Condividi","📤 シェア","📤 공유","📤 分享","📤 Compartir"],
 "cd_save":["⬇️ Guardar imagen","⬇️ Save image","⬇️ Guardar imagem","⬇️ Enregistrer l'image","⬇️ Bild speichern","⬇️ Salva immagine","⬇️ 画像を保存","⬇️ 이미지 저장","⬇️ 保存图片","⬇️ Gardar imaxe"],
-"cd_msg":["Mi Camino de Santiago con XACOBEUS LOVE 🐚 xacobeuslove.com","My Camino de Santiago with XACOBEUS LOVE 🐚 xacobeuslove.com","O meu Caminho de Santiago com XACOBEUS LOVE 🐚 xacobeuslove.com","Mon Chemin de Saint-Jacques avec XACOBEUS LOVE 🐚 xacobeuslove.com","Mein Jakobsweg mit XACOBEUS LOVE 🐚 xacobeuslove.com","Il mio Cammino di Santiago con XACOBEUS LOVE 🐚 xacobeuslove.com","XACOBEUS LOVEとサンティアゴ巡礼 🐚 xacobeuslove.com","XACOBEUS LOVE와 함께한 산티아고 순례길 🐚 xacobeuslove.com","我和 XACOBEUS LOVE 的圣地亚哥朝圣之路 🐚 xacobeuslove.com","O meu Camiño de Santiago con XACOBEUS LOVE 🐚 xacobeuslove.com"],
+"cd_msg":["Mi Camino de Santiago con XACOBEUSLOVE 🐚 xacobeuslove.com","My Camino de Santiago with XACOBEUSLOVE 🐚 xacobeuslove.com","O meu Caminho de Santiago com XACOBEUSLOVE 🐚 xacobeuslove.com","Mon Chemin de Saint-Jacques avec XACOBEUSLOVE 🐚 xacobeuslove.com","Mein Jakobsweg mit XACOBEUSLOVE 🐚 xacobeuslove.com","Il mio Cammino di Santiago con XACOBEUSLOVE 🐚 xacobeuslove.com","XACOBEUSLOVEとサンティアゴ巡礼 🐚 xacobeuslove.com","XACOBEUSLOVE와 함께한 산티아고 순례길 🐚 xacobeuslove.com","我和 XACOBEUSLOVE 的圣地亚哥朝圣之路 🐚 xacobeuslove.com","O meu Camiño de Santiago con XACOBEUSLOVE 🐚 xacobeuslove.com"],
 "vd_t":["🎬 Vídeo de perfil","🎬 Profile video","🎬 Vídeo de perfil","🎬 Vidéo de profil","🎬 Profilvideo","🎬 Video del profilo","🎬 プロフィール動画","🎬 프로필 영상","🎬 个人视频","🎬 Vídeo de perfil"],
 "vd_s":["Un clip de hasta 15 segundos en el Camino. Los perfiles con vídeo destacan.","A clip of up to 15 seconds on the Camino. Profiles with video stand out.","Um clip de até 15 segundos no Caminho. Os perfis com vídeo destacam-se.","Un clip de 15 secondes maximum sur le Chemin. Les profils avec vidéo se démarquent.","Ein Clip bis 15 Sekunden vom Weg. Profile mit Video fallen auf.","Una clip fino a 15 secondi sul Cammino. I profili con video si notano.","巡礼路での15秒以内の動画。動画付きプロフィールは目立ちます。","순례길에서 찍은 15초 이내 영상. 영상이 있는 프로필이 눈에 띄어요.","一段不超过 15 秒的朝圣路视频。有视频的资料更显眼。","Un clip de ata 15 segundos no Camiño. Os perfís con vídeo destacan."],
 "vd_add":["＋ Subir vídeo","＋ Upload video","＋ Carregar vídeo","＋ Ajouter une vidéo","＋ Video hochladen","＋ Carica video","＋ 動画をアップ","＋ 영상 올리기","＋ 上传视频","＋ Subir vídeo"],
@@ -190,7 +190,7 @@ async function pilgrimCard(){var W=1080,H=1920,cv=document.createElement("canvas
  var g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,"#0E4670");g.addColorStop(.55,"#0A345A");g.addColorStop(1,"#051B30");x.fillStyle=g;x.fillRect(0,0,W,H);
  var rg=x.createRadialGradient(W/2,640,40,W/2,640,700);rg.addColorStop(0,"rgba(255,215,106,.28)");rg.addColorStop(1,"rgba(255,215,106,0)");x.fillStyle=rg;x.fillRect(0,0,W,H);
  x.strokeStyle="#D9A93A";x.lineWidth=6;x.strokeRect(36,36,W-72,H-72);x.lineWidth=2;x.strokeRect(54,54,W-108,H-108);
- x.textAlign="center";x.fillStyle="#FFD76A";x.font="800 46px "+SER;x.fillText("XACOBEUS LOVE",W/2,150);
+ x.textAlign="center";x.fillStyle="#FFD76A";x.font="800 46px "+SER;x.fillText("XACOBEUSLOVE",W/2,150);
  var ttl=s.done?"COMPOSTELA":t("cd_on");fitText(x,ttl,880,96,"800",SER);x.fillText(ttl,W/2,270);
  /* foto o mascota */
  var ph=(S.me.photos||[])[0],im=ph?await loadImg(ph,true):null;if(!im)im=await loadImg("media/masc1.jpg");

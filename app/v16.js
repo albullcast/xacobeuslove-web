@@ -1,4 +1,4 @@
-/* XACOBEUS LOVE · v16: SAI de la app (sistema de alimentación ininterrumpida, versión software)
+/* XACOBEUSLOVE · v16: SAI de la app (sistema de alimentación ininterrumpida, versión software)
    - Bandeja de salida: mensajes, mensajes de grupo y «me gusta» hechos sin cobertura se envían solos al volver la señal, sin duplicados
    - Lo pendiente nunca se borra al recargar el chat
    - Vigilante del servidor: si Supabase no responde, avisa y sigue funcionando con lo guardado

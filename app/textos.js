@@ -1,4 +1,4 @@
-/* XACOBEUS LOVE · textos en 10 idiomas (con gallego) · v6.0 */
+/* XACOBEUSLOVE · textos en 10 idiomas (con gallego) · v6.0 */
 "use strict";
 /* ========== TEXTOS (ES / EN) ========== */
 var L={

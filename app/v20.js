@@ -1,4 +1,4 @@
-/* XACOBEUS LOVE · v20: arreglos de la revisión independiente.
+/* XACOBEUSLOVE · v20: arreglos de la revisión independiente.
    Caminos completos y tramos finales se tratan como el mismo Camino en avisos, filtros y servicios;
    el modo familia no enseña chats de citas; y pequeños arreglos de diseño. */
 var V20T={
