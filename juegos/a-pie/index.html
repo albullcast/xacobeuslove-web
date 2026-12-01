@@ -100,6 +100,7 @@ h2{margin:0 0 8px;font-size:22px}
 #vid{position:fixed;inset:0;background:#000;display:flex;align-items:center;justify-content:center;z-index:20}
 #vid video{width:100%;height:100%;object-fit:contain}
 #vidSkip{position:absolute;right:16px;bottom:max(20px,env(safe-area-inset-bottom));height:48px;padding:0 22px;border-radius:16px;background:var(--oro);color:var(--tinta);font-weight:900;font-size:16px}
+#vidSnd{position:absolute;left:16px;bottom:max(20px,env(safe-area-inset-bottom));height:48px;padding:0 18px;border-radius:16px;background:#fff;color:#10202e;font-weight:900;font-size:15px}
 #vidTxt{position:absolute;left:0;right:0;top:max(18px,env(safe-area-inset-top));text-align:center;font-weight:900;font-size:22px;color:var(--oro);text-shadow:0 2px 8px #000;pointer-events:none}
 #err{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;background:#0b1620}
 .lnk{background:none;color:var(--oro);text-decoration:underline;font-size:13px;margin-top:10px}
@@ -198,7 +199,7 @@ h2{margin:0 0 8px;font-size:22px}
  <div class="row"><button class="sec" id="wAgain">↻ Repetir</button><button class="sec" id="wMenu">☰ Menú</button></div>
 </div></div>
 
-<div id="vid" class="hid"><video id="vidEl" playsinline preload="auto" poster="video/poster.jpg"></video><div id="vidTxt"></div><button id="vidSkip">Saltar ▶</button></div>
+<div id="vid" class="hid"><video id="vidEl" playsinline preload="auto" poster="video/poster.jpg"></video><div id="vidTxt"></div><button id="vidSnd" class="hid">🔊 Activar sonido</button><button id="vidSkip">Saltar ▶</button></div>
 <div id="err" class="hid"><div><h2>No se puede iniciar el 3D</h2><p class="muted" id="errTxt">Este navegador no admite WebGL 2. Prueba con Chrome actualizado.</p><button class="big" onclick="location.reload()">REINTENTAR</button></div></div>
 
 <script>
@@ -848,11 +849,14 @@ function audioInit(){if(AC){if(AC.state!=='running')AC.resume().catch(()=>{});re
  musicGain=AC.createGain();musicGain.gain.value=0;musicGain.connect(AC.destination);setSound();}catch(e){AC=null;}}
 function setSound(){if(!AC)return;const s=Progress.data.sound;sfxGain.gain.value=s>0?.5:0;Music.sync();}
 /* música del autor (Suno). Cada momento del juego tiene su pista; al añadir canciones basta con cambiar las rutas. */
+/* duración de cada canción (s): se elige una que dure toda la etapa */
+const TRACK_LEN={'musica/cancion1.mp3':94,'musica/cancion2.mp3':35,'musica/cancion3.mp3':75,'musica/cancion4.mp3':44,'musica/cancion5.mp3':167,'musica/cancion6.mp3':181,'musica/cancion7.mp3':148,'musica/cancion8.mp3':154};
+function trackForStage(si){const est=LV.L/(LV.speed*1.08)+14;const all=Object.keys(TRACK_LEN);let ok=all.filter(f=>TRACK_LEN[f]>=est);if(!ok.length)ok=[all.sort((a,b)=>TRACK_LEN[b]-TRACK_LEN[a])[0]];return ok[si%ok.length];}
 const Music={el:null,els:{},cur:null,want:'menu',vol:.6,
  tracks:{menu:'musica/cancion2.mp3',lv0:'musica/cancion1.mp3',lv1:'musica/cancion5.mp3',lv2:'musica/cancion2.mp3',lv3:'musica/cancion6.mp3',lv4:'musica/cancion3.mp3',lv5:'musica/cancion7.mp3',lv6:'musica/cancion4.mp3',lv7:'musica/cancion8.mp3'},
  /* todas las canciones se precargan al primer toque para que empiecen sin espera */
  get(src){if(!this.els[src]){const e=new Audio();e.loop=true;e.preload='auto';e.src=src;try{e.load();}catch(_){}this.els[src]=e;}return this.els[src];},
- preload(){const n=Object.keys(this.tracks).length-1,ks=[this.want,this.want.startsWith('lv')?'lv'+((+this.want.slice(2)+1)%n):'lv0'];for(const k of ks)if(this.tracks[k])this.get(this.tracks[k]);}, /* la canción actual y la de la siguiente etapa */
+ preload(){const ks=[this.want];if(this.want==='stage'&&LV)try{this.get(trackForStage(curS+1));}catch(e){}for(const k of ks)if(this.tracks[k])this.get(this.tracks[k]);}, /* la canción actual y la de la siguiente etapa */
  set(n){this.want=n;this.sync();},
  sync(){if(!AC)return;this.preload();const src=this.tracks[this.want],e=this.get(src);
   if(this.cur!==src){if(this.el){this.el.pause();}this.cur=src;this.el=e;try{e.currentTime=0;}catch(_){}}
@@ -893,7 +897,7 @@ function startLevel(ci,si,fromCp){
  $('#hL').textContent='Etapa '+(si+1)+' · '+LV.b;state='intro';T=0;introT=0;
  $('#iA').textContent=LV.camino.toUpperCase();$('#iB').textContent=LV.a+' → '+LV.b;$('#iC').textContent='Etapa '+(si+1)+' de '+LV.n+' · '+LV.km+' km · '+LV.lugar;$('#iD').textContent='';
  show('intro');show('hud');show('ctl');show('turboWrap');requestAnimationFrame(joyHome);hide('title');hide('menu');hide('win');hide('lose');hide('pause');updHUD();
- fpsAcc=[];Music.set('lv'+(si%8));}
+ fpsAcc=[];Music.tracks.stage=trackForStage(si);Music.set('stage');}
 let tips={},introT=0;
 function genObstacles(){obstacles=[];shells=[];const r=rng(LV.seed+1337),L=world.L,types=LV.obs;let z=-48;const diff=LV.diff;
  const free=z=>world.cps.some(c=>Math.abs(-c-z)<8)||(LV.stairs&&z<world.stairZ+12&&z>world.stairZ-world.stairLen-10)||(LV.bridge&&z<-world.bridgeA+4&&z>-world.bridgeB-4);
@@ -1047,8 +1051,9 @@ function celebrate(){state='video';$('#warn').style.opacity=0;
  $('#vidTxt').textContent=LV.lm==='obradoiro'?'¡Bienvenido a Santiago!':'¡Etapa '+(curS+1)+' completada!';
  show('vid');if(Music.el)Music.el.pause();vidEl.src='video/celebracion.mp4?v=2';vidEl.currentTime=0;vidEl.muted=Progress.data.sound===0;
  const fin=()=>{if(state!=='video')return;vidEl.pause();vidEl.removeAttribute('src');try{vidEl.load();}catch(_){}hide('vid');winPanel();Music.sync();};vidDone=fin;
- const pr=vidEl.play();if(pr&&pr.catch)pr.catch(()=>{vidEl.muted=true;vidEl.play().catch(()=>fin());});}
+ hide('vidSnd');const pr=vidEl.play();if(pr&&pr.catch)pr.catch(()=>{vidEl.muted=true;if(Progress.data.sound!==0)show('vidSnd');vidEl.play().catch(()=>fin());});}
 vidEl.addEventListener('ended',()=>vidDone&&vidDone());vidEl.addEventListener('error',()=>vidDone&&vidDone());
+$('#vidSnd').addEventListener('pointerdown',e=>{e.preventDefault();vidEl.muted=false;vidEl.volume=1;const q=vidEl.play();if(q&&q.catch)q.catch(()=>{});hide('vidSnd');});
 $('#vidSkip').addEventListener('pointerdown',e=>{e.preventDefault();vidDone&&vidDone();});
 /* se guarda en cuanto se cruza la meta: si el móvil reinicia el juego durante el vídeo, la etapa ya cuenta */
 let winRec=null;
@@ -1173,7 +1178,6 @@ $('#sOpts').onclick=e=>{const s=e.target.dataset.s;if(s===undefined)return;Progr
 $('#optClose').onclick=()=>hide('opts');
 let rArm=0;$('#resetBtn').onclick=()=>{const b=$('#resetBtn');if(Date.now()-rArm>3000){rArm=Date.now();b.textContent='Pulsa otra vez para confirmar';setTimeout(()=>b.textContent='Borrar progreso guardado',3000);return;}Progress.reset();Progress.save();selCam=0;selStage=0;applyQuality();setSound();[...$('#mascs').children].forEach((c,k)=>c.classList.toggle('sel',k===0));renderLevels();syncOpts();if(state==='menu')previewLevel(selCam,selStage);b.textContent='Progreso borrado';};
 
-/* dentro de la app: avisa del estado para mostrar «Volver a la app» solo fuera de la partida */
 if(window.parent!==window){let ls='';setInterval(()=>{if(state!==ls){ls=state;try{window.parent.postMessage({xlGame:state},'*');}catch(e){}}},300);}
 /* ---------- bucle ---------- */
 addEventListener('blur',()=>{if(state==='play')togglePause();});

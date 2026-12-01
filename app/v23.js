@@ -29,3 +29,29 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
  ".top>*:not(.brand){flex:none}"+
  "@media (max-width:400px){.top{gap:7px!important;padding-left:10px!important;padding-right:10px!important}#gameBtn{width:36px!important;height:36px!important;font-size:18px!important;line-height:36px!important;margin-right:4px!important}}";
  document.head.appendChild(s)})();
+/* Modo a pie / en bici: dos botones en la cabecera; el activo, en verde */
+function modeSw(){var b=document.getElementById("bikeT");if(!b||typeof isBike!=="function")return;
+ var w=document.getElementById("modeSw");
+ if(!w){b.insertAdjacentHTML("beforebegin",'<div id="modeSw" role="group"><button type="button" data-m="walk"></button><button type="button" data-m="bike"></button></div>');w=document.getElementById("modeSw");
+  w.querySelector('[data-m="walk"]').onclick=function(){if(isBike())setBike(false);modeSw()};
+  w.querySelector('[data-m="bike"]').onclick=function(){if(!isBike())setBike(true);modeSw()}}
+ b.style.display="none";var on=isBike(),wk=w.querySelector('[data-m="walk"]'),bk=w.querySelector('[data-m="bike"]');
+ if(!wk.innerHTML)wk.innerHTML=typeof WK_SVG!=="undefined"?WK_SVG:"🚶";if(!bk.innerHTML)bk.innerHTML=typeof BK_SVG!=="undefined"?BK_SVG:"🚲";
+ var lw=jgT2("bk_walk","A pie"),lb=jgT2("bk_bike","En bici");wk.setAttribute("aria-label",lw);wk.title=lw;bk.setAttribute("aria-label",lb);bk.title=lb;
+ wk.classList.toggle("on",!on);bk.classList.toggle("on",on);wk.setAttribute("aria-pressed",String(!on));bk.setAttribute("aria-pressed",String(on))}
+function jgT2(k,d){try{var v=t(k);return v&&v!==k?v:d}catch(e){return d}}
+if(typeof bikeHdr==="function"){var _bikeHdr23=bikeHdr;bikeHdr=function(){var r=_bikeHdr23.apply(this,arguments);modeSw();return r}}
+setTimeout(modeSw,0);setTimeout(modeSw,1500);
+(function(){var s=document.createElement("style");s.textContent=
+ "#modeSw{display:flex;flex:none;gap:2px;padding:2px;border-radius:999px;background:rgba(244,238,225,.08);border:1px solid rgba(232,211,162,.34);margin-right:4px}"+
+ "#modeSw button{width:34px;height:34px;border-radius:50%;border:0;background:transparent;color:#D9D2C3;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}"+
+ "#modeSw button svg{width:20px;height:20px}"+
+ "#modeSw button.on{background:#1E7E58;color:#fff;box-shadow:0 0 0 2px #2FBF71 inset}"+
+ "@media (max-width:400px){#modeSw button{width:30px;height:30px}#modeSw button svg{width:18px;height:18px}}";
+ document.head.appendChild(s)})();
+(function(){var s=document.createElement("style");s.textContent=
+ "#modeSw svg{border:0!important;padding:0!important;background:none!important;box-shadow:none!important;border-radius:0!important}"+
+ "#modeSw button{border:0!important;outline:0}"+
+ "@media (max-width:460px){.top .brand b{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.05!important;font-size:clamp(12px,3.6vw,16px)!important;letter-spacing:.08em!important;word-spacing:100vw}"+
+ ".top .brand{overflow:visible!important}#modeSw{margin-right:0}}";
+ document.head.appendChild(s)})();
