@@ -462,11 +462,21 @@ function buildDog(cfg){const mk=f=>{const g=new Geo();f(g);return upload(g);};co
   g.add(P_SPH(12),[-.11,.06,-.27],[0,0,.4],[.075,.09,.1],K,0);
   g.add(P_SPH(10),[.15,.03,.08],[0,0,-.3],[.06,.08,.09],K,0);
   for(const [x,y,z] of [[-.12,.12,.05],[.1,.15,-.02],[-.06,.17,-.2],[.16,.08,-.18],[-.17,.02,.12]])g.add(P_SPH(8),[x,y,z],[0,0,0],[.022,.018,.022],K,0); /* motitas */
-  /* arnés amarillo con la concha */
-  g.add(P_TORUS(.222,.026,Math.PI*2),[0,.0,.09],[0,0,0],[1,1,1],C.yellow,7);
-  g.add(P_TORUS(.205,.026,Math.PI*2),[0,.04,.25],[-.35,0,0],[1,1,1],C.yellow,7);
-  g.add(P_BOX(),[0,.215,.17],[-.08,0,0],[.07,.022,.2],C.yellow,7);
-  g.add(P_SHELL(),[0,.245,.17],[-1.45,0,0],[.09,.09,.06],hx('#f4ead0'),1);});
+  /* manchas marrones (Whitey es blanco con manchas negras y marrones) */
+  const BR=[.46,.29,.15];
+  g.add(P_SPH(12),[-.05,.115,-.215],[0,.2,0],[.09,.06,.08],BR,0);
+  g.add(P_SPH(10),[-.14,.03,-.31],[0,0,.4],[.05,.06,.06],BR,0);
+  g.add(P_SPH(8),[.17,.0,.12],[0,0,-.3],[.035,.05,.05],BR,0);
+  /* equipo de peregrino: arnés y pañuelo azules, vieira amarilla y mochila marrón */
+  const AZ=hx('#1f5fa8'),AM=hx('#f2c230'),MO=[.43,.27,.13],MO2=[.33,.2,.09];
+  g.add(P_TORUS(.222,.026,Math.PI*2),[0,.0,.09],[0,0,0],[1,1,1],AZ,7);
+  g.add(P_TORUS(.205,.026,Math.PI*2),[0,.04,.25],[-.35,0,0],[1,1,1],AZ,7);
+  g.add(P_SPH(12),[0,-.05,.355],[.35,0,0],[.2,.15,.04],AZ,7);        /* pañuelo */
+  g.add(P_SHELL(),[0,-.04,.4],[.2,0,0],[.09,.09,.06],AM,1);       /* vieira amarilla */
+  g.add(P_BOX(),[0,.25,-.06],[0,0,0],[.27,.13,.26],MO,0);            /* mochila */
+  for(const sd of [-1,1])g.add(P_BOX(),[sd*.215,.2,-.06],[0,0,sd*.2],[.05,.1,.17],MO2,0); /* bolsillos laterales */
+  g.add(P_BOX(),[0,.32,.02],[-.18,0,0],[.27,.02,.14],MO2,0);          /* solapa */
+  g.add(P_SHELL(),[0,.255,.07],[0,0,0],[.08,.08,.05],AM,1);});
  const head=mk(g=>{
   g.add(P_SPH(20),[0,.07,.0],[0,0,0],[.185,.16,.16],Wt,0);          /* cráneo ancho */
   for(const s of [-1,1])g.add(P_SPH(14),[s*.095,.0,.07],[0,0,0],[.1,.095,.1],Wt,0); /* mofletes */
