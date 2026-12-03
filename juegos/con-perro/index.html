@@ -449,7 +449,7 @@ function buildMascot(cfg){if(cfg.dog)return buildDog(cfg);
 /* =========================================================
    WHITEY · Staffordshire Bull Terrier blanco con manchas negras (modo perro)
    ========================================================= */
-const DOGC={w:[.95,.94,.9],wS:[.86,.84,.8],k:[.07,.07,.08],nose:[.05,.04,.05],pink:hx('#d9707a'),eye:[.12,.07,.04]};
+const DOGC={w:[.95,.94,.9],wS:[.86,.84,.8],k:[.07,.07,.08],nose:[.05,.04,.05],pink:hx('#d9707a'),eye:[.36,.2,.09]};
 function buildDog(cfg){const mk=f=>{const g=new Geo();f(g);return upload(g);};const Wt=DOGC.w,K=DOGC.k;
  const body=mk(g=>{
   g.add(P_SPH(20),[0,0,.17],[0,0,0],[.225,.22,.25],Wt,0);           /* pecho ancho */
@@ -461,6 +461,7 @@ function buildDog(cfg){const mk=f=>{const g=new Geo();f(g);return upload(g);};co
   g.add(P_SPH(14),[.035,.13,-.13],[0,.3,0],[.13,.075,.15],K,0);
   g.add(P_SPH(12),[-.11,.06,-.27],[0,0,.4],[.075,.09,.1],K,0);
   g.add(P_SPH(10),[.15,.03,.08],[0,0,-.3],[.06,.08,.09],K,0);
+  for(const [x,y,z] of [[-.12,.12,.05],[.1,.15,-.02],[-.06,.17,-.2],[.16,.08,-.18],[-.17,.02,.12]])g.add(P_SPH(8),[x,y,z],[0,0,0],[.022,.018,.022],K,0); /* motitas */
   /* arnés amarillo con la concha */
   g.add(P_TORUS(.222,.026,Math.PI*2),[0,.0,.09],[0,0,0],[1,1,1],C.yellow,7);
   g.add(P_TORUS(.205,.026,Math.PI*2),[0,.04,.25],[-.35,0,0],[1,1,1],C.yellow,7);
@@ -473,11 +474,16 @@ function buildDog(cfg){const mk=f=>{const g=new Geo();f(g);return upload(g);};co
   g.add(P_SPH(12),[0,-.075,.12],[0,0,0],[.09,.045,.08],DOGC.wS,0);  /* mandíbula */
   g.add(P_SPH(12),[0,.022,.25],[0,0,0],[.048,.034,.032],DOGC.nose,7);/* trufa */
   g.add(P_SPH(10),[0,-.06,.2],[0,0,0],[.04,.014,.05],DOGC.pink,7);  /* lengua */
-  g.add(P_SPH(14),[.085,.11,.07],[0,0,0],[.085,.07,.07],K,0);       /* parche en el ojo */
-  for(const s of [-1,1]){g.add(P_SPH(12),[s*.075,.1,.13],[0,0,0],[.032,.034,.02],DOGC.eye,7);
-   g.add(P_SPH(6),[s*.075+.01,.112,.148],[0,0,0],[.009,.009,.006],[1,1,1],9);
-   g.add(P_SPH(10),[s*.14,.17,-.03],[.2,0,s*.55],[.07,.022,.055],s>0?K:DOGC.wS,0);   /* orejas «rosa», pequeñas y dobladas */
-   g.add(P_SPH(8),[s*.19,.135,.0],[.3,0,s*1.25],[.045,.018,.04],s>0?K:DOGC.wS,0);}});
+  /* antifaz negro simétrico como el de Whitey: los dos ojos y las dos orejas en negro, lista blanca en la frente y hocico blanco */
+  for(const s of [-1,1]){g.add(P_SPH(16),[s*.085,.09,.045],[0,0,s*.2],[.11,.098,.112],K,0);
+   g.add(P_SPH(12),[s*.095,.14,-.03],[0,0,0],[.095,.07,.105],K,0);}
+  g.add(P_SPH(16),[0,.15,.0],[0,0,0],[.168,.085,.15],K,0);          /* coronilla negra */
+  g.add(P_SPH(12),[0,.12,.085],[-.3,0,0],[.022,.1,.078],Wt,0);      /* lista blanca de la frente */
+  g.add(P_SPH(10),[0,.2,.0],[0,0,0],[.024,.04,.11],Wt,0);
+  for(const s of [-1,1]){g.add(P_SPH(12),[s*.072,.1,.142],[0,0,0],[.03,.032,.02],DOGC.eye,7);
+   g.add(P_SPH(6),[s*.072+.01,.112,.158],[0,0,0],[.009,.009,.006],[1,1,1],9);
+   g.add(P_SPH(10),[s*.14,.17,-.03],[.2,0,s*.55],[.07,.022,.055],K,0);   /* orejas «rosa», pequeñas y dobladas, negras */
+   g.add(P_SPH(8),[s*.19,.135,.0],[.3,0,s*1.25],[.045,.018,.04],K,0);}});
  const legF=mk(g=>{g.add(P_SPH(12),[0,-.04,0],[0,0,0],[.085,.12,.09],Wt,0);g.add(P_CYL(.058,.05,10),[0,-.22,0],[0,0,0],[1,.36,1],Wt,0);
   g.add(P_SPH(10),[0,-.41,.035],[0,0,0],[.055,.035,.07],Wt,0);});
  const legH=mk(g=>{g.add(P_SPH(12),[0,-.04,-.01],[0,0,0],[.09,.13,.11],Wt,0);g.add(P_CYL(.06,.046,10),[0,-.22,-.03],[.15,0,0],[1,.34,1],Wt,0);
