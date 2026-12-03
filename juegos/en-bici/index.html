@@ -1166,7 +1166,7 @@ function setScene(){const s=skyNow();
  gl.uniform1f(P.u.uFogD,Math.max(s.fog,1.55/farDist()));gl.uniform1f(P.u.uT,T);}
 /* recorrido distinto en cada etapa: curvas y cuestas (solo visual, el juego sigue recto) */
 function bendNow(){if(!LV||!LV.curv||!player||state==='menu'||!world)return[0,0,0,0];const z=-player.z,rem=world.L-z,k=clamp(rem/140,0,1)*clamp(z/40+.25,0,1);
- const bx=LV.curv*(Math.sin(z*LV.cf+LV.cp)*.72+Math.sin(z*LV.cf*LV.cf2+1.7)*.28)*k,by=LV.hill*Math.sin(z*LV.hf+LV.hp)*k;return[bx,by,camPos[2],0];}
+ const bx=LV.curv*(Math.sin(z*LV.cf+LV.cp)*.72+Math.sin(z*LV.cf*LV.cf2+1.7)*.28)*k,by=0;/* sin cuestas: deformaban el mar y los ríos (el agua «inundaba» el suelo) */return[bx,by,camPos[2],0];}
 function render(){const s=skyNow();const W=canvas.width,H=canvas.height,asp=W/H;
  const p=player;let eye,tgt;
  if(state==='menu'){const a=T*.25;eye=[Math.sin(a)*4.2,1.9,p.z-Math.cos(a)*4.2-.1];tgt=[0,1.0,p.z];

@@ -1143,7 +1143,7 @@ function update(dt){T+=dt;
    if(-p.z>=L){state='finish';recordWin();$('#warn').style.opacity=0;SFX.win();toast('¡Has llegado a '+LV.sitio+'!');hide('ctl');}
   }
   if(state==='finish'){p.finT=(p.finT||0)+dt;if(p.speed<.5&&!p.won){p.won=true;p.danceT=0;}
-   if(p.won){p.danceT+=dt;if(p.danceT>(LV.lm==='obradoiro'?9:4.6)&&!p.panel){p.panel=true;celebrate();}}}
+   if(p.won){p.danceT+=dt;if(p.danceT>(LV.lm==='obradoiro'?11:7.5)&&!p.panel){p.panel=true;celebrate();}}}
   for(const o of obstacles)if(o.fly){o.fly+=dt;}
   if(p.turbo>0&&Math.random()<.6)parts.push({p:[p.x+(Math.random()-.5)*.6,p.y+.4,p.z+.5],v:[0,1,2],l:.4,c:[1,.6,.1,1],s:.06});
   // animación
@@ -1171,7 +1171,7 @@ const CELEB_AUDIO='';/* audio del vídeo de celebración: vacío hasta la músic
 function loadVidAudio(){if(vidBuf||vidLoad||!AC||!CELEB_AUDIO)return;vidLoad=fetch(CELEB_AUDIO).then(r=>r.arrayBuffer()).then(b=>new Promise((ok,ko)=>AC.decodeAudioData(b,ok,ko))).then(b=>{vidBuf=b;}).catch(()=>{vidLoad=null;});}
 function vidAudio(on){if(vidSrc){try{vidSrc.stop();}catch(e){}vidSrc=null;}if(on)for(const k in Music.els)Music.els[k].pause();if(!on||!vidWA||!vidBuf||!AC||Progress.data.sound===0||state!=='video')return;if(AC.state!=='running')AC.resume().catch(()=>{});const s=AC.createBufferSource();s.buffer=vidBuf;s.connect(AC.destination);s.start(0,Math.min(vidEl.currentTime||0,vidBuf.duration-.05));vidSrc=s;}
 vidEl.addEventListener('playing',()=>{vidShow();vidAudio(true);});['pause','waiting','ended'].forEach(ev=>vidEl.addEventListener(ev,()=>vidAudio(false)));
-function celebrate(){state='video';$('#warn').style.opacity=0;
+function celebrate(){state='video';$('#warn').style.opacity=0;vidDone=null;winPanel();Music.sync();return;$('#warn').style.opacity=0;
  $('#vidTxt').textContent=LV.lm==='obradoiro'?'¡Bienvenido a Santiago!':'¡Etapa '+(curS+1)+' completada!';
  vidShown=false;$('#vid').classList.add('pre');show('vid');vidTO=setTimeout(vidShow,2500);if(Music.el)Music.el.pause();vidPre();try{vidEl.currentTime=0;}catch(_){}vidWA=!!(vidBuf&&AC);vidEl.muted=vidWA||Progress.data.sound===0;
  const fin=()=>{if(state!=='video')return;vidAudio(false);vidEl.pause();clearTimeout(vidTO);hide('vid');winPanel();Music.sync();};vidDone=fin;
@@ -1206,7 +1206,7 @@ function setScene(){const s=skyNow();
  gl.uniform1f(P.u.uFogD,Math.max(s.fog,1.55/farDist()));gl.uniform1f(P.u.uT,T);}
 /* recorrido distinto en cada etapa: curvas y cuestas (solo visual, el juego sigue recto) */
 function bendNow(){if(!LV||!LV.curv||!player||state==='menu'||!world)return[0,0,0,0];const z=-player.z,rem=world.L-z,k=clamp(rem/140,0,1)*clamp(z/40+.25,0,1);
- const bx=LV.curv*(Math.sin(z*LV.cf+LV.cp)*.72+Math.sin(z*LV.cf*LV.cf2+1.7)*.28)*k,by=LV.hill*Math.sin(z*LV.hf+LV.hp)*k;return[bx,by,camPos[2],0];}
+ const bx=LV.curv*(Math.sin(z*LV.cf+LV.cp)*.72+Math.sin(z*LV.cf*LV.cf2+1.7)*.28)*k,by=0;/* sin cuestas: deformaban el mar y los ríos (el agua «inundaba» el suelo) */return[bx,by,camPos[2],0];}
 function render(){const s=skyNow();const W=canvas.width,H=canvas.height,asp=W/H;
  const p=player;let eye,tgt;
  if(state==='menu'){const a=T*.25;eye=[Math.sin(a)*4.2,1.9,p.z-Math.cos(a)*4.2-.1];tgt=[0,1.0,p.z];
