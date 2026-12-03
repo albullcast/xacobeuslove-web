@@ -64,7 +64,7 @@ setTimeout(modeSw,0);setTimeout(modeSw,1500);
  document.head.appendChild(s)})();
 /* Modo privado hasta el lanzamiento: solo entran cuentas que ya existen (contraseña o enlace por correo).
    No se pueden crear cuentas nuevas, salvo desde el navegador del propietario. Para abrir el registro: XL_PRIVADO=false */
-var XL_PRIVADO=true;
+var XL_PRIVADO=false;
 function xlOwner(){try{var h=document.getElementById("xlGate");return !!localStorage.getItem("xl_owner_v1")}catch(e){return false}}
 if(typeof loginScreen==="function"){var _loginScreen23=loginScreen;loginScreen=function(){var r=_loginScreen23.apply(this,arguments);
  if(XL_PRIVADO&&!xlOwner()){var up=document.getElementById("lUp");if(up){var br=up.previousElementSibling;up.remove();if(br&&br.tagName==="BR"){var b2=br.previousElementSibling;br.remove();if(b2&&b2.tagName==="BR")b2.remove();}}
