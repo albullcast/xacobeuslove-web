@@ -755,7 +755,7 @@ function cathedral(g,zz,y,col,gothic){g.box(0,y+9,zz-8,16,18,28,col,2);for(const
  g.add(P_TORUS(2.2,.35,Math.PI),[0,y+4.2,zz+7.6],[0,0,0],[1,1,1],col,2);g.box(0,y+2.2,zz+7.6,4,4.4,.2,hx('#4a2d1a'),1);
  if(gothic)g.add(P_CYL(0,1,8,false),[0,y+26,zz-8],[0,0,0],[1.2,8,1.2],col,2);}
 function landmark(){const g=new Geo(),r=rng(LV.seed^0x5bd1e995),z=-(world.L+42),L=LV;const y0=groundY(z);
- const plaza=(w=40,d=60,mat=[C.granite,3])=>g.add(P_BOX(),[0,y0-.06,z+10],[0,0,0],[w,.12,d],mat[0],mat[1]);
+ const plaza=(w=40,d=60,mat=[C.granite,3])=>g.add(P_BOX(),[0,y0-.025,z+10],[0,0,0],[w,.12,d],mat[0],mat[1]);
  const [wc,rc]=HOUSE_STYLES[L.hs]||HOUSE_STYLES.granite;
  switch(L.lm){
  case 'cebreiro':{plaza(30,50,[C.granite,3]);g.add(P_BOX(),[0,3,z-6],[0,0,0],[8,6,16],C.granite,2);for(const a of [-1,1])g.add(P_BOX(),[a*2.3,6.9,z-6],[0,0,-a*.62],[5.2,.25,16.6],C.slate,12);
@@ -783,7 +783,7 @@ function landmark(){const g=new Geo(),r=rng(LV.seed^0x5bd1e995),z=-(world.L+42),
   g.add(P_CYL(1,1,8),[0,ty+29.6,tz],[0,0,0],[.9,1.4,.9],hx('#fff3c0'),9);
   for(let i=0;i<7;i++)g.add(P_BOX(),[0,ty+3+i*2.6,tz+5.05],[0,0,(i%2?.3:-.3)],[10.2,.35,.12],hx('#a99d84'),2);
   for(let i=0;i<5;i++)for(const s of [-1,1])g.box(s*2.5,ty+6+i*3.8,tz+5.05,.7,1.2,.1,C.dark,0);break;}
- case 'puente':{g.add(P_BOX(),[0,-.06,z-5],[0,0,0],[90,.12,34],L.gcol,4);
+ case 'puente':{g.add(P_BOX(),[0,-.025,z-5],[0,0,0],[90,.12,34],L.gcol,4);
   for(let i=0;i<8;i++)house(g,(i%2?1:-1)*(7+r()*14),z-4-Math.floor(i/2)*8,6,7,5+r()*3,r,{door:true,col:jit(wc,r,.05),roof:rc});church(g,0,z-24,0,L.hs,r,1.2);break;}
  case 'castillo':{plaza(60,50,[L.gcol,4]);castle(g,z-10,0,L.biome==='andalucia'?hx('#c08050'):hx('#9a8c74'));
   g.add(P_TORUS(2.6,.12,Math.PI*2),[0,1,z+6],[Math.PI/2,0,0],[1,1,1],C.water,5);break;}
@@ -826,7 +826,7 @@ function landmark(){const g=new Geo(),r=rng(LV.seed^0x5bd1e995),z=-(world.L+42),
  case 'playa':{g.add(P_BOX(),[0,-.3,z-2],[0,0,0],[90,.1,30],C.sand,8);g.add(P_BOX(),[0,-.6,z-60],[0,0,0],[300,.1,70],C.sea,5);
   g.add(P_ROCK(5),[6,0,z-45],[0,0,0],[9,6,8],hx('#6f7a52'),2);for(let x=-40;x<=40;x+=2)g.box(x,.6,z+12.5,.08,1.2,.08,C.white,0);g.box(0,1.15,z+12.5,82,.1,.1,C.white,0);
   for(let i=0;i<10;i++)house(g,(i%2?1:-1)*(10+Math.floor(i/2)*9),z+24,8,9,10+r()*6,r,{col:jit(C.white,r,.04),roof:rc,galeria:true});break;}
- case 'puerto':{g.add(P_BOX(),[0,-.06,z+8],[0,0,0],[60,.12,24],C.granite,3);g.add(P_BOX(),[0,-.8,z-24],[0,0,0],[200,.1,40],C.sea,5);
+ case 'puerto':{g.add(P_BOX(),[0,-.025,z+8],[0,0,0],[60,.12,24],C.granite,3);g.add(P_BOX(),[0,-.8,z-24],[0,0,0],[200,.1,40],C.sea,5);
   const cols=['#d24a3a','#3a7ad2','#f0c23a','#3aa36b','#ffffff'];for(let i=0;i<7;i++){const x=-18+i*6+(r()-.5)*2,zz=z-12-r()*10;g.add(P_SPH(10),[x,-.5,zz],[0,r()*.5,0],[1.1,.6,2.8],hx(cols[i%5]),7);g.box(x,.4,zz,.1,2.4,.1,C.woodD,1);}
   for(let i=0;i<10;i++)house(g,-24+i*5.4,z+14,5,8,6+r()*5,r,{col:hx(cols[Math.floor(r()*5)]),roof:rc,door:true});
   g.add(P_CYL(1,1,10),[22,4,z-14],[0,0,0],[1.4,8,1.4],C.white,0);g.add(P_CYL(1,1,10),[22,8.6,z-14],[0,0,0],[1.2,1.2,1.2],C.red,7);break;}
@@ -842,16 +842,16 @@ function landmark(){const g=new Geo(),r=rng(LV.seed^0x5bd1e995),z=-(world.L+42),
   g.add(P_SPH(16),[0,18,z-14],[0,0,0],[6,7,6],hx('#3f8a5a'),7);break;}
  case 'medulas':{plaza(60,50,[L.gcol,4]);const mc=hx('#c56b34');for(let i=0;i<12;i++){const x=(r()-.5)*70,s=4+r()*6;if(Math.abs(x)<8)continue;g.add(P_ROCK(Math.floor(r()*6)),[x,s*1.3,z-10-r()*30],[0,r()*6,0],[s*.8,s*2.4,s*.8],jit(mc,r,.1),2);}
   g.add(P_ROCK(3),[0,14,z-46],[0,0,0],[14,16,8],mc,2);for(let i=0;i<14;i++)tree(g,(r()-.5)*60,z-4-r()*30,1.1,'chestnut',r);break;}
- case 'belem':{g.add(P_BOX(),[0,-.06,z+8],[0,0,0],[70,.12,24],hx('#d8ccb0'),3);g.add(P_BOX(),[0,-.8,z-30],[0,0,0],[300,.1,50],C.sea,5);const bc=hx('#e6dcc4');
+ case 'belem':{g.add(P_BOX(),[0,-.025,z+8],[0,0,0],[70,.12,24],hx('#d8ccb0'),3);g.add(P_BOX(),[0,-.8,z-30],[0,0,0],[300,.1,50],C.sea,5);const bc=hx('#e6dcc4');
   g.box(0,2,z-14,14,4,12,bc,2);g.box(0,10,z-18,7,16,7,bc,2);for(const sx of [-1,1])for(const sz of [-1,1])g.add(P_CYL(1,1,8),[sx*3.6,19,z-18+sz*3.6],[0,0,0],[.6,2,.6],bc,2),g.add(P_SPH(8),[sx*3.6,20.4,z-18+sz*3.6],[0,0,0],[.65,.8,.65],bc,2);
   for(let i=0;i<6;i++)g.box(-4.5+i*1.8,5,z-7.9,.8,1.2,.2,bc,2);break;}
  case 'cruz':{plaza(40,40,[L.gcol,4]);g.add(P_ROCK(4),[0,1.5,z-8],[0,0,0],[6,3,6],hx('#9a9488'),2);g.add(P_CYL(.25,.3,10),[0,9,z-8],[0,0,0],[1,14,1],C.woodD,1);
   g.box(0,16.4,z-8,.3,1.6,.15,hx('#3a3a3a'),7);g.box(0,16.6,z-8,1.2,.3,.15,hx('#3a3a3a'),7);for(let i=0;i<20;i++)rock(g,(r()-.5)*8,z-8+(r()-.5)*8,.4,r,hx('#a8a294'),1);
   for(let i=0;i<10;i++)tree(g,(r()-.5)*50,z-14-r()*20,1,'pine',r);break;}
- case 'embalse':{g.add(P_BOX(),[0,-.06,z+8],[0,0,0],[60,.12,30],L.gcol,4);for(const s of [-1,1])g.add(P_SPH(16),[s*42,0,z-20],[0,0,0],[34,26,40],jit(L.gcol,r,.1),4);
+ case 'embalse':{g.add(P_BOX(),[0,-.025,z+8],[0,0,0],[60,.12,30],L.gcol,4);for(const s of [-1,1])g.add(P_SPH(16),[s*42,0,z-20],[0,0,0],[34,26,40],jit(L.gcol,r,.1),4);
   g.add(P_CYL(1,1,30,false),[0,11,z-26],[0,0,0],[30,22,6],hx('#b9b6ad'),2);g.box(0,22.3,z-26,48,.6,3,hx('#a9a69d'),2);g.add(P_BOX(),[0,21.6,z-46],[0,0,0],[90,.1,36],C.water,5);
   for(let i=0;i<5;i++)g.box(-12+i*6,6,z-20.2,1.2,12,.4,hx('#9a978e'),2);church(g,-14,z+2,0,L.hs,r,.8);break;}
- case 'plaza':{const pc=jit(wc,r,.04),um=L.lugar.includes('Paraguas');g.add(P_BOX(),[0,y0-.06,z+4],[0,0,0],[44,.12,44],C.granite,3);
+ case 'plaza':{const pc=jit(wc,r,.04),um=L.lugar.includes('Paraguas');g.add(P_BOX(),[0,y0-.025,z+4],[0,0,0],[44,.12,44],C.granite,3);
   for(const s of [-1,1]){for(let i=0;i<4;i++)house(g,s*16,z+14-i*8.2,8,8,8+r()*2,r,{arcade:true,col:pc,roof:rc,y:y0});}
   for(let i=0;i<5;i++)house(g,-16+i*8,z-20,8,8,9,r,{col:pc,roof:rc,y:y0,door:true});g.add(P_CYL(1,1.2,16),[0,y0+.4,z],[0,0,0],[2,.8,2],C.granite,2);g.add(P_CYL(.2,.3,10),[0,y0+1.4,z],[0,0,0],[1,1.6,1],C.granite,2);
   if(um){const uc=['#e63946','#f4a261','#2a9d8f','#e9c46a','#457b9d','#ff70a6'];for(let i=0;i<60;i++)g.add(P_CYL(0,1,10,false),[(r()-.5)*18,y0+7+r()*1.5,z+18-r()*36],[0,0,0],[1.1,.4,1.1],hx(uc[i%6]),7);}
@@ -1179,7 +1179,7 @@ function render(){const s=skyNow();const W=canvas.width,H=canvas.height,asp=W/H;
  else{const gy=groundY(p.z),fwd=Math.min(p.speed,16)*.06;eye=[p.x*.55,gy+3.1+p.y*.25-gy*.25,p.z+6.8+fwd];tgt=[p.x*.8,gy+1.2+(p.y-gy)*.4,p.z-6];}
  if(camShake>0){eye=add3(eye,[(Math.random()-.5)*camShake*.6,(Math.random()-.5)*camShake*.6,0]);}
  camPos=state==='play'||state==='dying'?eye.map((v,i)=>lerp(camPos[i],v,.25)):eye;camTgt=tgt;
- const fov=(asp<1?66:52)*Math.PI/180;const PR=persp(fov,asp,.1,farDist()*1.6+80),V=lookAt(camPos,camTgt,[0,1,0]),VP=mul(PR,V);
+ const fov=(asp<1?66:52)*Math.PI/180;const PR=persp(fov,asp,.3,farDist()*1.6+80),V=lookAt(camPos,camTgt,[0,1,0]),VP=mul(PR,V);
  // cielo
  gl.disable(gl.DEPTH_TEST);gl.useProgram(PS.p);gl.uniform3fv(PS.u.uTop,s.top);gl.uniform3fv(PS.u.uHor,s.hor);gl.uniform3fv(PS.u.uSunC,s.sunC);gl.uniform1f(PS.u.uAsp,asp);
  const sp=[camPos[0]+s.sun[0]*500,camPos[1]+s.sun[1]*500,camPos[2]+s.sun[2]*500,1];const cl=[0,0,0,0];for(let i=0;i<4;i++)for(let k=0;k<4;k++)cl[i]+=VP[k*4+i]*sp[k];
