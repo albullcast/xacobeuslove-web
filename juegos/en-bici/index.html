@@ -920,16 +920,17 @@ function audioInit(){if(AC){if(AC.state!=='running')AC.resume().catch(()=>{});re
 function setSound(){if(!AC)return;const s=Progress.data.sound;sfxGain.gain.value=s>0?.5:0;Music.sync();}
 /* música del autor (Suno). Cada momento del juego tiene su pista; al añadir canciones basta con cambiar las rutas. */
 /* duración de cada canción (s): se elige una que dure toda la etapa */
-const TRACK_LEN={'musica/cancion1.mp3':94,'musica/cancion2.mp3':35,'musica/cancion3.mp3':75,'musica/cancion4.mp3':44,'musica/cancion5.mp3':167,'musica/cancion6.mp3':181,'musica/cancion7.mp3':148,'musica/cancion8.mp3':154,'musica/xl_muineira_obradoiro.mp3':144,'musica/xl_reel_costa_morte.mp3':150,'musica/xl_alborada_peregrino.mp3':142,'musica/xl_polca_meseta.mp3':153,'musica/xl_xota_compostela.mp3':145,'musica/xl_rumbo_fisterra.mp3':140,'musica/xl_camino_montana.mp3':145};
-function trackForStage(si){const est=LV.L/(LV.speed*1.08)+14;const all=Object.keys(TRACK_LEN);let ok=all.filter(f=>TRACK_LEN[f]>=est);if(!ok.length)ok=[all.sort((a,b)=>TRACK_LEN[b]-TRACK_LEN[a])[0]];return ok[si%ok.length];}
+/* MÚSICA: vacía a la espera de la música nueva del autor. Para añadirla: copiar los mp3 a musica/ y poner aquí 'musica/archivo.mp3':duración_en_segundos */
+const TRACK_LEN={};
+function trackForStage(si){if(!Object.keys(TRACK_LEN).length)return null;const est=LV.L/(LV.speed*1.08)+14;const all=Object.keys(TRACK_LEN);let ok=all.filter(f=>TRACK_LEN[f]>=est);if(!ok.length)ok=[all.sort((a,b)=>TRACK_LEN[b]-TRACK_LEN[a])[0]];return ok[si%ok.length];}
 const Music={el:null,els:{},cur:null,want:'menu',vol:.6,
  stopAll(){for(const k in this.els)this.els[k].pause();},
- tracks:{menu:'musica/cancion2.mp3',lv0:'musica/cancion1.mp3',lv1:'musica/cancion5.mp3',lv2:'musica/cancion2.mp3',lv3:'musica/cancion6.mp3',lv4:'musica/cancion3.mp3',lv5:'musica/cancion7.mp3',lv6:'musica/cancion4.mp3',lv7:'musica/cancion8.mp3'},
+ tracks:{}, /* menu, lv0…: se rellenan con la música nueva */
  /* todas las canciones se precargan al primer toque para que empiecen sin espera */
- get(src){if(!this.els[src]){const e=new Audio();e.loop=true;e.preload='auto';e.src=src;try{e.load();}catch(_){}this.els[src]=e;}return this.els[src];},
+ get(src){if(!src)return null;if(!this.els[src]){const e=new Audio();e.loop=true;e.preload='auto';e.src=src;try{e.load();}catch(_){}this.els[src]=e;}return this.els[src];},
  preload(){const ks=[this.want];if(this.want==='stage'&&LV)try{this.get(trackForStage(curS+1));}catch(e){}for(const k of ks)if(this.tracks[k])this.get(this.tracks[k]);}, /* la canción actual y la de la siguiente etapa */
  set(n){this.want=n;this.sync();},
- sync(){if(!AC)return;this.preload();const src=this.tracks[this.want],e=this.get(src);
+ sync(){if(!AC)return;this.preload();const src=this.tracks[this.want],e=this.get(src);if(!e){this.stopAll();this.cur=null;this.el=null;return;}
   if(this.cur!==src){if(this.el){this.el.pause();}this.cur=src;this.el=e;try{e.currentTime=0;}catch(_){}}
   for(const k in this.els){const o=this.els[k];if(o!==e&&!o.paused)o.pause();} /* nunca dos canciones a la vez */
   e.volume=(state==='paused'||state==='lost'?.3:1)*this.vol;
@@ -1124,9 +1125,10 @@ function update(dt){T+=dt;
 
 /* vídeo de celebración entre fases (se puede saltar) */
 const vidEl=$('#vidEl');let vidShown=false,vidTO=0,vidDone=null,vidBuf=null,vidSrc=null,vidWA=false,vidLoad=null;
-function vidPre(){const u=new URL('video/celebracion.mp4?v=2',location.href).href;if(vidEl.src!==u){vidEl.preload='auto';vidEl.src=u;try{vidEl.load();}catch(e){}}}
+function vidPre(){const u=new URL('video/celebracion.mp4?v=3',location.href).href;if(vidEl.src!==u){vidEl.preload='auto';vidEl.src=u;try{vidEl.load();}catch(e){}}}
 function vidShow(){if(vidShown||state!=='video')return;vidShown=true;clearTimeout(vidTO);$('#vid').classList.remove('pre');}
-function loadVidAudio(){if(vidBuf||vidLoad||!AC)return;vidLoad=fetch('video/celebracion.mp3?v=1').then(r=>r.arrayBuffer()).then(b=>new Promise((ok,ko)=>AC.decodeAudioData(b,ok,ko))).then(b=>{vidBuf=b;}).catch(()=>{vidLoad=null;});}
+const CELEB_AUDIO='';/* audio del vídeo de celebración: vacío hasta la música nueva (p. ej. 'video/celebracion.mp3?v=2') */
+function loadVidAudio(){if(vidBuf||vidLoad||!AC||!CELEB_AUDIO)return;vidLoad=fetch(CELEB_AUDIO).then(r=>r.arrayBuffer()).then(b=>new Promise((ok,ko)=>AC.decodeAudioData(b,ok,ko))).then(b=>{vidBuf=b;}).catch(()=>{vidLoad=null;});}
 function vidAudio(on){if(vidSrc){try{vidSrc.stop();}catch(e){}vidSrc=null;}if(on)for(const k in Music.els)Music.els[k].pause();if(!on||!vidWA||!vidBuf||!AC||Progress.data.sound===0||state!=='video')return;if(AC.state!=='running')AC.resume().catch(()=>{});const s=AC.createBufferSource();s.buffer=vidBuf;s.connect(AC.destination);s.start(0,Math.min(vidEl.currentTime||0,vidBuf.duration-.05));vidSrc=s;}
 vidEl.addEventListener('playing',()=>{vidShow();vidAudio(true);});['pause','waiting','ended'].forEach(ev=>vidEl.addEventListener(ev,()=>vidAudio(false)));
 function celebrate(){state='video';$('#warn').style.opacity=0;

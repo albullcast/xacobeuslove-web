@@ -184,7 +184,7 @@ var _readForm18=readForm;readForm=function(){var r=_readForm18.apply(this,argume
 var BIKE_IMG={solo:"media/bici1.jpg",grupo:"media/bici2.jpg",tres:"media/bici3.jpg"};
 /* al pasar a modo bici: presentación con las mascotas en bici */
 function bikeSplash(){if($("bkSplash"))return;var d=document.createElement("div");d.id="bkSplash";d.setAttribute("role","dialog");d.setAttribute("aria-label",t("bk_bike"));
- d.innerHTML='<video src="media/bici.mp4?v=2" poster="media/bici_video.jpg" muted playsinline autoplay loop preload="auto"></video><div><b>🚲 '+esc(t("bk_bike"))+'</b><span>'+esc(t("bk_on").replace(/^\S+\s/,""))+'</span></div>';
+ d.innerHTML='<video src="media/bici.mp4?v=3" poster="media/bici_video.jpg" muted playsinline autoplay loop preload="auto"></video><div><b>🚲 '+esc(t("bk_bike"))+'</b><span>'+esc(t("bk_on").replace(/^\S+\s/,""))+'</span></div>';
  document.body.appendChild(d);requestAnimationFrame(function(){d.classList.add("in")});var close=function(){d.classList.remove("in");setTimeout(function(){d.remove()},350)};d.onclick=close;setTimeout(close,4500)}
 var _setBike18i=setBike;setBike=function(on){var was=isBike();_setBike18i.apply(this,arguments);if(on&&!was){document.querySelectorAll(".toast").forEach(function(x){x.remove()});bikeSplash()}};
 /* mascota en bici en la etapa del día y en el perfil */

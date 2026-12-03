@@ -1,0 +1,2 @@
+Carpeta para la música nueva del autor.
+Copiar aquí los mp3 y añadirlos en TRACK_LEN y Music.tracks de index.html.
