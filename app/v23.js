@@ -2,23 +2,30 @@
    Botón 🎮 en la cabecera, junto al SOS. Abre el juego a pantalla completa (../juegos/a-pie/ o ../juegos/en-bici/ según el modo a pie / en bici) y se vuelve con «✕». */
 var V23T={
 "jg_t":["Juego a pie","Walking game","Jogo a pé","Jeu à pied","Spiel zu Fuß","Gioco a piedi","徒歩ゲーム","도보 게임","徒步游戏","Xogo a pé"],
+"jg_td":["Juego con perro","Dog game","Jogo com cão","Jeu avec chien","Spiel mit Hund","Gioco con il cane","犬とゲーム","강아지 게임","带狗游戏","Xogo con can"],
+"jg_tb":["Juego en bici","Bike game","Jogo de bicicleta","Jeu à vélo","Fahrrad-Spiel","Gioco in bici","自転車ゲーム","자전거 게임","骑行游戏","Xogo en bici"],
 "jg_x":["Volver a la app","Back to the app","Voltar à app","Retour à l'app","Zurück zur App","Torna all'app","アプリに戻る","앱으로 돌아가기","返回应用","Volver á app"]};
 (function(){var LG=["es","en","pt","fr","de","it","ja","ko","zh","gl"];for(var k in V23T)LG.forEach(function(l,i){if(typeof L!=="undefined"&&L[l])L[l][k]=V23T[k][i]})})();
 function jgT(k){try{return t(k)}catch(e){return V23T[k][0]}}
+function gameKind(){if(typeof isBike==="function"&&isBike())return"bike";if(typeof isDog==="function"&&isDog())return"dog";return"walk"}
+function gameTitle(){var k=gameKind();return jgT(k==="dog"?"jg_td":k==="bike"?"jg_tb":"jg_t")}
+var GAME_PAUSED=[];
 function openGame(){if(document.getElementById("xlGame"))return;
+ GAME_PAUSED=[].slice.call(document.querySelectorAll("video")).filter(function(v){return !v.paused});GAME_PAUSED.forEach(function(v){try{v.pause()}catch(e){}});
  var d=document.createElement("div");d.id="xlGame";
  d.style.cssText="position:fixed;inset:0;z-index:2147483000;background:#0b1620";
- var f=document.createElement("iframe");f.src=(typeof isBike==="function"&&isBike())?"../juegos/en-bici/":"../juegos/a-pie/";f.title=jgT("jg_t");f.setAttribute("allow","autoplay; fullscreen");
+ var f=document.createElement("iframe");var gk=gameKind();f.src=gk==="bike"?"../juegos/en-bici/":gk==="dog"?"../juegos/con-perro/":"../juegos/a-pie/";f.title=gameTitle();f.setAttribute("allow","autoplay; fullscreen");
  f.style.cssText="border:0;width:100%;height:100%;display:block";
  var x=document.createElement("button");x.textContent="✕ "+jgT("jg_x");x.setAttribute("aria-label",jgT("jg_x"));
  x.style.cssText="position:absolute;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 6px);z-index:2;background:rgba(7,17,31,.82);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:20px;padding:6px 14px;font:700 12px system-ui,sans-serif";
  x.onclick=closeGame;d.appendChild(f);d.appendChild(x);document.body.appendChild(d);document.body.style.overflow="hidden";
  try{history.pushState({xlGame:1},"")}catch(e){}}
-function closeGame(){var d=document.getElementById("xlGame");if(!d)return;d.remove();document.body.style.overflow="";}
+function closeGame(){var d=document.getElementById("xlGame");if(!d)return;var f=d.querySelector("iframe");try{if(f)f.src="about:blank"}catch(e){}d.remove();document.body.style.overflow="";
+ var ps=GAME_PAUSED;GAME_PAUSED=[];ps.forEach(function(v){if(document.body.contains(v)){var p=v.play();if(p&&p.catch)p.catch(function(){})}});}
 window.addEventListener("message",function(e){var x=document.querySelector("#xlGame>button");if(!x||!e.data||!e.data.xlGame)return;x.style.display=/^(menu|paused|won|lost)$/.test(e.data.xlGame)?"":"none"});
 window.addEventListener("popstate",function(){if(document.getElementById("xlGame"))closeGame()});
 function addGameBtn(){var sos=document.getElementById("sosBtn");if(!sos||document.getElementById("gameBtn"))return;
- var b=document.createElement("button");b.id="gameBtn";b.type="button";b.textContent="🎮";b.title=jgT("jg_t");b.setAttribute("aria-label",jgT("jg_t"));
+ var b=document.createElement("button");b.id="gameBtn";b.type="button";b.textContent="🎮";b.title=gameTitle();b.setAttribute("aria-label",b.title);
  b.style.cssText="margin-right:8px;width:40px;height:40px;border-radius:50%;background:#F5B800;border:0;font-size:20px;line-height:40px;box-shadow:0 0 0 2px #fff,0 3px 10px rgba(0,0,0,.3);cursor:pointer;flex:none";
  b.onclick=openGame;sos.parentNode.insertBefore(b,sos);}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",addGameBtn);else addGameBtn();

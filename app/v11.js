@@ -17,7 +17,7 @@ function obradoiroShow(){if($("obrV")||$("introV"))return;var list=OBR_VIDEOS.sl
  var v=$("obrVid"),sb2=$("obSnd");
  function snd(on){v.muted=!on;sb2.textContent=t(on?"intro_mute":"intro_sound");sb2.classList.toggle("on",!on)}
  function end(){S.obrDone=S.obrDone||{};S.obrDone[camIdx(S.me.camino)]=Date.now();save();try{v.pause()}catch(e){}d.classList.add("out");setTimeout(function(){d.remove()},400);toast("🐚 "+t("obr_s"))}
- function next(){if(i>=list.length){if(!played&&list[0]!=="media/intro.mp4?v=2"){list=["media/intro.mp4?v=2"];i=0}else return end()}
+ function next(){if(i>=list.length){if(!played&&list[0]!=="media/intro.mp4?v=3"){list=["media/intro.mp4?v=3"];i=0}else return end()}
   v.src=list[i++];var p=v.play();if(p&&p.catch)p.catch(function(err){if(!err||err.name!=="NotAllowedError")return;snd(false);v.play().catch(function(){});
    function on(e){if(e&&e.target&&e.target.id==="obSkip")return;off();if(e&&e.target&&e.target.id==="obSnd")return;snd(true);v.play().catch(function(){})}
    function off(){["pointerdown","touchstart","keydown"].forEach(function(n){document.removeEventListener(n,on,true)})}

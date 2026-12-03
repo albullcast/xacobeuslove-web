@@ -14,7 +14,7 @@ mascotSVG=function(i,z,dim){i=((+i||0)%10+10)%10;z=z||46;
 /* Vídeo de apertura: cada vez que se abre la app (no al recargar dentro de la misma sesión) y desde el Perfil */
 function showIntro(){if($("introV"))return;
  var d=document.createElement("div");d.id="introV";
- d.innerHTML='<video id="introVid" src="media/intro.mp4?v=2" poster="media/intro-poster.jpg" playsinline preload="auto"></video>'+
+ d.innerHTML='<video id="introVid" src="media/intro.mp4?v=3" poster="media/intro-poster.jpg" playsinline preload="auto"></video>'+
   '<div class="ivbar"><button class="btn s o" id="ivSnd">'+t("intro_sound")+'</button><button class="btn s g" id="ivSkip">'+t("intro_skip")+'</button></div>';
  document.body.appendChild(d);
  var v=$("introVid");function end(){S.introSeen=1;save();try{sessionStorage.setItem("xlIntro","1")}catch(e){}try{v.pause()}catch(e){}d.classList.add("out");setTimeout(function(){d.remove()},350)}
