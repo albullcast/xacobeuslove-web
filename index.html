@@ -281,7 +281,7 @@ footer a{color:var(--iv2)}
 <div class="wrap">
 <div class="sh"><h2 data-i="mas_t"></h2><p class="sub" data-i="mas_s"></p></div>
 <div class="frame wood" style="max-width:640px;margin:0 auto"><svg class="orn tl"><use href="#orn"/></svg><svg class="orn tr"><use href="#orn"/></svg><svg class="orn bl"><use href="#orn"/></svg><svg class="orn br"><use href="#orn"/></svg>
-<div class="in"><video class="mphoto js-mphoto" src="app/media/intro.mp4?v=2" poster="app/media/intro-poster.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="Vídeo de presentación de XacobeusLove"></video></div></div>
+<div class="in"><video class="mphoto js-mphoto" src="app/media/intro.mp4?v=5" poster="app/media/intro-poster.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="Vídeo de presentación de XacobeusLove"></video></div></div>
 </div>
 </section>
 
@@ -429,7 +429,7 @@ var l=document.getElementById("lang").value||"es";
 var st=document.createElement("style");st.textContent="#wIntro{position:fixed;inset:0;z-index:10000;background:#000;display:flex;align-items:center;justify-content:center;transition:opacity .4s}#wIntro.out{opacity:0}#wIntro video{width:100%;height:100%;object-fit:contain}#wIntro .b{position:absolute;left:0;right:0;bottom:calc(20px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;padding:0 18px}#wIntro button{font:600 16px system-ui,sans-serif;border:0;border-radius:999px;padding:12px 20px;min-width:120px;cursor:pointer}#wSnd{background:rgba(255,255,255,.92);color:#2b2116}#wSnd.on{background:#FFD76A}#wGo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:700 22px system-ui,sans-serif;padding:18px 30px;border:0;border-radius:999px;background:#F5B800;color:#2b2116;box-shadow:0 6px 24px rgba(0,0,0,.4);min-width:0}#wSkip{background:#1E7E58;color:#fff}";
 document.head.appendChild(st);
 var d=document.createElement("div");d.id="wIntro";
-d.innerHTML='<video id="wVid" src="app/media/intro.mp4?v=2" poster="app/media/intro-poster.jpg" playsinline preload="auto"></video><div class="b"><button id="wSnd">'+W.snd[l]+'</button><button id="wSkip">'+W.skip[l]+'</button></div>';
+d.innerHTML='<video id="wVid" src="app/media/intro.mp4?v=5" poster="app/media/intro-poster.jpg" playsinline preload="auto"></video><div class="b"><button id="wSnd">'+W.snd[l]+'</button><button id="wSkip">'+W.skip[l]+'</button></div>';
 document.body.appendChild(d);document.body.style.overflow="hidden";
 var v=document.getElementById("wVid");
 function end(){try{sessionStorage.setItem("xlWebIntro","1")}catch(e){}try{v.pause()}catch(e){}d.classList.add("out");document.body.style.overflow="";setTimeout(function(){d.remove()},400)}
