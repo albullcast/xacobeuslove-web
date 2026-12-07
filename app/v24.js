@@ -78,10 +78,13 @@ function setDog(on,quiet){if(!S.me)return;on=!!on;if(!!S.me.dog===on)return;S.me
  if(cloud())try{sb.from("profiles").update({dog:on}).eq("id",ME_ID).then(function(){},function(){})}catch(e){}
  if(!quiet){try{buzz(12)}catch(e){}toast(t(on?"dg_on":"dg_off"))}}
 function setMode(m){if(!S.me)return;var was=curMode();if(m===was)return;
+ /* desde la página «Camino con perro», cambiar a pie o en bici lleva al Camino de ese modo */
+ var leaveDog=S.tab==="dog"&&m!=="dog";if(leaveDog){S.tab="comp";save()}
  if(m==="bike"){setDog(false,true);if(typeof setBike==="function")setBike(true);}
  else{setDog(m==="dog",true);if(typeof isBike==="function"&&isBike()){window._xlNoWalkSplash=(m==="dog");dogBody();try{setBike(false)}finally{window._xlNoWalkSplash=false}}else{dogBody();modeSw();go(S.tab==="conv"?"chat":S.tab)}
   if(m==="dog"){try{buzz(12)}catch(e){}document.querySelectorAll(".toast").forEach(function(x){x.remove()});toast(t("dg_on"))}
   else if(m==="walk"&&was==="dog"){document.querySelectorAll(".toast").forEach(function(x){x.remove()});try{buzz(12);if(typeof walkSplash==="function")walkSplash()}catch(e){}}}
+ if(leaveDog&&$("view")&&$("view").querySelector("#dgMode"))go("comp");
  dogBody();modeSw();try{var gb=$("gameBtn");if(gb&&typeof gameTitle==="function"){gb.title=gameTitle();gb.setAttribute("aria-label",gb.title)}}catch(e){}}
 function dogBody(){document.body.classList.toggle("dog",isDog())}
 
@@ -154,7 +157,7 @@ function vDog(arg){var d=S.me.dogInfo||{},ppp=isPPP(d.breed),v=$("view");
   '<p class="dgfoot">'+esc(t("dg_foot"))+'</p>';
  v.innerHTML=h;
  $("dgBack").onclick=function(){go("comp")};
- $("dgMode").onclick=function(){setMode(isDog()?"walk":"dog");go("dog")};
+ $("dgMode").onclick=function(){setMode(isDog()?"walk":"dog")};
  $("dgSave").onclick=function(){var nd={name:($("dgN").value||"").trim().slice(0,30),breed:$("dgB").value,kg:$("dgK").value,age:$("dgA").value};S.me.dogInfo=nd;save();toast(t("dg_saved"));go("dog")};
  $("dgB").onchange=function(){var nd=S.me.dogInfo||{};nd.breed=this.value;nd.name=($("dgN").value||"").trim().slice(0,30);nd.kg=$("dgK").value;nd.age=$("dgA").value;S.me.dogInfo=nd;save();go("dog","my")};
  $("dgAlb").onclick=function(){go("alb")};
@@ -167,7 +170,7 @@ function vDog(arg){var d=S.me.dogInfo||{},ppp=isPPP(d.breed),v=$("view");
  var dv=$("dgV");if(dv){var p=dv.play();if(p&&p.catch)p.catch(function(){});dv.onclick=function(){dv.muted=!dv.muted;if(!dv.muted){var q=dv.play();if(q&&q.catch)q.catch(function(){})}}}
 }
 var _go24=go;go=function(tab,arg){
- if(tab==="dog"){var vw=$("view");if(!vw||!S.me)return;vw.classList.remove("anim");void vw.offsetWidth;vw.classList.add("anim");S.tab="dog";save();var sb2=$("sendbar");if(sb2)sb2.classList.add("hide");window.scrollTo(0,0);document.body.classList.remove("adult");
+ if(tab==="dog"){var vw=$("view");if(!vw||!S.me)return;if(!isDog()){setMode("dog");vw=$("view")}vw.classList.remove("anim");void vw.offsetWidth;vw.classList.add("anim");S.tab="dog";save();var sb2=$("sendbar");if(sb2)sb2.classList.add("hide");window.scrollTo(0,0);document.body.classList.remove("adult");
   vDog(arg);try{drawNav()}catch(e){}return}
  return _go24.apply(this,arguments)};
 
