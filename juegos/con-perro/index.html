@@ -656,8 +656,8 @@ const TEMPLOS={
  'zubiri':['puente','Puente de la Rabia'],'estella':['templo','Iglesia de San Pedro de la Rúa','romanico'],'los arcos':['templo','Iglesia de Santa María de Los Arcos','torre_alta'],
  'belorado':['templo','Iglesia de Santa María de Belorado','romanico'],'san juan de ortega':['monasterio','Monasterio de San Juan de Ortega'],
  'hornillos del camino':['templo','Iglesia de San Román','torre_alta'],'fromista':['templo','Iglesia de San Martín de Tours','romanico',{round:1}],
- 'carrion de los condes':['templo','Iglesia de Santa María del Camino','romanico'],'terradillos de los templarios':['templo','Legado templario de Terradillos','templaria'],
- 'bercianos del real camino':['templo','Iglesia de El Salvador','mudejar'],'mansilla de las mulas':['muralla','Muralla de Mansilla de las Mulas'],
+ 'carrion de los condes':['templo','Iglesia de Santa María del Camino','colegiata'],'terradillos de los templarios':['templo','Legado templario de Terradillos','templaria'],
+ 'bercianos del real camino':['templo','Iglesia de El Salvador','torre_alta'],'mansilla de las mulas':['muralla','Muralla de Mansilla de las Mulas'],
  'san martin del camino':['templo','Iglesia de San Martín','espadana'],'villafranca del bierzo':['templo','Iglesia de Santiago y Puerta del Perdón','romanico'],
  'triacastela':['templo','Igrexa de Santiago de Triacastela','torre_alta'],'sarria':['templo','Igrexa do Salvador e Torre da Fortaleza','torreon',{chapel:1}],
  'portomarin':['templo','Igrexa-fortaleza de San Nicolás','templaria'],'palas de rei':['templo','Igrexa de San Tirso','romanico'],
@@ -665,7 +665,7 @@ const TEMPLOS={
  'vila franca de xira':['templo','Igreja Matriz de Vila Franca','barroco'],'azambuja':['templo','Igreja Matriz de Azambuja','torre_alta'],
  'santarem':['templo','Igreja do Seminário de Santarém','barroco'],'golega':['templo','Igreja Matriz manuelina da Golegã','romanico'],
  'tomar':['templo','Charola do Convento de Cristo','octogonal'],'alvaiazere':['templo','Igreja Matriz de Alvaiázere','espadana'],
- 'alvorge':['templo','Igreja de Alvorge','espadana'],'cernache':['templo','Igreja Matriz de Cernache','torre_alta'],
+ 'alvorge':['templo','Igreja de Alvorge','ermita'],'cernache':['templo','Igreja Matriz de Cernache','torre_alta'],
  'sernadelo':['templo','Capela de Sernadelo','espadana'],'agueda':['templo','Igreja Matriz de Águeda','barroco'],
  'albergaria-a-velha':['templo','Igreja Matriz de Albergaria','torre_alta'],'sao joao da madeira':['templo','Torre e Igreja Matriz','torreon'],
  'grijo':['monasterio','Mosteiro de Grijó'],'vilarinho':['templo','Igreja de Vilarinho','espadana'],'barcelos':['templo','Igreja do Bom Jesus da Cruz','octogonal'],
@@ -694,7 +694,7 @@ const TEMPLOS={
  'torremejia':['templo','Palacio de los Lastra','pazo'],'alcuescar':['templo','Basílica visigoda de Santa Lucía','romanico'],
  'embalse de alcantara':['puente','Puente romano de Alconétar'],'grimaldo':['templo','Castillo de Grimaldo','torreon'],'carcaboso':['templo','Iglesia de Santiago de Carcaboso','espadana'],
  'aldeanueva del camino':['puente','Puente romano de Aldeanueva'],'la calzada de bejar':['templo','Iglesia de La Calzada','espadana'],
- 'fuenterroble de salvatierra':['templo','Iglesia de Santa María la Blanca','espadana'],'san pedro de rozados':['templo','Iglesia de San Pedro','torre_alta'],
+ 'fuenterroble de salvatierra':['templo','Iglesia de Santa María la Blanca','ermita'],'san pedro de rozados':['templo','Iglesia de San Pedro','torre_alta'],
  'el cubo del vino':['templo','Iglesia de El Cubo del Vino','espadana'],'montamarta':['templo','Ermita de la Virgen del Castillo','santuario'],
  'granja de moreruela':['monasterio','Monasterio de Santa María de Moreruela'],'tabara':['templo','Torre de Tábara','torre_alta'],
  'santa marta de tera':['templo','Iglesia de Santa Marta (Santiago peregrino)','romanico'],'mombuey':['templo','Torre templaria de Mombuey','torre_alta'],
@@ -704,24 +704,27 @@ const TEMPLOS={
  'negreira':['templo','Pazo do Cotón','pazo'],'olveiroa':['templo','Igrexa de Santiago de Olveiroa','espadana'],
  'o barco de valdeorras':['puente','Ponte do Barco'],'a rua de valdeorras':['templo','Igrexa da Rúa','espadana'],'quiroga':['templo','Igrexa de San Martiño de Quiroga','torre_alta'],
  'a pobra do brollon':['templo','Pazo da Pobra do Brollón','pazo'],'chantada':['templo','Igrexa de Santa Mariña de Chantada','barroco'],
- 'rodeiro':['templo','Igrexa de Rodeiro','espadana'],'a laxe':['templo','Capela da Laxe','espadana'],'cuenca de campos':['templo','Iglesia mudéjar de Santa María','mudejar'],
+ 'rodeiro':['templo','Igrexa de Rodeiro','espadana'],'a laxe':['templo','Capela da Laxe','capela'],'cuenca de campos':['templo','Iglesia mudéjar de Santa María','mudejar'],
  'valencia del ventoso':['templo','Iglesia de Valencia del Ventoso','santuario'],'el cuervo de sevilla':['templo','Iglesia de El Cuervo','torre_alta'],
  'sahagun':['templo','Iglesias mudéjares de Sahagún','mudejar'],'zamora':['catedral','Catedral de Zamora'],'cordoba':['mezquita','Mezquita-Catedral de Córdoba'],
  'granada':['alhambra','La Alhambra'],'zaragoza':['pilar','Basílica del Pilar']};
-const TPL_ROT={galicia:['espadana','romanico','torre_alta','barroco'],galicia_costa:['espadana','torre_alta','romanico'],asturias:['romanico','espadana','torre_alta'],
- portugal:['torre_alta','barroco','espadana'],portugal_costa:['torre_alta','espadana','barroco'],meseta:['mudejar','torre_alta','espadana','romanico'],seco:['torre_alta','espadana','mudejar'],
- dehesa:['torre_alta','santuario','barroco'],andalucia:['torre_alta','santuario','barroco'],francia:['romanico','torre_alta','octogonal'],pirineo:['romanico','torre_alta'],
- vinas:['torre_alta','romanico','barroco'],bierzo:['romanico','espadana'],cantabrico:['romanico','torre_alta','espadana'],cataluna:['romanico','torre_alta']};
+const TPL_ROT={galicia:['espadana','romanico','capela','torre_alta','colegiata','barroco'],galicia_costa:['espadana','capela','torre_alta','romanico','colegiata'],asturias:['romanico','capela','espadana','colegiata','torre_alta'],
+ portugal:['torre_alta','ermita','barroco','espadana','colegiata'],portugal_costa:['torre_alta','ermita','espadana','barroco'],meseta:['mudejar','torre_alta','gotico','espadana','colegiata','romanico'],seco:['torre_alta','ermita','espadana','mudejar','gotico'],
+ dehesa:['torre_alta','ermita','santuario','barroco','mudejar'],andalucia:['ermita','torre_alta','santuario','barroco','mudejar'],francia:['romanico','gotico','torre_alta','colegiata','octogonal'],pirineo:['romanico','capela','torre_alta','gotico'],
+ vinas:['torre_alta','gotico','romanico','colegiata','barroco'],bierzo:['romanico','capela','espadana','torre_alta'],cantabrico:['romanico','capela','torre_alta','colegiata','espadana'],cataluna:['romanico','gotico','torre_alta','colegiata']};
 function tplFor(b,biome,sea,h){const n=norm_(b);for(const k in TEMPLOS)if(n===k||n.startsWith(k+' ')||n.startsWith(k+','))return TEMPLOS[k];
  const [t,txt]=lmFor(b,biome,sea);if(t!=='iglesia'&&t!=='aldea')return [t,txt];
  const rot=TPL_ROT[biome]||TPL_ROT.vinas;const pre=biome.startsWith('portugal')?'Igreja Matriz de ':biome.startsWith('galicia')?'Igrexa de ':biome==='francia'?'Église de ':'Iglesia de ';
  return ['templo',t==='iglesia'?txt:pre+b,rot[h%rot.length]];}
 const TPL_CACHE={};
-function stageTpl(ci,si){const key=ci;if(!TPL_CACHE[key]){const R=RUTAS[ci],out=[];let prev=null;
-  R[1].forEach((st,i)=>{const biome=biomeOf(st[3],st[4]),B=BIOMES[biome];const h=hashStr(R[0]+'|'+st[0]+'|'+st[1]);let v=tplFor(st[1],biome,!!B.sea,h);
-   if(v[0]==='templo'&&prev&&prev[0]==='templo'&&prev[2]===v[2]){const rot=TPL_ROT[biome]||TPL_ROT.vinas;let k=rot.indexOf(v[2]);const n0=norm_(st[1]);
-    if(!Object.keys(TEMPLOS).some(q=>n0===q||n0.startsWith(q+' ')||n0.startsWith(q+','))){for(let j=1;j<=rot.length;j++){const c=rot[(k+j)%rot.length];if(c!==prev[2]){v=[v[0],v[1],c,v[3]];break;}}}}
-   out.push(v);prev=v;});TPL_CACHE[key]=out;}return TPL_CACHE[key][si];}
+function stageTpl(ci,si){const key=ci;if(!TPL_CACHE[key]){const R=RUTAS[ci],out=[],last=[];
+  R[1].forEach((st,i)=>{const biome=biomeOf(st[3],st[4]),B=BIOMES[biome];const h=hashStr(R[0]+'|'+st[0]+'|'+st[1]);let v=tplFor(st[1],biome,!!B.sea,h);const n0=norm_(st[1]);
+   const fixed=Object.keys(TEMPLOS).some(q=>n0===q||n0.startsWith(q+' ')||n0.startsWith(q+','));
+   if(v[0]==='templo'&&!fixed){const rot=TPL_ROT[biome]||TPL_ROT.vinas;const k0=h%rot.length;let pick=null;
+    for(let j=0;j<rot.length;j++){const c=rot[(k0+j)%rot.length];if(last.indexOf(c)<0){pick=c;break;}}
+    if(!pick)for(let j=0;j<rot.length;j++){const c=rot[(k0+j)%rot.length];if(c!==last[last.length-1]){pick=c;break;}}
+    v=[v[0],v[1],pick||v[2],v[3]];}
+   out.push(v);last.push(v[0]==='templo'?v[2]:v[0]);if(last.length>3)last.shift();});TPL_CACHE[key]=out;}return TPL_CACHE[key][si];}
 /* zona por coordenadas */
 function biomeOf(lat,lng){
  if(lat>41.89&&lng<-6.85)return lng<-8.72&&lat<43.4?'galicia_costa':lat>43.5?'galicia_costa':'galicia';
@@ -870,7 +873,7 @@ function tTower(g,x,z,w,h,col,top,rc,y=0){g.box(x,y+h/2,z,w,h,w,col,2);g.box(x,y
  else if(top==='stack'){g.box(x,y+h+1.6,z,w*.78,3,w*.78,col,2);for(const s of [-1,1]){g.box(x+s*w*.39,y+h+1.8,z,.08,1.6,.6,C.dark,0);g.box(x,y+h+1.8,z+s*w*.39,.6,1.6,.08,C.dark,0);}
   g.box(x,y+h+3.25,z,w*.86,.3,w*.86,col,2);g.add(P_CYL(1,1,8),[x,y+h+4.2,z],[0,Math.PI/8,0],[w*.3,1.6,w*.3],col,2);g.add(P_SPH(10),[x,y+h+5.1,z],[0,0,0],[w*.3,w*.34,w*.3],col,2);tCross(g,x,y+h+5.4+w*.3,z,hx('#3a3a3a'));}}
 function tSteps(g,x,z,w,n,col){for(let k=0;k<n;k++)g.box(x,.12+k*.24,z+(n-k)*.5,w-k*.4,.24,.5,col,2);}
-function templo(g,z,L,r){const a=L.tp||'romanico',[wc0,rc0]=HOUSE_STYLES[L.hs]||HOUSE_STYLES.granite,wc=jit(wc0,r,.03),rc=rc0;const brick=hx('#a9583a'),brickD=hx('#8a4630');
+function templo(g,z,L,r){const HV=hashStr((L.b||'')+'|v'),pk=(n,k=0)=>((HV>>>(k*3))%n),a=L.tp||'romanico',[wc0,rc0]=HOUSE_STYLES[L.hs]||HOUSE_STYLES.granite,wc=jit(wc0,r,.03),rc=rc0;const brick=hx('#a9583a'),brickD=hx('#8a4630');
  const zf=z-4;/* fachada */
  switch(a){
  case 'romanico':{const w=7.5,h=7,len=16,zc=zf-len/2;tNave(g,0,zc,w,h,len,wc,rc);tApse(g,0,zf-len,3.1,5.6,wc,rc,true);
@@ -879,18 +882,18 @@ function templo(g,z,L,r){const a=L.tp||'romanico',[wc0,rc0]=HOUSE_STYLES[L.hs]||
   for(let i=0;i<5;i++)for(const s of [-1,1])g.add(P_SPH(6),[s*(w/2+.05),h-.25,zf-1-i*3.2],[0,0,0],[.22,.22,.22],wc,2);
   if(L.tpo&&L.tpo.round){for(const s of [-1,1]){g.add(P_CYL(1,1,14),[s*(w/2+.6),h*.75,zf+.2],[0,0,0],[1,h*1.5,1],wc,2);g.add(P_CYL(0,1,14,false),[s*(w/2+.6),h*1.5+.7,zf+.2],[0,0,0],[1.15,1.4,1.15],rc,12);}
    g.add(P_CYL(1,1,8),[0,h+w*.5+1.2,zc+2],[0,Math.PI/8,0],[2,3,2],wc,2);g.add(P_CYL(0,1,8,false),[0,h+w*.5+3.4,zc+2],[0,Math.PI/8,0],[2.3,1.6,2.3],rc,12);}
-  else{const tx=(r()<.5?-1:1)*(w/2+1.9);tTower(g,tx,zf-3,3.8,12,wc,'pyr',rc);}
+  else{const tx=(r()<.5?-1:1)*(w/2+1.9);tTower(g,tx,zf-3,3.6+pk(3,1)*.3,10+pk(5,2),wc,['pyr','spire','crenel','pyr','stack'][pk(5,3)],rc);}
   tCross(g,0,h+w/2+.2,zf+.2,wc);break;}
  case 'espadana':{const w=7,h=6.2,len=14,zc=zf-len/2;tNave(g,0,zc,w,h,len,wc,rc);tApse(g,0,zf-len+1,2.6,5,wc,rc,false);
   g.box(0,h/2,zf+.3,w+.4,h,.6,wc,2);g.add(P_BOX(),[0,h,zf+.3],[0,0,.785],[w*.73,w*.73,.6],wc,2);
   g.box(0,h+w*.5+1.6,zf+.3,4.4,3.4,.7,wc,2);g.add(P_BOX(),[0,h+w*.5+3.3,zf+.3],[0,0,.785],[3.1,3.1,.7],wc,2);
   for(const s of [-1,1]){g.box(s*1.05,h+w*.5+1.5,zf+.66,1,1.7,.06,C.dark,0);g.add(P_SPH(10),[s*1.05,h+w*.5+2.35,zf+.66],[0,0,0],[.5,.5,.05],C.dark,0);}
-  tBells(g,0,h+w*.5+1.4,zf+.5,2,2.1);tCross(g,0,h+w*.5+5.4,zf+.3,wc);
+  tBells(g,0,h+w*.5+1.4,zf+.5,2+pk(2,4),pk(2,4)?1.4:2.1);tCross(g,0,h+w*.5+5.4,zf+.3,wc);
   tPortal(g,0,zf+.6,0,1.1,wc,2);g.box(0,h-1,zf+.62,.9,.9,.05,C.dark,0);
   g.box(-w/2-1.6,1.4,zf-3,3.2,2.8,4,wc,2);g.add(P_BOX(),[-w/2-1.6,2.8,zf-3],[.0,0,0],[3.6,.25,4.4],rc,12);
   if(L.biome.startsWith('galicia')||L.biome==='asturias'){horreo(g,w/2+5,zf+2,1.15,r);cruceiro(g,-5,zf+7,0);}else cruceiro(g,-5,zf+7,0);break;}
  case 'barroco':{const w=12,h=11,len=20,zc=zf-len/2;tNave(g,0,zc-1,w*.8,h,len,wc,rc);
-  g.box(0,h/2,zf+.5,w,h,1.4,wc,2);for(const s of [-1,1]){tTower(g,s*(w/2+1.3),zf,3.6,h+5,wc,'dome',rc);}
+  g.box(0,h/2,zf+.5,w,h,1.4,wc,2);for(const s of [-1,1]){tTower(g,s*(w/2+1.3),zf,3.6,h+4+pk(4,5),wc,['dome','stack','spire','dome'][pk(4,6)],rc);}
   g.box(0,h+1.2,zf+.5,w*.6,2.4,1.2,wc,2);g.add(P_BOX(),[0,h+2.4,zf+.5],[0,0,.785],[w*.33,w*.33,1.2],wc,2);
   for(const s of [-1,0,1]){g.add(P_CYL(1,1,10),[s*3.2,h*.42,zf+1.35],[0,0,0],[.35,h*.84,.35],wc,2);}
   for(const s of [-1.6,1.6])g.add(P_CYL(1,1,10),[s,h*.42,zf+1.35],[0,0,0],[.35,h*.84,.35],wc,2);
@@ -935,7 +938,7 @@ function templo(g,z,L,r){const a=L.tp||'romanico',[wc0,rc0]=HOUSE_STYLES[L.hs]||
   for(let i=0;i<24;i++){const q=i/24*Math.PI*2;if(Math.sin(q)>.86)continue;g.box(Math.cos(q)*RA,3.6,zc+Math.sin(q)*RA,1.5,.4,.5,wc,2,-q+Math.PI/2);}
   tPortal(g,0,zc+R*.93,0,1,wc,3);g.box(0,h*.5,zc+R*.93,3.4,h*.9,.5,wc,2);tPortal(g,0,zc+R*.93+.3,0,1,wc,3);break;}
  case 'torre_alta':{const w=8,h=7.5,len=16,zc=zf-len/2-2;tNave(g,0,zc,w,h,len,wc,rc);tApse(g,0,zf-2-len,3.1,6,wc,rc,false);
-  const tw=4.6,th=15;tTower(g,0,zf+.2,tw,th,wc,'stack',rc);tPortal(g,0,zf+.2+tw/2,0,1.15,wc,3);
+  const tw=4.6,th=15;tTower(g,0,zf+.2,tw,th-2+pk(5,7),wc,['stack','spire','dome','pyr','crenel'][pk(5,8)],rc);tPortal(g,0,zf+.2+tw/2,0,1.15,wc,3);
   g.add(P_SPH(10),[0,th-5.5,zf+.2+tw/2+.02],[0,0,0],[.75,.75,.05],C.dark,0);for(const s of [-1,1])g.box(s*(tw/2+.2),th/2,zf+.2+tw/2,.4,th,.4,wc,2);
   g.box(0,2.2,zf+.2+tw/2+.9,tw+1.4,.25,2.2,wc,2);for(const s of [-1,1])g.add(P_CYL(1,1,8),[s*(tw/2+.4),1.1,zf+.2+tw/2+1.8],[0,0,0],[.22,2.2,.22],wc,2);
   if(L.biome.startsWith('galicia'))cruceiro(g,6.5,zf+6,0);break;}
@@ -947,6 +950,37 @@ function templo(g,z,L,r){const a=L.tp||'romanico',[wc0,rc0]=HOUSE_STYLES[L.hs]||
   g.box(0,h*.6,zf+1,w+1,h*1.2,.8,wc,2);g.add(P_BOX(),[0,h*1.2,zf+1],[0,0,.785],[w*.78,w*.78,.8],wc,2);tPortal(g,0,zf+1.4,0,1.3,wc,2);
   g.add(P_SPH(10),[0,h*.95,zf+1.42],[0,0,0],[.9,.9,.05],C.dark,0);tSteps(g,0,zf+1.4,w+3,4,C.granite);
   for(const s of [-1,1]){g.box(s*(w/2+.6),h*.6,zf+1,.6,h*1.2,.9,wc,2);g.add(P_SPH(8),[s*(w/2+.6),h*1.25,zf+1],[0,0,0],[.4,.4,.4],wc,2);}break;}
+
+ case 'gotico':{const w=9,h=13,len=20,zc=zf-len/2;tNave(g,0,zc,w,h,len,wc,C.slate);tApse(g,0,zf-len,3.8,h*.85,wc,C.slate,false);
+  for(let i=0;i<5;i++)for(const s of [-1,1]){const zz=zf-2-i*4;g.box(s*(w/2+.7),h*.45,zz,1.3,h*.9,1.3,wc,2);g.add(P_CYL(0,1,4,false),[s*(w/2+.7),h*.9+1,zz],[0,Math.PI/4,0],[.8,2,.8],wc,2);
+   g.box(s*(w/2+.03),h*.55,zz-2,.08,h*.45,1.1,hx('#5a6f8a'),7);}
+  g.box(0,h*.55,zf+.4,w+2,h*1.1,.8,wc,2);for(const s of [-1,1])tTower(g,s*(w/2+1.4),zf+.2,3.4,h+6,wc,'spire',C.slate);
+  g.add(P_CYL(1,1,20),[0,h*.72,zf+.85],[Math.PI/2,0,0],[2.2,.1,2.2],hx('#7a5a9a'),7);for(let k=0;k<12;k++){const q=k/12*Math.PI*2;g.box(Math.cos(q)*1.1,h*.72+Math.sin(q)*1.1,zf+.92,.14,2.2,.06,wc,2,0);}
+  g.add(P_TORUS(2.4,.28,Math.PI*2),[0,h*.72,zf+.9],[0,0,0],[1,1,1],wc,2);
+  for(let k=0;k<4;k++)g.add(P_CYL(0,1,4,false),[0,1.4*2+2.2+k*.2,zf+.9+k*.08],[Math.PI/2,0,Math.PI/4],[1.9+k*.35,.1,1.9+k*.35],wc,2);
+  tPortal(g,0,zf+.85,0,1.35,wc,4);g.add(P_CYL(0,1,4,false),[0,4.9,zf+.9],[0,Math.PI/4,0],[2.2,1.6,.2],wc,2);break;}
+ case 'capela':{g.add(P_SPH(18),[0,-3.2,zf-6],[0,0,0],[13,4.6,12],L.gcol,4);const y=1.2,w=5.2,h=4.6,len=8,zc=zf-6;
+  tNave(g,0,zc,w,h,len,wc,rc,y);g.box(0,y+h/2,zc+len/2+.2,w+.3,h,.4,wc,2);g.add(P_BOX(),[0,y+h,zc+len/2+.2],[0,0,.785],[w*.73,w*.73,.4],wc,2);
+  g.box(0,y+h+w*.5+.9,zc+len/2+.2,1.8,2,.45,wc,2);g.add(P_BOX(),[0,y+h+w*.5+1.9,zc+len/2+.2],[0,0,.785],[1.3,1.3,.45],wc,2);g.box(0,y+h+w*.5+.8,zc+len/2+.45,.7,1.1,.06,C.dark,0);
+  tBells(g,0,y+h+w*.5+.7,zc+len/2+.3,1);tCross(g,0,y+h+w*.5+2.6,zc+len/2+.2,wc);tPortal(g,0,zc+len/2+.42,y,.9,wc,2);
+  cruceiro(g,4,zf+3,0);for(const s of [-1,1])tree(g,s*9,zf-9,1.5,L.biome.startsWith('galicia')?'oak':'chestnut',r);
+  for(let i=0;i<18;i++){const q=i/18*Math.PI*2;if(Math.sin(q)>.8)continue;g.box(Math.cos(q)*10,.5,zf-6+Math.sin(q)*9,2.2,1,.6,C.graniteD,2,-q+Math.PI/2);}
+  if(pk(2,9))horreo(g,-7,zf+2,1,r);break;}
+ case 'ermita':{const wh=C.white,w=7,h=5.5,len=12,zc=zf-len/2-1;tNave(g,0,zc,w,h,len,wh,C.tile);g.box(0,h/2,zf+.3,w+.4,h,.6,wh,0);
+  g.box(0,h+2.3,zf+.3,w*.75,3.2,.6,wh,0);for(let i=0;i<3;i++){const x=(i-1)*1.5;g.box(x,h+2.1,zf+.62,.8,1.4,.06,C.dark,0);g.add(P_SPH(8),[x,h+2.8,zf+.62],[0,0,0],[.4,.4,.05],C.dark,0);}
+  tBells(g,0,h+1.95,zf+.5,3,1.5);tCross(g,0,h+3.9,zf+.3,hx('#c9a774'));
+  g.box(0,3.3,zf+2.6,w+.6,.3,4.4,C.tile,12);for(let i=0;i<4;i++){const x=-w/2+.4+i*(w-.8)/3;g.add(P_CYL(1,1,10),[x,1.6,zf+4.5],[0,0,0],[.22,3.2,.22],wh,0);}
+  for(let i=0;i<3;i++)g.add(P_TORUS(.95,.16,Math.PI),[-w/2+.4+(i+.5)*(w-.8)/3,2.3,zf+4.55],[0,0,0],[1,1,1],wh,0);
+  g.box(0,1.2,zf+.62,1.6,2.4,.1,hx('#4a6b8a'),1);g.box(0,.12,zf+2.6,w+1,.24,4.6,hx('#c9b28a'),3);
+  for(const s of [-1,1])tree(g,s*8,zf-2,1.2,L.biome==='andalucia'||L.biome==='dehesa'||L.biome==='seco'?'olive':'pine',r);break;}
+ case 'colegiata':{const w=9,h=10,len=20,zc=zf-len/2;tNave(g,0,zc,w,h,len,wc,rc);g.box(0,h/2,zc-3,20,h,7,wc,2);
+  g.add(P_BOX(),[0,h,zc-3],[.785,0,0],[20,w*.7071,w*.7071],wc,2);for(const a of [-1,1])g.add(P_BOX(),[0,h+w/4+.14,zc-3+a*w/4],[a*.785,0,0],[20.6,.26,w*.7071+.6],rc,12);
+  g.add(P_CYL(1,1,8),[0,h+w*.5+1.4,zc-3],[0,Math.PI/8,0],[3,2.8,3],wc,2);g.add(P_CYL(0,1,8,false),[0,h+w*.5+3.8,zc-3],[0,Math.PI/8,0],[3.3,2,3.3],rc,12);
+  g.box(0,h*.55,zf+.4,w+.6,h*1.1,.8,wc,2);g.add(P_BOX(),[0,h*1.1,zf+.4],[0,0,.785],[w*.75,w*.75,.8],wc,2);tPortal(g,0,zf+.8,0,1.3,wc,3);
+  g.add(P_CYL(1,1,16),[0,h*.78,zf+.82],[Math.PI/2,0,0],[1.2,.1,1.2],C.dark,0);
+  const sx=(pk(2,10)?1:-1)*(w/2+2.4);tTower(g,sx,zf-1,4,h+6,wc,['stack','pyr','dome'][pk(3,11)],rc);
+  for(let i=0;i<5;i++){const x=-sx/Math.abs(sx)*(w/2+1.6),zz=zf-2-i*3.2;g.add(P_TORUS(1.2,.2,Math.PI),[x,2.4,zz],[0,Math.PI/2,0],[1,1,1],wc,2);g.box(x,1.2,zz-1.6,.45,2.4,.45,wc,2);}
+  g.box(-sx/Math.abs(sx)*(w/2+1.6),3.9,zf-8.4,.6,.35,16,wc,2);break;}
  case 'pazo':{const w=24,h=8,zc=zf-5;g.box(0,h/2,zc,w,h,8,wc,2);for(const a of [-1,1])g.add(P_BOX(),[0,h+1.2,zc+a*2.2],[a*.5,0,0],[w+.8,.26,5],rc,12);
   for(let i=0;i<7;i++){const x=-w/2+2+i*(w-4)/6;g.add(P_TORUS(1.1,.22,Math.PI),[x,2.4,zc+4.05],[0,0,0],[1,1,1],wc,2);g.box(x,1.2,zc+4.02,2.2,2.4,.08,C.dark,0);g.add(P_SPH(10),[x,2.4,zc+4.02],[0,0,0],[1.1,1.1,.04],C.dark,0);
    g.box(x,5.6,zc+4.04,1.2,1.8,.08,hx('#6b4a2a'),1);g.box(x,4.55,zc+4.3,1.8,.15,.6,wc,2);}
@@ -1098,7 +1132,11 @@ function landmark(){const g=new Geo(),r=rng(LV.seed^0x5bd1e995),z=-(world.L+42),
   for(let i=0;i<5;i++)for(const s of [-1,1])g.box(s*2.5,ty+6+i*3.8,tz+5.05,.7,1.2,.1,C.dark,0);break;}
  case 'puente':{g.add(P_BOX(),[0,-.025,z-5],[0,0,0],[90,.12,34],L.gcol,4);
   for(let i=0;i<8;i++)house(g,(i%2?1:-1)*(7+r()*14),z-4-Math.floor(i/2)*8,6,7,5+r()*3,r,{door:true,col:jit(wc,r,.05),roof:rc});iconChurch(g,z-24,0,L,r);break;}
- case 'castillo':{plaza(60,50,[L.gcol,4]);castle(g,z-10,0,L.biome==='andalucia'?hx('#c08050'):hx('#9a8c74'));
+ case 'castillo':{plaza(60,50,[L.gcol,4]);const HVc=hashStr((L.b||'')+'|c'),cc=jit(L.biome==='andalucia'||L.biome==='dehesa'?hx('#c08050'):[hx('#9a8c74'),hx('#b3a281'),hx('#8a8478')][HVc%3],r,.05);castle(g,z-10,0,cc);
+  if(HVc%3===1){g.box(0,14,z-18,9,28,9,cc,2);for(let i=0;i<4;i++)for(const s of [-1,1]){const p=-3.6+i*2.4;g.box(p,28.7,z-18+s*4.5,1,1.4,.8,cc,2);g.box(s*4.5,28.7,z-18+p,.8,1.4,1,cc,2);}
+   for(let k=0;k<4;k++)g.box(-2+k*1.3,18+k*2,z-13.45,.5,1.3,.08,C.dark,0);}
+  else if(HVc%3===2){for(const sx of [-1,1])for(const sz of [-1,1]){g.add(P_CYL(1,1,16),[sx*16,7,z-10+sz*9],[0,0,0],[3.4,14,3.4],cc,2);g.add(P_CYL(0,1,16,false),[sx*16,15.6,z-10+sz*9],[0,0,0],[3.8,3.4,3.8],hx('#7a3b2a'),12);}
+   g.add(P_CYL(1,1,10),[9,16,z-22],[0,0,0],[2.2,32,2.2],cc,2);g.add(P_CYL(0,1,10,false),[9,33.5,z-22],[0,0,0],[2.6,3,2.6],hx('#7a3b2a'),12);}
   g.add(P_TORUS(2.6,.12,Math.PI*2),[0,1,z+6],[Math.PI/2,0,0],[1,1,1],C.water,5);break;}
  case 'alhambra':{g.add(P_SPH(20),[0,-8,z-14],[0,0,0],[40,12,26],L.gcol,4);castle(g,z-14,3,hx('#b8643a'));
   for(let i=0;i<5;i++)tree(g,(r()-.5)*30,z+4+r()*6,1.3,'poplar',r);break;}
@@ -1116,7 +1154,9 @@ function landmark(){const g=new Geo(),r=rng(LV.seed^0x5bd1e995),z=-(world.L+42),
   g.box(0,y+13,zz+3.05,8,12,.1,hx('#9fc4d8'),7);for(let k=0;k<5;k++)g.box(-3.2+k*1.6,y+13,zz+3.1,.2,12,.1,C.granite,2);
   for(let k=0;k<6;k++)g.box(0,y+.3+k*.6,zz+9-k*.9,14-k*.8,.6,1,C.granite,2);
   for(let i=0;i<4;i++)house(g,(i%2?1:-1)*28,zz+14+Math.floor(i/2)*16,14,14,12,r,{arcade:true,y});break;}
- case 'catedral':{plaza(70,70,[C.granite,3]);cathedral(g,z-14,0,L.biome==='andalucia'||L.biome==='seco'||L.biome==='meseta'?hx('#d2b98a'):hx('#c0b49c'),r()<.65);
+ case 'catedral':{plaza(70,70,[C.granite,3]);const HVk=hashStr((L.b||'')+'|k'),kc=jit(L.biome==='andalucia'||L.biome==='seco'||L.biome==='meseta'?hx('#d2b98a'):[hx('#c0b49c'),hx('#b7ad98'),hx('#cfc3a6')][HVk%3],r,.04);cathedral(g,z-14,0,kc,HVk%4!==1);
+  if(HVk%3===1){g.add(P_CYL(1,1,16),[0,25,z-22],[0,0,0],[5,6,5],kc,2);g.add(P_SPH(18),[0,28,z-22],[0,0,0],[5.2,5.4,5.2],hx('#6f8a9a'),7);g.add(P_CYL(1,1,8),[0,34,z-22],[0,0,0],[.9,2,.9],kc,2);tCross(g,0,35,z-22,hx('#3a3a3a'));}
+  else if(HVk%3===2){tTower(g,15,z-4,5.5,30,kc,'stack',C.slate);g.box(15,1.2,z-1.2,3,2.4,.2,hx('#4a2d1a'),1);}
   for(let i=0;i<6;i++)house(g,(i%2?1:-1)*(22+r()*6),z+14-Math.floor(i/2)*12,8,10,8+r()*4,r,{door:true,col:jit(wc,r,.05),roof:rc});break;}
  case 'monasterio':{plaza(60,60,[L.gcol,4]);const mc=hx('#b8ab90');g.box(0,6,z-14,26,12,20,mc,2);g.box(0,6,z-14,18,12.2,12,L.gcol,4);
   for(const a of [-1,1])g.add(P_BOX(),[a*7,13.2,z-14],[0,0,-a*.5],[14.4,.3,21],C.tile,12);
