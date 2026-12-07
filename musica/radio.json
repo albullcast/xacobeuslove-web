@@ -7,7 +7,12 @@
    "t": "XACOBEUSLOVE (Original Style)",
    "f": "xacobeuslove_original_43s.mp3",
    "d": 43,
-   "dog": false
+   "dog": false,
+   "v": {
+    "gl": "v/xacobeuslove_original_43s_gl.mp3",
+    "pt": "v/xacobeuslove_original_43s_pt.mp3",
+    "fr": "v/xacobeuslove_original_43s_fr.mp3"
+   }
   },
   {
    "id": "xacobeus_love",
