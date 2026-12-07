@@ -9,7 +9,10 @@ var RT={
  pt:{rd_sub:"A música de XACOBEUSLOVE para o teu Caminho",rd_all:"Para o Caminho",rd_mix:"Aleatório",rd_play:"Tocar",rd_pause:"Pausa",rd_next:"Seguinte",rd_prev:"Anterior",rd_close:"Fechar",rd_n:"músicas"},
  fr:{rd_sub:"La musique de XACOBEUSLOVE pour ton Chemin",rd_all:"Pour le Chemin",rd_mix:"Aléatoire",rd_play:"Lecture",rd_pause:"Pause",rd_next:"Suivante",rd_prev:"Précédente",rd_close:"Fermer",rd_n:"chansons"},
  it:{rd_sub:"La musica di XACOBEUSLOVE per il tuo Cammino",rd_all:"Per il Cammino",rd_mix:"Casuale",rd_play:"Riproduci",rd_pause:"Pausa",rd_next:"Successiva",rd_prev:"Precedente",rd_close:"Chiudi",rd_n:"canzoni"},
- de:{rd_sub:"XACOBEUSLOVE-Musik für deinen Jakobsweg",rd_all:"Für den Weg",rd_mix:"Zufall",rd_play:"Abspielen",rd_pause:"Pause",rd_next:"Weiter",rd_prev:"Zurück",rd_close:"Schließen",rd_n:"Lieder"}};
+ de:{rd_sub:"XACOBEUSLOVE-Musik für deinen Jakobsweg",rd_all:"Für den Weg",rd_mix:"Zufall",rd_play:"Abspielen",rd_pause:"Pause",rd_next:"Weiter",rd_prev:"Zurück",rd_close:"Schließen",rd_n:"Lieder"},
+ ja:{rd_sub:"あなたの巡礼路のためのXACOBEUSLOVEの音楽",rd_all:"巡礼路のために",rd_mix:"シャッフル",rd_play:"再生",rd_pause:"一時停止",rd_next:"次へ",rd_prev:"前へ",rd_close:"閉じる",rd_n:"曲"},
+ ko:{rd_sub:"당신의 순례길을 위한 XACOBEUSLOVE 음악",rd_all:"순례길을 위해",rd_mix:"셔플",rd_play:"재생",rd_pause:"일시정지",rd_next:"다음",rd_prev:"이전",rd_close:"닫기",rd_n:"곡"},
+ zh:{rd_sub:"为你的朝圣之路准备的XACOBEUSLOVE音乐",rd_all:"为朝圣之路",rd_mix:"随机播放",rd_play:"播放",rd_pause:"暂停",rd_next:"下一首",rd_prev:"上一首",rd_close:"关闭",rd_n:"首歌"}};
 for(var l in RT){if(window.L&&L[l])for(var k in RT[l])if(!L[l][k])L[l][k]=RT[l][k];}
 function tt(k){try{return t(k)}catch(e){return(RT.es[k]||k)}}
 var BASE="../musica/",LIST=null,Q=[],qi=0,mix=false,wasOnBeforeGame=false,KEY="xl_radio_v1";

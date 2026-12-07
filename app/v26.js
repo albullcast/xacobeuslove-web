@@ -21,7 +21,49 @@ var TX={
   gpx_s:"Open it with Organic Maps, OsmAnd or Wikiloc, with the area map downloaded, to see the track without signal.",
   ok:"Route saved on your phone ✅",off:"📴 No signal: using the route saved on {d}",nooff:"📴 No signal and no saved route for this Camino. When you have signal, tap «Download route».",
   g_t:"Saved route",st:"Stage",serv:"Services",al:"Alerts",none:"No saved services in this town",back:"← Back to map",sos:"🆘 Emergency 112",
-  gps_t:"📍 Your position (works without data, using GPS)",near:"You are near {p} · {k} km to {n}",need:"Tap «Where am I?» on the map to locate yourself",saving:"Saving…"}};
+  gps_t:"📍 Your position (works without data, using GPS)",near:"You are near {p} · {k} km to {n}",need:"Tap «Where am I?» on the map to locate yourself",saving:"Saving…"},
+ pt:{dl:"📥 Descarregar rota para sem rede",dl_s:"Guarda no telemóvel as etapas, as localidades, os serviços com o seu telefone e os avisos deste Caminho, para teres tudo mesmo sem sinal.",
+  saved:"✅ Rota guardada a {d}: {e} etapas, {s} serviços, {a} avisos",upd:"🔄 Atualizar rota guardada",guide:"📖 Ver rota guardada",gpx:"🧭 Descarregar GPX (para mapas sem ligação)",
+  gpx_s:"Abre-o com Organic Maps, OsmAnd ou Wikiloc, com o mapa da zona descarregado, para veres o trajeto sem rede.",
+  ok:"Rota guardada no telemóvel ✅",off:"📴 Sem rede: a usar a rota guardada a {d}",nooff:"📴 Sem rede e sem rota guardada para este Caminho. Quando tiveres sinal, toca em «Descarregar rota».",
+  g_t:"Rota guardada",st:"Etapa",serv:"Serviços",al:"Avisos",none:"Sem serviços guardados nesta localidade",back:"← Voltar ao mapa",sos:"🆘 Emergência 112",
+  gps_t:"📍 A tua posição (funciona sem dados, com o GPS)",near:"Estás perto de {p} · faltam {k} km até {n}",need:"Toca em «Onde estou?» no mapa para te localizares",saving:"A guardar…"},
+ fr:{dl:"📥 Télécharger l’itinéraire hors réseau",dl_s:"Enregistre sur ton téléphone les étapes, les villages, les services avec leur téléphone et les alertes de ce Chemin, pour tout avoir même sans réseau.",
+  saved:"✅ Itinéraire enregistré le {d} : {e} étapes, {s} services, {a} alertes",upd:"🔄 Mettre à jour l’itinéraire",guide:"📖 Voir l’itinéraire enregistré",gpx:"🧭 Télécharger le GPX (cartes hors ligne)",
+  gpx_s:"Ouvre-le avec Organic Maps, OsmAnd ou Wikiloc, avec la carte de la zone téléchargée, pour voir le tracé sans réseau.",
+  ok:"Itinéraire enregistré sur ton téléphone ✅",off:"📴 Pas de réseau : itinéraire enregistré le {d}",nooff:"📴 Pas de réseau et aucun itinéraire enregistré pour ce Chemin. Avec du réseau, touche « Télécharger l’itinéraire ».",
+  g_t:"Itinéraire enregistré",st:"Étape",serv:"Services",al:"Alertes",none:"Aucun service enregistré dans ce village",back:"← Retour à la carte",sos:"🆘 Urgences 112",
+  gps_t:"📍 Ta position (sans données, avec le GPS)",near:"Tu es près de {p} · encore {k} km jusqu’à {n}",need:"Touche « Où suis-je ? » sur la carte pour te situer",saving:"Enregistrement…"},
+ it:{dl:"📥 Scarica il percorso per quando non c’è campo",dl_s:"Salva sul telefono le tappe, i paesi, i servizi con il loro telefono e gli avvisi di questo Cammino, per avere tutto anche senza segnale.",
+  saved:"✅ Percorso salvato il {d}: {e} tappe, {s} servizi, {a} avvisi",upd:"🔄 Aggiorna il percorso salvato",guide:"📖 Vedi il percorso salvato",gpx:"🧭 Scarica GPX (per mappe offline)",
+  gpx_s:"Aprilo con Organic Maps, OsmAnd o Wikiloc, con la mappa della zona scaricata, per vedere il tracciato senza campo.",
+  ok:"Percorso salvato sul telefono ✅",off:"📴 Senza campo: uso il percorso salvato il {d}",nooff:"📴 Senza campo e nessun percorso salvato per questo Cammino. Quando hai segnale, tocca «Scarica il percorso».",
+  g_t:"Percorso salvato",st:"Tappa",serv:"Servizi",al:"Avvisi",none:"Nessun servizio salvato in questo paese",back:"← Torna alla mappa",sos:"🆘 Emergenze 112",
+  gps_t:"📍 La tua posizione (senza dati, con il GPS)",near:"Sei vicino a {p} · mancano {k} km a {n}",need:"Tocca «Dove sono?» sulla mappa per localizzarti",saving:"Salvataggio…"},
+ de:{dl:"📥 Route für Funklöcher herunterladen",dl_s:"Speichert die Etappen, Orte, Dienste mit Telefonnummer und Warnungen dieses Weges auf deinem Handy, damit du alles auch ohne Netz hast.",
+  saved:"✅ Route gespeichert am {d}: {e} Etappen, {s} Dienste, {a} Warnungen",upd:"🔄 Gespeicherte Route aktualisieren",guide:"📖 Gespeicherte Route ansehen",gpx:"🧭 GPX herunterladen (für Offline-Karten)",
+  gpx_s:"Öffne sie mit Organic Maps, OsmAnd oder Wikiloc, mit heruntergeladener Karte der Gegend, um den Weg ohne Netz zu sehen.",
+  ok:"Route auf dem Handy gespeichert ✅",off:"📴 Kein Netz: gespeicherte Route vom {d}",nooff:"📴 Kein Netz und keine gespeicherte Route für diesen Weg. Mit Netz auf «Route herunterladen» tippen.",
+  g_t:"Gespeicherte Route",st:"Etappe",serv:"Dienste",al:"Warnungen",none:"Keine gespeicherten Dienste in diesem Ort",back:"← Zurück zur Karte",sos:"🆘 Notruf 112",
+  gps_t:"📍 Deine Position (ohne Daten, per GPS)",near:"Du bist bei {p} · noch {k} km bis {n}",need:"Tippe auf der Karte auf «Wo bin ich?», um dich zu orten",saving:"Wird gespeichert…"},
+ ja:{dl:"📥 圏外用にルートをダウンロード",dl_s:"この巡礼路のステージ、町、電話番号付きのサービス、警告をスマホに保存し、電波がなくても使えるようにします。",
+  saved:"✅ {d} に保存済み：{e} ステージ、{s} サービス、{a} 警告",upd:"🔄 保存したルートを更新",guide:"📖 保存したルートを見る",gpx:"🧭 GPXをダウンロード（オフライン地図用）",
+  gpx_s:"Organic Maps、OsmAnd、Wikilocで開き、地域の地図をダウンロードしておけば、圏外でも道筋が見られます。",
+  ok:"ルートをスマホに保存しました ✅",off:"📴 圏外：{d} に保存したルートを使用中",nooff:"📴 圏外で、この巡礼路の保存ルートがありません。電波があるときに「ルートをダウンロード」を押してください。",
+  g_t:"保存したルート",st:"ステージ",serv:"サービス",al:"警告",none:"この町に保存されたサービスはありません",back:"← 地図に戻る",sos:"🆘 緊急通報 112",
+  gps_t:"📍 現在地（データ不要・GPS）",near:"{p} の近くです · {n} まで残り {k} km",need:"地図の「現在地」を押して位置を確認してください",saving:"保存中…"},
+ ko:{dl:"📥 신호 없는 곳을 위해 경로 다운로드",dl_s:"이 순례길의 구간, 마을, 전화번호가 있는 서비스와 경고를 휴대폰에 저장해 신호가 없어도 볼 수 있게 합니다.",
+  saved:"✅ {d}에 저장됨: 구간 {e}개, 서비스 {s}개, 경고 {a}개",upd:"🔄 저장된 경로 업데이트",guide:"📖 저장된 경로 보기",gpx:"🧭 GPX 다운로드 (오프라인 지도용)",
+  gpx_s:"Organic Maps, OsmAnd 또는 Wikiloc에서 열고 해당 지역 지도를 받아 두면 신호 없이도 경로를 볼 수 있습니다.",
+  ok:"경로를 휴대폰에 저장했습니다 ✅",off:"📴 신호 없음: {d}에 저장한 경로 사용 중",nooff:"📴 신호가 없고 이 순례길의 저장된 경로가 없습니다. 신호가 있을 때 «경로 다운로드»를 누르세요.",
+  g_t:"저장된 경로",st:"구간",serv:"서비스",al:"경고",none:"이 마을에 저장된 서비스가 없습니다",back:"← 지도로 돌아가기",sos:"🆘 긴급 112",
+  gps_t:"📍 내 위치 (데이터 없이 GPS로)",near:"{p} 근처입니다 · {n}까지 {k} km",need:"지도에서 «내 위치»를 눌러 위치를 확인하세요",saving:"저장 중…"},
+ zh:{dl:"📥 下载路线（无信号时使用）",dl_s:"把这条朝圣之路的各段、城镇、带电话的服务和警报保存到手机上，没有信号也能查看。",
+  saved:"✅ 已于 {d} 保存：{e} 段，{s} 项服务，{a} 条警报",upd:"🔄 更新已保存的路线",guide:"📖 查看已保存的路线",gpx:"🧭 下载 GPX（离线地图用）",
+  gpx_s:"用 Organic Maps、OsmAnd 或 Wikiloc 打开，并提前下载该地区地图，无信号时也能看到路线。",
+  ok:"路线已保存到手机 ✅",off:"📴 无信号：正在使用 {d} 保存的路线",nooff:"📴 无信号，且没有这条路线的保存数据。有信号时请点「下载路线」。",
+  g_t:"已保存的路线",st:"第",serv:"服务",al:"警报",none:"此城镇没有保存的服务",back:"← 返回地图",sos:"🆘 紧急电话 112",
+  gps_t:"📍 你的位置（无需数据，使用 GPS）",near:"你在 {p} 附近 · 距 {n} 还有 {k} 公里",need:"在地图上点「我在哪」来定位",saving:"保存中…"}};
 function tx(k){var l=(typeof S!=="undefined"&&S.lang)||"es";return (TX[l]&&TX[l][k])||(l==="gl"?TX.es[k]:null)||(l==="es"?TX.es[k]:null)||TX.en[k]||TX.es[k]||k}
 var PFX="xl_ruta_off:";
 function keyOf(c){return PFX+camIdx(c)}
@@ -57,8 +99,8 @@ function gpx(c){var T=townsList(c),pts=T.map(function(x){return COORD[x]?[x,COOR
 
 function card(c){var o=getOff(c),h='<div class="card" id="offCard"><b>'+tx("dl")+'</b><div style="font-size:13px;color:var(--mut);margin:4px 0 8px">'+tx("dl_s")+'</div>';
  if(o)h+='<div style="font-size:13px;margin-bottom:8px">'+tx("saved").replace("{d}",fdate(o.ts)).replace("{e}",o.stages.length).replace("{s}",o.neg.length).replace("{a}",o.alerts.length)+'</div>';
- h+='<div class="row" style="flex-wrap:wrap;gap:8px">'+(online()?'<button class="btn s g" id="offDl">'+(o?tx("upd"):tx("dl"))+'</button>':'')+(o?'<button class="btn s" id="offGuide">'+tx("guide")+'</button>':'')+'</div>'+
-  '<div style="margin-top:10px"><button class="btn s" id="offGpx">'+tx("gpx")+'</button><div style="font-size:12px;color:var(--mut);margin-top:4px">'+tx("gpx_s")+'</div></div></div>';
+ h+='<div class="row" style="flex-wrap:wrap;gap:8px">'+(online()?'<button class="btn s g" id="offDl" style="white-space:normal;max-width:100%;text-align:left">'+(o?tx("upd"):tx("dl"))+'</button>':'')+(o?'<button class="btn s" id="offGuide">'+tx("guide")+'</button>':'')+'</div>'+
+  '<div style="margin-top:10px"><button class="btn s" id="offGpx" style="white-space:normal;max-width:100%;text-align:left">'+tx("gpx")+'</button><div style="font-size:12px;color:var(--mut);margin-top:4px">'+tx("gpx_s")+'</div></div></div>';
  return h}
 
 function nearest(o){if(typeof GPS==="undefined"||!GPS)return null;var best=null,bd=1e9;o.stages.forEach(function(s,i){var p=o.coords[s.a];if(p){var d=kmTo(GPS,p);if(d<bd){bd=d;best=i}}});
@@ -90,5 +132,19 @@ if(typeof vMap==="function"){var _vMap26=vMap;vMap=function(){var r=_vMap26.appl
 window.addEventListener("offline",function(){useOffline();try{if(S.tab==="map"||document.getElementById("offCard"))vMap()}catch(e){}});
 window.addEventListener("online",function(){try{if(document.getElementById("offCard"))vMap()}catch(e){}});
 setTimeout(useOffline,1500);
+
+/* al cambiar de modo, se quita la presentación del modo anterior si seguía en pantalla,
+   para que nunca se quede la de otro modo (por ejemplo «En bici» al elegir «A pie») */
+if(typeof setMode==="function"){var _setMode26=setMode;setMode=function(m){try{if(m!==curMode()){var o=document.getElementById("bkSplash");if(o){try{o.querySelectorAll("video").forEach(function(v){v.pause()})}catch(e){}o.remove()}}}catch(e){}
+ return _setMode26.apply(this,arguments)};
+ try{var w=document.getElementById("modeSw");if(w)[].forEach.call(w.querySelectorAll("button"),function(x){x.onclick=function(){setMode(x.dataset.m)}})}catch(e){}}
+
+/* PERFIL: «Cómo haces el Camino» con las tres opciones (a pie, en bici y con perro) */
+if(typeof vMe==="function"&&typeof setMode==="function"){var _vMe26=vMe;vMe=function(){var r=_vMe26.apply(this,arguments);
+ try{var c=$("bkCard");if(c&&!$("bkD")){var seg=c.querySelector(".seg"),m=curMode();
+  seg.insertAdjacentHTML("beforeend",'<button id="bkD">🐾 '+esc(t("dg_dog"))+'</button>');
+  ["bkW","bkB","bkD"].forEach(function(id,i){var b=$(id);if(!b)return;b.className=(["walk","bike","dog"][i]===m?"on":"");
+   b.onclick=function(){setMode(["walk","bike","dog"][i]);setTimeout(function(){try{vMe()}catch(e){}},50)}})}}catch(e){}
+ return r}}
 window.xlRuta={download:download,guide:guide,gpx:gpx,get:getOff};
 })();
