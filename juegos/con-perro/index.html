@@ -331,7 +331,7 @@ class Geo{constructor(){this.v=[];this.i=[];}
 const VS=`#version 300 es
 layout(location=0)in vec3 aP;layout(location=1)in vec3 aN;layout(location=2)in vec3 aC;layout(location=3)in float aM;
 uniform mat4 uVP,uM;uniform vec4 uBend;out vec3 vN,vC,vL,vW;out float vM;
-void main(){vec4 w=uM*vec4(aP,1.);float bd=clamp(uBend.z-w.z,0.,150.);w.x+=uBend.x*bd*bd;w.y+=uBend.y*bd*bd;vW=w.xyz;vN=mat3(uM)*aN;vC=aC;vM=aM;vL=aP;gl_Position=uVP*w;}`;
+void main(){vec4 w=uM*vec4(aP,1.);float bd=clamp(uBend.z-w.z-45.,0.,150.);/* tramo cercano siempre recto: lo que esquivas está donde lo ves */w.x+=uBend.x*bd*bd;w.y+=uBend.y*bd*bd;vW=w.xyz;vN=mat3(uM)*aN;vC=aC;vM=aM;vL=aP;gl_Position=uVP*w;}`;
 const FS=`#version 300 es
 precision highp float;
 in vec3 vN,vC,vL,vW;in float vM;
