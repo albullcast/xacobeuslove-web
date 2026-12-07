@@ -1214,7 +1214,7 @@ function update(dt){T+=dt;
 
 /* vídeo de celebración entre fases (se puede saltar) */
 const vidEl=$('#vidEl');let vidShown=false,vidTO=0,vidDone=null,vidBuf=null,vidSrc=null,vidWA=false,vidLoad=null;
-function vidPre(){const u=new URL('video/celebracion.mp4?v=3',location.href).href;if(vidEl.src!==u){vidEl.preload='auto';vidEl.src=u;try{vidEl.load();}catch(e){}}}
+function vidPre(){const u=new URL('video/celebracion.mp4?v=5',location.href).href;if(vidEl.src!==u){vidEl.preload='auto';vidEl.src=u;try{vidEl.load();}catch(e){}}}
 function vidShow(){if(vidShown||state!=='video')return;vidShown=true;clearTimeout(vidTO);$('#vid').classList.remove('pre');}
 const CELEB_AUDIO=MUS+MUSIC_CFG.celeb;/* audio del vídeo de celebración: vacío hasta la música nueva (p. ej. 'video/celebracion.mp3?v=2') */
 function loadVidAudio(){if(vidBuf||vidLoad||!AC||!CELEB_AUDIO)return;vidLoad=fetch(CELEB_AUDIO).then(r=>r.arrayBuffer()).then(b=>new Promise((ok,ko)=>AC.decodeAudioData(b,ok,ko))).then(b=>{vidBuf=b;}).catch(()=>{vidLoad=null;});}
