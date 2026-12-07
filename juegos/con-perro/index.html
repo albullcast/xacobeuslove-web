@@ -1130,9 +1130,22 @@ function landmark(){const g=new Geo(),r=rng(LV.seed^0x5bd1e995),z=-(world.L+42),
  case 'acueducto':{plaza(60,50,[L.gcol,4]);const ac=hx('#b5a58a');for(let i=-6;i<=6;i++){const x=i*5;if(Math.abs(x)<3)continue;g.box(x,8,z,1.8,16,2.4,ac,2);}
   g.box(0,16.8,z,64,1.6,2.4,ac,2);for(let i=-6;i<6;i++){g.add(P_TORUS(1.6,.5,Math.PI),[i*5+2.5,15,z],[0,0,0],[1,1,1],ac,2);g.add(P_TORUS(1.6,.5,Math.PI),[i*5+2.5,7.5,z],[0,0,0],[1,1,1],ac,2);}
   g.box(0,8.6,z,64,.8,2.4,ac,2);village(g,z-14,0,L.hs,r,6);break;}
- case 'colgante':{plaza(60,40,[C.granite,3]);g.add(P_BOX(),[0,-.7,z-14],[0,0,0],[200,.1,16],C.water,5);
-  for(const s of [-1,1]){for(const q of [-1,1])g.add(P_BOX(),[s*20+q*1.5,22,z-14],[0,0,q*.04],[.5,44,.5],hx('#5a6470'),7);for(let k=0;k<10;k++)g.box(s*20,3+k*4.2,z-14,3.4,.25,.25,hx('#5a6470'),7);}
-  g.box(0,44,z-14,44,1.4,2.2,hx('#5a6470'),7);g.box(0,5,z-14,6,2,4,hx('#c8c8c8'),7);for(let k=0;k<6;k++)g.box(-2.5+k,24.5,z-14,.06,38,.06,hx('#5a6470'),7);break;}
+ case 'colgante':{/* Puente de Bizkaia (puente colgante transbordador, Patrimonio de la Humanidad): dos torres de hierro en cada orilla de la ría, viga alta y barquilla colgada */
+  plaza(60,40,[C.granite,3]);const ic=hx('#3f4a55'),ic2=hx('#56626e');g.add(P_BOX(),[0,-.7,z-34],[0,0,0],[240,.1,36],C.water,5);
+  g.box(0,-.3,z-15.5,240,.8,1.2,C.graniteD,2);g.box(0,-.3,z-52.5,240,.8,1.2,C.graniteD,2);
+  for(const tzz of [z-12,z-56])for(const sx of [-1,1]){const tx=sx*8;
+   for(const q of [-1,1])for(const r2 of [-1,1])g.box(tx+q*1.5,25,tzz+r2*1.5,.5,50,.5,ic,7);
+   for(let k=0;k<13;k++){const y=2+k*3.8;g.box(tx,y,tzz,3.5,.28,3.5,ic,7);
+    for(const r2 of [-1,1])g.add(P_BOX(),[tx,y+1.9,tzz+r2*1.5],[0,0,(k%2?1:-1)*.78],[4.4,.16,.14],ic2,7);
+    for(const q of [-1,1])g.add(P_BOX(),[tx+q*1.5,y+1.9,tzz],[(k%2?1:-1)*.78,0,0],[.14,.16,4.4],ic2,7);}
+   g.box(tx,51,tzz,4.2,1.2,4.2,ic,7);g.box(tx,52.2,tzz,1.4,1.2,1.4,ic,7);}
+  for(const sx of [-1,1]){g.box(sx*8,50.2,z-34,1.4,2.4,50,ic,7);for(let k=0;k<12;k++)g.add(P_BOX(),[sx*8,49,z-13-k*3.9],[(k%2?1:-1)*.5,0,0],[.12,.12,4.4],ic2,7);}
+  for(let k=0;k<12;k++)g.box(0,51.3,z-12-k*4,16,.35,.35,ic,7);
+  for(const sx of [-1,1])for(const tzz of [z-12,z-56]){const d=tzz<z-30?1:-1;g.add(P_BOX(),[sx*8,30,tzz+d*9],[d*.45,0,0],[.18,44,.18],ic2,7);}
+  const gz=z-20;g.box(0,48.2,gz,13,1.2,5,ic,7);for(const sx of [-1,1])for(const sz of [-1,1])g.box(sx*4.6,25,gz+sz*2.4,.07,46,.07,hx('#2b2f33'),7);
+  g.box(0,1.5,gz,10.5,2.6,6,hx('#d9d4c8'),7);g.box(0,3,gz,11.2,.35,6.6,ic,7);g.box(0,4.6,gz,5,2.4,4.2,hx('#e8e1d0'),7);g.add(P_BOX(),[0,6,gz],[0,0,0],[5.6,.3,4.8],ic,7);
+  for(let i=0;i<4;i++)g.box(-3.6+i*2.4,1.9,gz+3.02,1.6,1,.06,hx('#7fa6c4'),7);
+  for(let i=0;i<8;i++)house(g,(i%2?1:-1)*(16+Math.floor(i/2)*9),z+6-r()*4,7,8,9+r()*6,r,{door:true,col:jit(hx(['#e8dcc0','#c8553d','#3f6e8c','#e0b84a'][i%4]),r,.04),roof:C.tile});break;}
  case 'guggenheim':{plaza(70,60,[C.granite,3]);g.add(P_BOX(),[0,-.7,z-30],[0,0,0],[200,.1,14],C.water,5);
   for(let i=0;i<9;i++){const x=(r()-.5)*26,h=6+r()*10;g.add(P_SPH(18),[x,h*.55,z-14+(r()-.5)*8],[r()*.6,r()*6,r()*.6],[3+r()*4,h*.6,2.5+r()*3],hx('#c9ced6'),7);}
   g.box(-12,5,z-6,6,10,6,hx('#d8c8a8'),2);g.box(10,4,z-6,5,8,5,hx('#7ea3c4'),7);break;}
@@ -1251,6 +1264,8 @@ const Music={el:null,els:{},cur:null,want:'menu',vol:.6,
   for(const k in this.els){const o=this.els[k];if(o!==e&&!o.paused)o.pause();} /* nunca dos canciones a la vez */
   e.volume=Math.min(1,(state==='paused'||state==='lost'?.3:1)*volM());
   if(Progress.data.sound===1&&volM()>0&&!document.hidden&&state!=='video'){const p=e.play();if(p&&p.catch)p.catch(()=>{});}else e.pause();}};
+/* avisa a la app del estado del juego: el botón «Volver a la app» solo se ve en menú, pausa y pantallas finales, nunca tapando el marcador mientras se juega */
+{let lastSt='';setInterval(()=>{try{if(state!==lastSt){lastSt=state;if(window.parent&&window.parent!==window)window.parent.postMessage({xlGame:state},'*');}}catch(e){}},250);}
 /* vigilante: nunca dos músicas a la vez dentro del juego, ni música con la pestaña oculta */
 setInterval(()=>{try{for(const k in Music.els){const o=Music.els[k];if(!o.paused&&(o!==Music.el||document.hidden||Progress.data.sound!==1||state==='video'))o.pause();}
  if(typeof vidEl!=='undefined'&&vidEl&&!vidEl.paused&&!vidEl.muted&&state!=='video')vidEl.muted=true;}catch(e){}},500);
