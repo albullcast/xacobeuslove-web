@@ -487,7 +487,7 @@ function buildDog(cfg){const mk=f=>{const g=new Geo();f(g);return upload(g);};co
    g.add(P_SPH(12),[s*.11,.13,-.035],[0,0,0],[.09,.078,.11],K,0);}
   for(const s of [-1,1])g.add(P_SPH(12),[s*.122,.03,.05],[0,0,s*.1],[.072,.085,.09],K,0); /* lo negro baja por los lados de la cara hasta la mandíbula */
   g.add(P_SPH(12),[0,.115,.058],[-.25,0,0],[.02,.1,.105],Wt,0);   /* línea blanca fina entre los ojos */
-  g.add(P_SPH(12),[0,.16,.035],[-.2,0,0],[.04,.04,.1],Wt,0);   /* se abre hacia la frente */
+  for(let i=0;i<9;i++){const a=.15+i*.19,R=.138;g.add(P_SPH(10),[0,.07+Math.sin(a)*R*1.0+.004,Math.cos(a)*R*.98+.004],[a-1.57,0,0],[.024+i*.002,.028,.034],Wt,0);} /* línea blanca de los ojos a la nuca, como la pintó el autor */
   for(const s of [-1,1]){g.add(P_SPH(12),[s*.08,.1,.158],[0,0,0],[.03,.032,.022],DOGC.eye,7);
    g.add(P_SPH(6),[s*.08+.008,.113,.177],[0,0,0],[.009,.009,.006],[1,1,1],9);
    g.add(P_SPH(10),[s*.14,.17,-.03],[.2,0,s*.55],[.085,.026,.07],K,0);   /* orejas «rosa», pequeñas y dobladas, negras */

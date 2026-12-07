@@ -14,7 +14,7 @@ function openGame(){if(document.getElementById("xlGame"))return;
  GAME_PAUSED=[].slice.call(document.querySelectorAll("video")).filter(function(v){return !v.paused});GAME_PAUSED.forEach(function(v){try{v.pause()}catch(e){}});
  var d=document.createElement("div");d.id="xlGame";
  d.style.cssText="position:fixed;inset:0;z-index:2147483000;background:#0b1620";
- var f=document.createElement("iframe");var gk=gameKind();f.src=gk==="bike"?"../juegos/en-bici/":gk==="dog"?"../juegos/con-perro/":"../juegos/a-pie/";f.title=gameTitle();f.setAttribute("allow","autoplay; fullscreen");
+ var f=document.createElement("iframe");var gk=gameKind();f.src=(gk==="bike"?"../juegos/en-bici/":gk==="dog"?"../juegos/con-perro/":"../juegos/a-pie/")+"?v="+Math.floor(Date.now()/60000); /* siempre la última versión del juego */f.title=gameTitle();f.setAttribute("allow","autoplay; fullscreen");
  f.style.cssText="border:0;width:100%;height:100%;display:block";
  var x=document.createElement("button");x.textContent="✕ "+jgT("jg_x");x.setAttribute("aria-label",jgT("jg_x"));
  x.style.cssText="position:absolute;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 6px);z-index:2;background:rgba(7,17,31,.82);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:20px;padding:6px 14px;font:700 12px system-ui,sans-serif";
