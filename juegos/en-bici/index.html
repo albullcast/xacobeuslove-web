@@ -1019,6 +1019,8 @@ function setSound(){if(!AC)return;const s=Progress.data.sound;sfxGain.gain.value
 /* música del autor (carpeta /musica de la web, compartida con la Radio XACOBEUS de la app) */
 const TRACK_LEN={};for(const f in MUSIC_CFG.stages)TRACK_LEN[MUS+f]=MUSIC_CFG.stages[f];
 function trackForStage(si){if(!Object.keys(TRACK_LEN).length)return null;const est=LV.L/(LV.speed*1.08)+14;const all=Object.keys(TRACK_LEN);let ok=all.filter(f=>TRACK_LEN[f]>=est);if(!ok.length)ok=[all.sort((a,b)=>TRACK_LEN[b]-TRACK_LEN[a])[0]];return ok[si%ok.length];}
+/* nunca dos audios a la vez dentro del juego */
+document.addEventListener('play',e=>{const m=e.target;if(!m||m.tagName!=='AUDIO')return;try{for(const k in Music.els){const o=Music.els[k];if(o!==m&&!o.paused)o.pause();}}catch(_){} },true);
 const Music={el:null,els:{},cur:null,want:'menu',vol:.6,
  stopAll(){for(const k in this.els)this.els[k].pause();},
  tracks:{menu:MUS+MUSIC_CFG.menu},

@@ -84,6 +84,9 @@ function build(){var id=cur()&&cur().id;Q=order();var s=st();mix=!!s.mix;var wan
  if(!A.src&&j>=0&&s.pos){A.src=BASE+Q[qi].f;A.preload="metadata";A.addEventListener("loadedmetadata",function f(){A.removeEventListener("loadedmetadata",f);try{A.currentTime=Math.min(s.pos,(A.duration||9999)-2)}catch(e){}})}}
 /* ---------- convivencia con vídeos con sonido y con los juegos ---------- */
 document.addEventListener("play",function(e){var v=e.target;if(v&&v.tagName==="VIDEO"&&!v.muted&&!A.paused)A.pause()},true);
+/* con el juego abierto no puede sonar nada de la app por debajo (vídeos de modo, inicio, radio) */
+document.addEventListener("play",function(e){var m=e.target;if(m&&m!==A&&(m.tagName==="VIDEO"||m.tagName==="AUDIO")&&document.getElementById("xlGame")){try{m.pause()}catch(x){}}},true);
+A.addEventListener("play",function(){if(document.getElementById("xlGame"))A.pause()});
 document.addEventListener("volumechange",function(e){var v=e.target;if(v&&v.tagName==="VIDEO"&&!v.muted&&!v.paused&&!A.paused)A.pause()},true);
 if(typeof openGame==="function"){var _og=openGame;openGame=function(){wasOnBeforeGame=!A.paused;A.pause();var r=_og.apply(this,arguments);ui();return r};var gb=document.getElementById("gameBtn");if(gb)gb.onclick=openGame}
 if(typeof closeGame==="function"){var _cg=closeGame;closeGame=function(){var r=_cg.apply(this,arguments);if(wasOnBeforeGame){wasOnBeforeGame=false;var p=A.play();if(p&&p.catch)p.catch(function(){})}ui();return r}}
