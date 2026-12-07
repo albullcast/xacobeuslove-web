@@ -25,7 +25,9 @@ function load(){if(LIST)return Promise.resolve(LIST);
 function isDogMode(){try{return typeof curMode==="function"&&curMode()==="dog"}catch(e){return false}}
 function order(){var dog=LIST.filter(function(c){return c.dog}),gen=LIST.filter(function(c){return!c.dog});return isDogMode()?dog.concat(gen):gen.concat(dog)}
 function cur(){return Q[qi]}
-function playAt(i){if(!Q.length)return;qi=(i+Q.length)%Q.length;var c=cur();A.src=BASE+c.f;A.preload="auto";sv({id:c.id,pos:0});
+/* versión de la canción en el idioma de la app, si existe (radio.json: "v":{"en":"archivo_en.mp3",...}); si no, la original */
+function fileOf(c){try{var l=(window.S&&S.lang)||"es";if(c.v&&c.v[l])return c.v[l]}catch(e){}return c.f}
+function playAt(i){if(!Q.length)return;qi=(i+Q.length)%Q.length;var c=cur();A.src=BASE+fileOf(c);A.preload="auto";sv({id:c.id,pos:0});
  var p=A.play();if(p&&p.catch)p.catch(function(){});meta();ui()}
 function toggle(){if(!Q.length)return;if(!A.src||A.src==="about:blank"){playAt(qi);return}if(A.paused){var p=A.play();if(p&&p.catch)p.catch(function(){})}else A.pause();ui()}
 function next(){if(mix&&Q.length>2){var j;do{j=Math.floor(Math.random()*Q.length)}while(j===qi);playAt(j)}else playAt(qi+1)}
@@ -84,7 +86,7 @@ function openSheet(){var sh=document.getElementById("rdSheet");if(sh)return;sh=d
 function closeSheet(){var sh=document.getElementById("rdSheet");if(sh)sh.remove()}
 window.addEventListener("popstate",function(){if(document.getElementById("rdSheet"))closeSheet()});
 function build(){var id=cur()&&cur().id;Q=order();var s=st();mix=!!s.mix;var want=id||s.id;var j=-1;Q.forEach(function(c,i){if(c.id===want)j=i});qi=j>=0?j:0;
- if(!A.src&&j>=0&&s.pos){A.src=BASE+Q[qi].f;A.preload="metadata";A.addEventListener("loadedmetadata",function f(){A.removeEventListener("loadedmetadata",f);try{A.currentTime=Math.min(s.pos,(A.duration||9999)-2)}catch(e){}})}}
+ if(!A.src&&j>=0&&s.pos){A.src=BASE+fileOf(Q[qi]);A.preload="metadata";A.addEventListener("loadedmetadata",function f(){A.removeEventListener("loadedmetadata",f);try{A.currentTime=Math.min(s.pos,(A.duration||9999)-2)}catch(e){}})}}
 /* ---------- convivencia con vídeos con sonido y con los juegos ---------- */
 document.addEventListener("play",function(e){var v=e.target;if(v&&v.tagName==="VIDEO"&&!v.muted&&!A.paused)A.pause()},true);
 /* con el juego abierto no puede sonar nada de la app por debajo (vídeos de modo, inicio, radio) */
