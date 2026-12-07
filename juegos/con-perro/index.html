@@ -463,13 +463,10 @@ function buildDog(cfg){const mk=f=>{const g=new Geo();f(g);return upload(g);};co
   g.add(P_SPH(18),[0,.01,-.24],[0,0,0],[.18,.18,.18],Wt,0);     /* cadera */
   g.add(P_SPH(16),[0,.1,.33],[-.5,0,0],[.12,.15,.12],Wt,0);       /* cuello fuerte */
   g.add(P_SPH(14),[0,-.08,.2],[0,0,0],[.15,.12,.15],DOGC.wS,0);   /* pecho bajo */
-  /* manchas negras como en la lámina: parche en la espalda que baja por el costado en forma de rayo, nalgas negras y motitas */
-  g.add(P_SPH(18),[0,.085,-.03],[0,0,0],[.2,.15,.13],K,0);          /* parche de la espalda */
-  for(const sd of [-1,1]){
-   g.add(P_SPH(14),[sd*.13,.0,-.02],[0,0,sd*.1],[.085,.15,.11],K,0);    /* baja por el costado */
-   g.add(P_SPH(10),[sd*.17,-.1,.03],[.45,0,sd*.15],[.04,.07,.05],K,0);  /* punta del rayo hacia delante */
-   g.add(P_SPH(10),[sd*.165,-.08,-.09],[-.5,0,sd*.15],[.04,.075,.045],K,0);/* punta del rayo hacia atrás */
-   g.add(P_SPH(14),[sd*.1,.06,-.27],[0,0,0],[.1,.12,.12],K,0);}         /* nalgas negras */
+  /* manchas negras como en las fotos: silla negra detrás del cuello que baja por los costados, culo negro hasta el muslo, una mancha redonda en el costado y motitas */
+  g.add(P_SPH(22),[0,.04,.11],[0,0,0],[.232,.2,.15],K,0);            /* silla detrás de la cruz */
+  g.add(P_SPH(22),[0,.03,-.27],[0,0,0],[.192,.183,.165],K,0);         /* culo negro */
+  g.add(P_SPH(12),[-.2,-.03,-.1],[0,0,0],[.028,.045,.05],K,0);        /* mancha redonda del costado */
   g.add(P_SPH(10),[0,.11,-.3],[0,0,0],[.07,.07,.08],K,0);               /* base de la cola */
   for(const [x,y,z] of [[-.15,-.05,.15],[.14,-.06,.2],[-.18,.0,-.17],[.19,-.04,-.18],[.08,-.13,.12],[-.07,-.14,-.12],[.06,.16,.18],[-.08,.15,.12],[.12,.12,.08],[-.13,.1,.2],[.17,.03,-.1],[-.17,-.06,.05],[.05,.15,-.17],[-.1,.12,-.22],[.15,-.1,.05],[-.12,-.1,-.06]])g.add(P_SPH(8),[x,y,z],[0,0,0],[.02,.017,.02],K,0); /* motitas negras por el cuerpo, como en el vídeo */
   /* sin arnés ni pañuelo: Whitey tal cual */
@@ -485,7 +482,7 @@ function buildDog(cfg){const mk=f=>{const g=new Geo();f(g);return upload(g);};co
   /* antifaz negro simétrico como el de Whitey: los dos ojos y las dos orejas en negro, lista blanca en la frente y hocico blanco */
   /* capucha negra de Whitey (ojos, frente, orejas y lados de la cara) con UNA línea blanca fina y lisa de entre los ojos a la nuca */
   g.add(P_SPH(24),[0,.085,.0],[0,0,0],[.19,.158,.166],K,0);
-  g.add(P_TORUS(.1625,.0105,2.25),[0,.085,0],[0,-Math.PI/2,0],[1.4,1,1],Wt,0); /* línea blanca lisa */
+  g.add(P_SPH(32),[0,.085,0],[0,0,0],[.085,.158*1.015,.166*1.015],Wt,0); /* línea blanca pintada en el pelo, de la trufa a la nuca */
   for(const s of [-1,1]){g.add(P_SPH(12),[s*.08,.1,.158],[0,0,0],[.03,.032,.022],DOGC.eye,7);
    g.add(P_SPH(6),[s*.08+.008,.113,.177],[0,0,0],[.009,.009,.006],[1,1,1],9);
    g.add(P_SPH(10),[s*.14,.17,-.03],[.2,0,s*.55],[.085,.026,.07],K,0);   /* orejas «rosa», pequeñas y dobladas, negras */
@@ -496,10 +493,10 @@ function buildDog(cfg){const mk=f=>{const g=new Geo();f(g);return upload(g);};co
   g.add(P_SPH(10),[0,-.41,.0],[0,0,0],[.055,.035,.07],Wt,0);});
  const legHK=mk(g=>{g.add(P_SPH(12),[0,-.04,-.01],[0,0,0],[.092,.13,.112],K,0);g.add(P_CYL(.06,.046,10),[0,-.22,-.03],[.15,0,0],[1,.34,1],Wt,0);
   g.add(P_SPH(10),[0,-.41,.0],[0,0,0],[.055,.035,.07],Wt,0);});
- const tail=mk(g=>{g.add(P_CYL(.016,.04,8),[0,.11,0],[0,0,0],[1,.23,1],Wt,0);g.add(P_CYL(.008,.017,8),[0,.31,.04],[.45,0,0],[1,.2,1],Wt,0);}); /* cola larga y fina, blanca, como en el vídeo */
+ const tail=mk(g=>{g.add(P_CYL(.016,.04,8),[0,.11,0],[0,0,0],[1,.23,1],K,0);g.add(P_CYL(.008,.017,8),[0,.31,.04],[.45,0,0],[1,.2,1],Wt,0);}); /* cola larga y fina, negra con la punta blanca, como en las fotos */
  const node=(mesh,t)=>({mesh,t,r:[0,0,0],s:[1,1,1],ch:[],M:null});
  const root=node(null,[0,0,0]),pelvis=node(body,[0,.46,0]),headN=node(head,[0,.17,.42]);headN.s=[1.18,1.18,1.18];const _h=headN,
-  aL=node(legF,[-.115,-.03,.24]),aR=node(legF,[.115,-.03,.24]),lL=node(legH,[-.11,-.03,-.27]),lR=node(legHK,[.11,-.03,-.27]),tl=node(tail,[0,.1,-.4]);
+  aL=node(legF,[-.115,-.03,.24]),aR=node(legF,[.115,-.03,.24]),lL=node(legHK,[-.11,-.03,-.27]),lR=node(legHK,[.11,-.03,-.27]),tl=node(tail,[0,.1,-.4]);
  root.ch.push(pelvis);pelvis.ch.push(headN,aL,aR,lL,lR,tl);
  return{cfg,root,pelvis,head:headN,aL,aR,lL,lR,tail:tl,shadow:null};}
 let barkT=-9;function bark(){tone(560,.07,'sawtooth',.13,.55);tone(470,.09,'square',.08,.5,.09);}
