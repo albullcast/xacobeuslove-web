@@ -483,14 +483,11 @@ function buildDog(cfg){const mk=f=>{const g=new Geo();f(g);return upload(g);};co
   g.add(P_SPH(10),[0,-.06,.19],[0,0,0],[.07,.03,.06],[.35,.08,.1],7); /* boca abierta */
   g.add(P_SPH(12),[0,-.105,.215],[.55,0,0],[.05,.018,.085],DOGC.pink,7);  /* lengua fuera */
   /* antifaz negro simétrico como el de Whitey: los dos ojos y las dos orejas en negro, lista blanca en la frente y hocico blanco */
-  for(const s of [-1,1]){g.add(P_SPH(16),[s*.1,.09,.045],[0,0,s*.2],[.1,.098,.112],K,0);
-   g.add(P_SPH(12),[s*.115,.14,-.03],[0,0,0],[.085,.07,.105],K,0);}
-    g.add(P_SPH(12),[0,.12,.075],[-.3,0,0],[.04,.12,.095],Wt,0);      /* lista blanca de la frente */
-  g.add(P_SPH(10),[0,.18,-.02],[0,0,0],[.036,.05,.13],Wt,0);
-  for(const s of [-1,1])g.add(P_SPH(12),[s*.125,.03,.06],[0,0,0],[.075,.08,.08],K,0); /* el oscuro baja por los carrillos */
-  for(const s of [-1,1]){g.add(P_SPH(12),[s*.072,.1,.142],[0,0,0],[.03,.032,.02],DOGC.eye,7);
-   g.add(P_SPH(6),[s*.072+.01,.112,.158],[0,0,0],[.009,.009,.006],[1,1,1],9);
-   g.add(P_SPH(10),[s*.14,.17,-.03],[.2,0,s*.55],[.07,.022,.055],K,0);   /* orejas «rosa», pequeñas y dobladas, negras */
+  for(const s of [-1,1]){g.add(P_SPH(16),[s*.097,.1,.035],[0,0,s*.2],[.097,.09,.113],K,0);
+   g.add(P_SPH(12),[s*.11,.13,-.035],[0,0,0],[.09,.078,.11],K,0);}
+  for(const s of [-1,1]){g.add(P_SPH(12),[s*.088,.1,.142],[0,0,0],[.028,.03,.02],DOGC.eye,7);
+   g.add(P_SPH(6),[s*.088+.008,.112,.158],[0,0,0],[.009,.009,.006],[1,1,1],9);
+   g.add(P_SPH(10),[s*.14,.17,-.03],[.2,0,s*.55],[.085,.026,.07],K,0);   /* orejas «rosa», pequeñas y dobladas, negras */
    g.add(P_SPH(8),[s*.19,.135,.0],[.3,0,s*1.25],[.045,.018,.04],K,0);}});
  const legF=mk(g=>{g.add(P_SPH(12),[0,-.04,0],[0,0,0],[.085,.12,.09],Wt,0);g.add(P_CYL(.058,.05,10),[0,-.22,0],[0,0,0],[1,.36,1],Wt,0);
   g.add(P_SPH(10),[0,-.41,.035],[0,0,0],[.055,.035,.07],Wt,0);});
