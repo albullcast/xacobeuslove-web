@@ -1175,6 +1175,9 @@ const Music={el:null,els:{},cur:null,want:'menu',vol:.6,
   for(const k in this.els){const o=this.els[k];if(o!==e&&!o.paused)o.pause();} /* nunca dos canciones a la vez */
   e.volume=Math.min(1,(state==='paused'||state==='lost'?.3:1)*volM());
   if(Progress.data.sound===1&&volM()>0&&!document.hidden&&state!=='video'){const p=e.play();if(p&&p.catch)p.catch(()=>{});}else e.pause();}};
+/* vigilante: nunca dos músicas a la vez dentro del juego, ni música con la pestaña oculta */
+setInterval(()=>{try{for(const k in Music.els){const o=Music.els[k];if(!o.paused&&(o!==Music.el||document.hidden||Progress.data.sound!==1||state==='video'))o.pause();}
+ if(typeof vidEl!=='undefined'&&vidEl&&!vidEl.paused&&!vidEl.muted&&state!=='video')vidEl.muted=true;}catch(e){}},500);
 function tone(f,d,type='sine',v=.4,slide=0,t0=0){if(!AC||Progress.data.sound===0)return;const t=AC.currentTime+t0,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(f*slide,t+d);
  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(sfxGain);o.start(t);o.stop(t+d+.02);}
 const SFX={shell(c){const b=880*Math.pow(2,Math.min(c,12)/24);tone(b,.12,'triangle',.3);tone(b*1.5,.16,'sine',.2,0,.05);},

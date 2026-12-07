@@ -3,16 +3,16 @@
    para añadir una canción basta con copiar el mp3 y añadir su línea en radio.json. */
 (function(){
 var RT={
- es:{rd:"Radio XACOBEUS",rd_sub:"La música de XACOBEUSLOVE para tu Camino",rd_all:"Para el Camino",rd_dog:"Whitey 🐾",rd_mix:"Aleatorio",rd_play:"Reproducir",rd_pause:"Pausa",rd_next:"Siguiente",rd_prev:"Anterior",rd_close:"Cerrar",rd_err:"No se pudo cargar la radio. Revisa la conexión.",rd_open:"Abrir Radio XACOBEUS",rd_n:"canciones"},
- gl:{rd_sub:"A música de XACOBEUSLOVE para o teu Camiño",rd_all:"Para o Camiño",rd_mix:"Ao chou",rd_play:"Reproducir",rd_pause:"Pausa",rd_next:"Seguinte",rd_prev:"Anterior",rd_close:"Pechar",rd_err:"Non se puido cargar a radio. Revisa a conexión.",rd_open:"Abrir Radio XACOBEUS",rd_n:"cancións"},
- en:{rd:"Radio XACOBEUS",rd_sub:"XACOBEUSLOVE music for your Camino",rd_all:"For the Camino",rd_dog:"Whitey 🐾",rd_mix:"Shuffle",rd_play:"Play",rd_pause:"Pause",rd_next:"Next",rd_prev:"Previous",rd_close:"Close",rd_err:"Couldn't load the radio. Check your connection.",rd_open:"Open Radio XACOBEUS",rd_n:"songs"},
- pt:{rd_sub:"A música de XACOBEUSLOVE para o teu Caminho",rd_all:"Para o Caminho",rd_mix:"Aleatório",rd_play:"Tocar",rd_pause:"Pausa",rd_next:"Seguinte",rd_prev:"Anterior",rd_close:"Fechar",rd_n:"músicas"},
- fr:{rd_sub:"La musique de XACOBEUSLOVE pour ton Chemin",rd_all:"Pour le Chemin",rd_mix:"Aléatoire",rd_play:"Lecture",rd_pause:"Pause",rd_next:"Suivante",rd_prev:"Précédente",rd_close:"Fermer",rd_n:"chansons"},
- it:{rd_sub:"La musica di XACOBEUSLOVE per il tuo Cammino",rd_all:"Per il Cammino",rd_mix:"Casuale",rd_play:"Riproduci",rd_pause:"Pausa",rd_next:"Successiva",rd_prev:"Precedente",rd_close:"Chiudi",rd_n:"canzoni"},
- de:{rd_sub:"XACOBEUSLOVE-Musik für deinen Jakobsweg",rd_all:"Für den Weg",rd_mix:"Zufall",rd_play:"Abspielen",rd_pause:"Pause",rd_next:"Weiter",rd_prev:"Zurück",rd_close:"Schließen",rd_n:"Lieder"},
- ja:{rd_sub:"あなたの巡礼路のためのXACOBEUSLOVEの音楽",rd_all:"巡礼路のために",rd_mix:"シャッフル",rd_play:"再生",rd_pause:"一時停止",rd_next:"次へ",rd_prev:"前へ",rd_close:"閉じる",rd_n:"曲"},
- ko:{rd_sub:"당신의 순례길을 위한 XACOBEUSLOVE 음악",rd_all:"순례길을 위해",rd_mix:"셔플",rd_play:"재생",rd_pause:"일시정지",rd_next:"다음",rd_prev:"이전",rd_close:"닫기",rd_n:"곡"},
- zh:{rd_sub:"为你的朝圣之路准备的XACOBEUSLOVE音乐",rd_all:"为朝圣之路",rd_mix:"随机播放",rd_play:"播放",rd_pause:"暂停",rd_next:"下一首",rd_prev:"上一首",rd_close:"关闭",rd_n:"首歌"}};
+ es:{rd:"Radio XACOBEUS",rd_lang:"Idioma de las canciones",rd_soon:"pronto",rd_sub:"La música de XACOBEUSLOVE para tu Camino",rd_all:"Para el Camino",rd_dog:"Whitey 🐾",rd_mix:"Aleatorio",rd_play:"Reproducir",rd_pause:"Pausa",rd_next:"Siguiente",rd_prev:"Anterior",rd_close:"Cerrar",rd_err:"No se pudo cargar la radio. Revisa la conexión.",rd_open:"Abrir Radio XACOBEUS",rd_n:"canciones"},
+ gl:{rd_lang:"Idioma das cancións",rd_soon:"axiña",rd_sub:"A música de XACOBEUSLOVE para o teu Camiño",rd_all:"Para o Camiño",rd_mix:"Ao chou",rd_play:"Reproducir",rd_pause:"Pausa",rd_next:"Seguinte",rd_prev:"Anterior",rd_close:"Pechar",rd_err:"Non se puido cargar a radio. Revisa a conexión.",rd_open:"Abrir Radio XACOBEUS",rd_n:"cancións"},
+ en:{rd:"Radio XACOBEUS",rd_lang:"Song language",rd_soon:"soon",rd_sub:"XACOBEUSLOVE music for your Camino",rd_all:"For the Camino",rd_dog:"Whitey 🐾",rd_mix:"Shuffle",rd_play:"Play",rd_pause:"Pause",rd_next:"Next",rd_prev:"Previous",rd_close:"Close",rd_err:"Couldn't load the radio. Check your connection.",rd_open:"Open Radio XACOBEUS",rd_n:"songs"},
+ pt:{rd_lang:"Idioma das canções",rd_soon:"em breve",rd_sub:"A música de XACOBEUSLOVE para o teu Caminho",rd_all:"Para o Caminho",rd_mix:"Aleatório",rd_play:"Tocar",rd_pause:"Pausa",rd_next:"Seguinte",rd_prev:"Anterior",rd_close:"Fechar",rd_n:"músicas"},
+ fr:{rd_lang:"Langue des chansons",rd_soon:"bientôt",rd_sub:"La musique de XACOBEUSLOVE pour ton Chemin",rd_all:"Pour le Chemin",rd_mix:"Aléatoire",rd_play:"Lecture",rd_pause:"Pause",rd_next:"Suivante",rd_prev:"Précédente",rd_close:"Fermer",rd_n:"chansons"},
+ it:{rd_lang:"Lingua delle canzoni",rd_soon:"presto",rd_sub:"La musica di XACOBEUSLOVE per il tuo Cammino",rd_all:"Per il Cammino",rd_mix:"Casuale",rd_play:"Riproduci",rd_pause:"Pausa",rd_next:"Successiva",rd_prev:"Precedente",rd_close:"Chiudi",rd_n:"canzoni"},
+ de:{rd_lang:"Sprache der Songs",rd_soon:"bald",rd_sub:"XACOBEUSLOVE-Musik für deinen Jakobsweg",rd_all:"Für den Weg",rd_mix:"Zufall",rd_play:"Abspielen",rd_pause:"Pause",rd_next:"Weiter",rd_prev:"Zurück",rd_close:"Schließen",rd_n:"Lieder"},
+ ja:{rd_lang:"曲の言語",rd_soon:"近日公開",rd_sub:"あなたの巡礼路のためのXACOBEUSLOVEの音楽",rd_all:"巡礼路のために",rd_mix:"シャッフル",rd_play:"再生",rd_pause:"一時停止",rd_next:"次へ",rd_prev:"前へ",rd_close:"閉じる",rd_n:"曲"},
+ ko:{rd_lang:"노래 언어",rd_soon:"곧 공개",rd_sub:"당신의 순례길을 위한 XACOBEUSLOVE 음악",rd_all:"순례길을 위해",rd_mix:"셔플",rd_play:"재생",rd_pause:"일시정지",rd_next:"다음",rd_prev:"이전",rd_close:"닫기",rd_n:"곡"},
+ zh:{rd_lang:"歌曲语言",rd_soon:"即将推出",rd_sub:"为你的朝圣之路准备的XACOBEUSLOVE音乐",rd_all:"为朝圣之路",rd_mix:"随机播放",rd_play:"播放",rd_pause:"暂停",rd_next:"下一首",rd_prev:"上一首",rd_close:"关闭",rd_n:"首歌"}};
 for(var l in RT){if(window.L&&L[l])for(var k in RT[l])if(!L[l][k])L[l][k]=RT[l][k];}
 function tt(k){try{return t(k)}catch(e){return(RT.es[k]||k)}}
 var BASE="../musica/",LIST=null,Q=[],qi=0,mix=false,wasOnBeforeGame=false,KEY="xl_radio_v1";
@@ -27,7 +27,12 @@ function order(){var dog=LIST.filter(function(c){return c.dog}),gen=LIST.filter(
 function cur(){return Q[qi]}
 /* versión de la canción en el idioma de la app, si existe (radio.json: "v":{"en":"archivo_en.mp3",...}); si no, la original */
 function urlOf(c){var f=fileOf(c);return /^https?:/.test(f)?f:BASE+f}
-function fileOf(c){try{var l=(window.S&&S.lang)||"es";if(c.v&&c.v[l])return c.v[l]}catch(e){}return c.f}
+function rLang(){var r=st().rl;if(r)return r;try{return(window.S&&S.lang)||"es"}catch(e){return"es"}}
+function fileOf(c){try{var l=rLang();if(l!=="orig"&&c.v&&c.v[l])return c.v[l]}catch(e){}return c.f}
+/* idiomas de las versiones: se pueden escuchar en cualquiera desde la propia radio */
+var RL=[["orig","🎤 Original"],["gl","Galego"],["pt","Português"],["fr","Français"],["de","Deutsch"],["it","Italiano"],["ja","日本語"],["ko","한국어"],["zh","中文"]];
+function avail(){var a={orig:1};(LIST||[]).forEach(function(c){if(c.v)for(var k in c.v)a[k]=1});return a}
+function setRL(l){sv({rl:l});var c=cur();if(c&&A.src&&A.src!=="about:blank"){var was=!A.paused,t0=A.currentTime||0,nu=urlOf(c);if(A.src.indexOf(fileOf(c))<0){A.src=nu;A.addEventListener("loadedmetadata",function f(){A.removeEventListener("loadedmetadata",f);try{A.currentTime=Math.min(t0,(A.duration||9999)-1)}catch(e){}},{once:true});if(was){var p=A.play();if(p&&p.catch)p.catch(function(){})}}}var sh=document.getElementById("rdSheet");if(sh)fillSheet(sh)}
 function playAt(i){if(!Q.length)return;qi=(i+Q.length)%Q.length;var c=cur();A.src=urlOf(c);A.preload="auto";sv({id:c.id,pos:0});
  var p=A.play();if(p&&p.catch)p.catch(function(){});meta();ui()}
 function toggle(){if(!Q.length)return;if(!A.src||A.src==="about:blank"){playAt(qi);return}if(A.paused){var p=A.play();if(p&&p.catch)p.catch(function(){})}else A.pause();ui()}
@@ -57,7 +62,8 @@ var css=document.createElement("style");css.textContent=
 "#rdSheet .gh{font:800 12px system-ui,sans-serif;letter-spacing:1px;text-transform:uppercase;color:#F5B800;margin:14px 2px 6px}"+
 "#rdSheet .it{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:rgba(255,255,255,.05);color:#fff;border-radius:14px;padding:11px 12px;margin:0 0 6px;font:600 15px system-ui,sans-serif;cursor:pointer}"+
 "#rdSheet .it.cur{background:rgba(245,184,0,.18);box-shadow:inset 0 0 0 2px #F5B800}#rdSheet .it .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#rdSheet .it .d{opacity:.6;font-size:12px}"+
-"body.rdHide #rdFab,body.rdHide #rdBar{display:none}";
+"body.rdHide #rdFab,body.rdHide #rdBar{display:none}"+
+"#rdSheet .rl{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}#rdSheet .rl button{border:0;border-radius:18px;padding:8px 12px;font:700 13px system-ui,sans-serif;background:rgba(255,255,255,.1);color:#fff;cursor:pointer}#rdSheet .rl button.on{background:#F5B800;color:#10202e}#rdSheet .rl button.off{opacity:.45;cursor:default}#rdSheet .rl i{font-style:normal;font-size:10px;opacity:.8;margin-left:4px}";
 document.head.appendChild(css);
 function fmt(s){s=Math.round(s||0);return Math.floor(s/60)+":"+("0"+s%60).slice(-2)}
 function ui(){var fab=document.getElementById("rdFab");if(!fab){fab=document.createElement("button");fab.id="rdFab";fab.type="button";fab.textContent="📻";fab.onclick=openSheet;document.body.appendChild(fab)}
@@ -75,9 +81,12 @@ function fillSheet(sh){if(!LIST)return;var c=cur(),playing=!A.paused&&!!A.src;
  var groups=isDogMode()?[["rd_dog",dog],["rd_all",gen]]:[["rd_all",gen],["rd_dog",dog]];
  var h='<h3>📻 '+esc2(tt("rd"))+'</h3><div class="sub">'+esc2(tt("rd_sub"))+' · '+LIST.length+' '+esc2(tt("rd_n"))+'</div>'+
   '<div class="ctl"><button type="button" class="pp">'+(playing?"⏸ "+esc2(tt("rd_pause")):"▶ "+esc2(tt("rd_play")))+'</button><button type="button" class="nx" aria-label="'+esc2(tt("rd_next"))+'">⏭</button><button type="button" class="mx'+(mix?" on":"")+'">🔀 '+esc2(tt("rd_mix"))+'</button><button type="button" class="x" aria-label="'+esc2(tt("rd_close"))+'">✕</button></div>';
+ var av=avail(),cl=rLang();if(cl!=="orig"&&!av[cl])cl="orig";
+ h+='<div class="gh">🌍 '+esc2(tt("rd_lang"))+'</div><div class="rl">'+RL.map(function(x){var ok=!!av[x[0]];return'<button type="button" data-l="'+x[0]+'" class="'+(x[0]===cl?"on":"")+(ok?"":" off")+'"'+(ok?"":' disabled title="'+esc2(tt("rd_soon"))+'"')+'>'+esc2(x[1])+(ok?"":' <i>'+esc2(tt("rd_soon"))+'</i>')+'</button>'}).join("")+'</div>';
  groups.forEach(function(g){if(g[1].length)h+='<div class="gh">'+esc2(tt(g[0]))+'</div>'+g[1].map(row).join("")});
  var box=sh.querySelector(".box"),y=box.scrollTop;box.innerHTML=h;box.scrollTop=y;
  box.querySelector(".pp").onclick=toggle;box.querySelector(".nx").onclick=next;box.querySelector(".x").onclick=closeSheet;
+ [].forEach.call(box.querySelectorAll(".rl button:not([disabled])"),function(b){b.onclick=function(){setRL(b.dataset.l)}});
  box.querySelector(".mx").onclick=function(){mix=!mix;sv({mix:mix});fillSheet(sh)};
  [].forEach.call(box.querySelectorAll(".it"),function(b){b.onclick=function(){var i=+b.dataset.i;if(i===qi&&A.src)toggle();else playAt(i)}})}
 function openSheet(){var sh=document.getElementById("rdSheet");if(sh)return;sh=document.createElement("div");sh.id="rdSheet";sh.innerHTML='<div class="box"><h3>📻 '+esc2(tt("rd"))+'</h3><div class="sub">…</div></div>';
