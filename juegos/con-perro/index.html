@@ -483,11 +483,9 @@ function buildDog(cfg){const mk=f=>{const g=new Geo();f(g);return upload(g);};co
   g.add(P_SPH(10),[0,-.06,.19],[0,0,0],[.07,.03,.06],[.35,.08,.1],7); /* boca abierta */
   g.add(P_SPH(12),[0,-.105,.215],[.55,0,0],[.05,.018,.085],DOGC.pink,7);  /* lengua fuera */
   /* antifaz negro simétrico como el de Whitey: los dos ojos y las dos orejas en negro, lista blanca en la frente y hocico blanco */
-  for(const s of [-1,1]){g.add(P_SPH(16),[s*.072,.1,.055],[0,0,s*.15],[.1,.098,.11],K,0);
-   g.add(P_SPH(12),[s*.11,.13,-.035],[0,0,0],[.09,.078,.11],K,0);}
-  for(const s of [-1,1])g.add(P_SPH(12),[s*.122,.03,.05],[0,0,s*.1],[.072,.085,.09],K,0); /* lo negro baja por los lados de la cara hasta la mandíbula */
-  g.add(P_SPH(12),[0,.115,.058],[-.25,0,0],[.02,.1,.105],Wt,0);   /* línea blanca fina entre los ojos */
-  for(let i=0;i<9;i++){const a=.15+i*.19,R=.138;g.add(P_SPH(10),[0,.07+Math.sin(a)*R*1.0+.004,Math.cos(a)*R*.98+.004],[a-1.57,0,0],[.024+i*.002,.028,.034],Wt,0);} /* línea blanca de los ojos a la nuca, como la pintó el autor */
+  /* capucha negra de Whitey (ojos, frente, orejas y lados de la cara) con UNA línea blanca fina y lisa de entre los ojos a la nuca */
+  g.add(P_SPH(24),[0,.085,.0],[0,0,0],[.19,.158,.166],K,0);
+  g.add(P_TORUS(.1625,.0105,2.25),[0,.085,0],[0,-Math.PI/2,0],[1.4,1,1],Wt,0); /* línea blanca lisa */
   for(const s of [-1,1]){g.add(P_SPH(12),[s*.08,.1,.158],[0,0,0],[.03,.032,.022],DOGC.eye,7);
    g.add(P_SPH(6),[s*.08+.008,.113,.177],[0,0,0],[.009,.009,.006],[1,1,1],9);
    g.add(P_SPH(10),[s*.14,.17,-.03],[.2,0,s*.55],[.085,.026,.07],K,0);   /* orejas «rosa», pequeñas y dobladas, negras */
@@ -1058,7 +1056,7 @@ function setSound(){if(!AC)return;const s=Progress.data.sound;sfxGain.gain.value
 const TRACK_LEN={};for(const f in MUSIC_CFG.stages)TRACK_LEN[MUS+f]=MUSIC_CFG.stages[f];
 function trackForStage(si){if(!Object.keys(TRACK_LEN).length)return null;const est=LV.L/(LV.speed*1.08)+14;const all=Object.keys(TRACK_LEN);let ok=all.filter(f=>TRACK_LEN[f]>=est);if(!ok.length)ok=[all.sort((a,b)=>TRACK_LEN[b]-TRACK_LEN[a])[0]];return ok[si%ok.length];}
 /* nunca dos audios a la vez dentro del juego */
-document.addEventListener('play',e=>{const m=e.target;if(!m||m.tagName!=='AUDIO')return;try{for(const k in Music.els){const o=Music.els[k];if(o!==m&&!o.paused)o.pause();}}catch(_){} },true);
+document.addEventListener('play',e=>{const m=e.target;if(!m||(m.tagName!=='AUDIO'&&!(m.tagName==='VIDEO'&&!m.muted)))return;try{for(const k in Music.els){const o=Music.els[k];if(o!==m&&!o.paused)o.pause();}if(m.tagName==='AUDIO'&&typeof vidEl!=='undefined'&&vidEl!==m&&!vidEl.muted&&!vidEl.paused)vidEl.muted=true;if(typeof vidSrc!=='undefined'&&vidSrc&&m.tagName==='AUDIO'){try{vidSrc.stop()}catch(_){}vidSrc=null;}}catch(_){} },true);
 const Music={el:null,els:{},cur:null,want:'menu',vol:.6,
  stopAll(){for(const k in this.els)this.els[k].pause();},
  tracks:{menu:MUS+MUSIC_CFG.menu},

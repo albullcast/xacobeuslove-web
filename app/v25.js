@@ -94,6 +94,14 @@ if(typeof closeGame==="function"){var _cg=closeGame;closeGame=function(){var r=_
 if(typeof setMode==="function"){var _sm=setMode;setMode=function(){var r=_sm.apply(this,arguments);if(LIST){var c=cur();Q=order();if(c)qi=Math.max(0,Q.indexOf(c))}ui();return r}}
 if(typeof drawNav==="function"){var _dn=drawNav;drawNav=function(){var r=_dn.apply(this,arguments);ui();return r}}
 if(typeof go==="function"){var _go25=go;go=function(){var r=_go25.apply(this,arguments);ui();return r}}
+/* UN SOLO SONIDO A LA VEZ en toda la app: cuando algo empieza a sonar (radio, vídeo con sonido),
+   todo lo demás que suene se para. Los vídeos sin sonido (fondos) no cuentan. */
+function audible(m){return m&&!m.paused&&!m.muted&&m.volume>0}
+function focusOn(src){var all=[].slice.call(document.querySelectorAll("video,audio"));if(all.indexOf(A)<0)all.push(A);
+ all.forEach(function(m){if(m!==src&&audible(m)){try{if(m.tagName==="VIDEO"&&m.id!=="introVid"&&m.id!=="obVid"){m.muted=true}else m.pause()}catch(e){}}})}
+document.addEventListener("play",function(e){var m=e.target;if(audible(m))focusOn(m)},true);
+document.addEventListener("volumechange",function(e){var m=e.target;if(audible(m))focusOn(m)},true);
+A.addEventListener("play",function(){focusOn(A)});
 window.xlRadio={open:openSheet,toggle:toggle,next:next,audio:A};
 function boot(){load().then(function(){build();ui()}).catch(function(){ui()})}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
