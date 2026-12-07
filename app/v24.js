@@ -79,7 +79,9 @@ function setDog(on,quiet){if(!S.me)return;on=!!on;if(!!S.me.dog===on)return;S.me
  if(!quiet){try{buzz(12)}catch(e){}toast(t(on?"dg_on":"dg_off"))}}
 function setMode(m){if(!S.me)return;var was=curMode();if(m===was)return;
  if(m==="bike"){setDog(false,true);if(typeof setBike==="function")setBike(true);}
- else{setDog(m==="dog",m!=="dog");if(typeof isBike==="function"&&isBike())setBike(false);else{dogBody();modeSw();go(S.tab==="conv"?"chat":S.tab)}}
+ else{setDog(m==="dog",true);if(typeof isBike==="function"&&isBike()){window._xlNoWalkSplash=(m==="dog");dogBody();try{setBike(false)}finally{window._xlNoWalkSplash=false}}else{dogBody();modeSw();go(S.tab==="conv"?"chat":S.tab)}
+  if(m==="dog"){try{buzz(12)}catch(e){}document.querySelectorAll(".toast").forEach(function(x){x.remove()});toast(t("dg_on"))}
+  else if(m==="walk"&&was==="dog"){document.querySelectorAll(".toast").forEach(function(x){x.remove()});try{buzz(12);if(typeof walkSplash==="function")walkSplash()}catch(e){}}}
  dogBody();modeSw();try{var gb=$("gameBtn");if(gb&&typeof gameTitle==="function"){gb.title=gameTitle();gb.setAttribute("aria-label",gb.title)}}catch(e){}}
 function dogBody(){document.body.classList.toggle("dog",isDog())}
 
@@ -213,3 +215,6 @@ try{if(typeof PEOPLE!=="undefined"&&!PEOPLE.some(function(p){return p.id==="dog1
  ".dgfoot{font-size:11.5px;color:var(--mut);margin:6px 2px 18px;line-height:1.45}"+
  "body.dog .dgb2{background:#1E7E58;color:#fff}";
  document.head.appendChild(s)})();
+
+/* al pasar de bici a perro no debe salir la presentación «a pie» */
+if(typeof walkSplash==="function"){var _walkSplash24=walkSplash;walkSplash=function(){if(window._xlNoWalkSplash)return;return _walkSplash24.apply(this,arguments)}}
