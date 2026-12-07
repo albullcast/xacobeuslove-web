@@ -464,7 +464,8 @@ function buildDog(cfg){const mk=f=>{const g=new Geo();f(g);return upload(g);};co
   g.add(P_SPH(16),[0,.1,.33],[-.5,0,0],[.12,.15,.12],Wt,0);       /* cuello fuerte */
   g.add(P_SPH(14),[0,-.08,.2],[0,0,0],[.15,.12,.15],DOGC.wS,0);   /* pecho bajo */
   /* manchas negras como en las fotos y el vídeo: silla negra detrás de la cruz que rodea el lomo, lomo blanco con motitas, culo negro hasta los muslos y un lunar redondo en el costado */
-  g.add(P_CYL(.232,.2,28,false),[0,.0,.1],[Math.PI/2,0,0],[1,.17,.985],K,0);  /* silla negra pegada al pelo */
+  /* silla negra de bordes redondeados, como una mancha de vaca */
+  g.add(P_SPH(20),[0.000,0.204,0.09],[0,0,-0.0],[0.15,.013,0.095],K,0);g.add(P_SPH(20),[0.132,0.158,0.1],[0,0,-0.698],[0.12,.013,0.09],K,0);g.add(P_SPH(20),[-0.132,0.158,0.1],[0,0,0.698],[0.12,.013,0.09],K,0);g.add(P_SPH(20),[0.207,0.036,0.12],[0,0,-1.396],[0.1,.013,0.08],K,0);g.add(P_SPH(20),[-0.207,0.036,0.12],[0,0,1.396],[0.1,.013,0.08],K,0);g.add(P_SPH(20),[0.202,-0.054,0.14],[0,0,-1.833],[0.07,.013,0.06],K,0);g.add(P_SPH(20),[-0.202,-0.054,0.14],[0,0,1.833],[0.07,.013,0.06],K,0);g.add(P_SPH(20),[0.086,0.185,0.015],[0,0,-0.436],[0.06,.013,0.05],K,0);g.add(P_SPH(20),[-0.171,0.120,0.03],[0,0,0.96],[0.05,.013,0.045],K,0);g.add(P_SPH(20),[0.181,0.104,0.175],[0,0,-1.047],[0.05,.013,0.04],K,0);
   for(const sd of [-1,1])g.add(P_SPH(18),[sd*.085,.045,-.27],[0,0,0],[.118,.145,.13],K,0);   /* nalgas negras, como el primer Whitey, más grandes */
   g.add(P_SPH(18),[0,.1,-.275],[0,0,0],[.13,.095,.11],K,0);                                 /* el negro cruza el culo por arriba, como en las fotos */
   for(const sd of [-1,1])g.add(P_SPH(12),[sd*.192,-.04,-.08],[0,0,0],[.022,.042,.045],K,0);  /* lunar redondo, igual en los dos costados */
