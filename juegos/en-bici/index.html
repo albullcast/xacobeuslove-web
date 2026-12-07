@@ -922,12 +922,13 @@ function audioInit(){if(AC){if(AC.state!=='running')AC.resume().catch(()=>{});re
 function setSound(){if(!AC)return;const s=Progress.data.sound;sfxGain.gain.value=s>0?.5:0;Music.sync();}
 /* música del autor (Suno). Cada momento del juego tiene su pista; al añadir canciones basta con cambiar las rutas. */
 /* duración de cada canción (s): se elige una que dure toda la etapa */
-/* MÚSICA: vacía a la espera de la música nueva del autor. Para añadirla: copiar los mp3 a musica/ y poner aquí 'musica/archivo.mp3':duración_en_segundos */
-const TRACK_LEN={};
+/*MUSICA*/const MUS='../../musica/',MUSIC_CFG={menu:'xacobeus_love.mp3',celeb:'santiago_love.mp3',stages:{'santiago_in_my_blood.mp3':150,'i_run_my_own_route.mp3':142,'the_lane_knows_me.mp3':185,'stay_in_my_lane.mp3':214,'super_warrior.mp3':154,'good_faith_eyes_open.mp3':133,'look_at_both_sides.mp3':206,'my_people_first.mp3':184,'whole_block_one_voice.mp3':104,'nylon_whistle.mp3':161,'number_one_in_the_guettos.mp3':123,'grabacion_30_nov_remix.mp3':127}};/*FIN_MUSICA*/
+/* música del autor (carpeta /musica de la web, compartida con la Radio XACOBEUS de la app) */
+const TRACK_LEN={};for(const f in MUSIC_CFG.stages)TRACK_LEN[MUS+f]=MUSIC_CFG.stages[f];
 function trackForStage(si){if(!Object.keys(TRACK_LEN).length)return null;const est=LV.L/(LV.speed*1.08)+14;const all=Object.keys(TRACK_LEN);let ok=all.filter(f=>TRACK_LEN[f]>=est);if(!ok.length)ok=[all.sort((a,b)=>TRACK_LEN[b]-TRACK_LEN[a])[0]];return ok[si%ok.length];}
 const Music={el:null,els:{},cur:null,want:'menu',vol:.6,
  stopAll(){for(const k in this.els)this.els[k].pause();},
- tracks:{}, /* menu, lv0…: se rellenan con la música nueva */
+ tracks:{menu:MUS+MUSIC_CFG.menu},
  /* todas las canciones se precargan al primer toque para que empiecen sin espera */
  get(src){if(!src)return null;if(!this.els[src]){const e=new Audio();e.loop=true;e.preload='auto';e.src=src;try{e.load();}catch(_){}this.els[src]=e;}return this.els[src];},
  preload(){const ks=[this.want];if(this.want==='stage'&&LV)try{this.get(trackForStage(curS+1));}catch(e){}for(const k of ks)if(this.tracks[k])this.get(this.tracks[k]);}, /* la canción actual y la de la siguiente etapa */
@@ -1129,7 +1130,7 @@ function update(dt){T+=dt;
 const vidEl=$('#vidEl');let vidShown=false,vidTO=0,vidDone=null,vidBuf=null,vidSrc=null,vidWA=false,vidLoad=null;
 function vidPre(){const u=new URL('video/celebracion.mp4?v=3',location.href).href;if(vidEl.src!==u){vidEl.preload='auto';vidEl.src=u;try{vidEl.load();}catch(e){}}}
 function vidShow(){if(vidShown||state!=='video')return;vidShown=true;clearTimeout(vidTO);$('#vid').classList.remove('pre');}
-const CELEB_AUDIO='';/* audio del vídeo de celebración: vacío hasta la música nueva (p. ej. 'video/celebracion.mp3?v=2') */
+const CELEB_AUDIO=MUS+MUSIC_CFG.celeb;/* audio del vídeo de celebración: vacío hasta la música nueva (p. ej. 'video/celebracion.mp3?v=2') */
 function loadVidAudio(){if(vidBuf||vidLoad||!AC||!CELEB_AUDIO)return;vidLoad=fetch(CELEB_AUDIO).then(r=>r.arrayBuffer()).then(b=>new Promise((ok,ko)=>AC.decodeAudioData(b,ok,ko))).then(b=>{vidBuf=b;}).catch(()=>{vidLoad=null;});}
 function vidAudio(on){if(vidSrc){try{vidSrc.stop();}catch(e){}vidSrc=null;}if(on)for(const k in Music.els)Music.els[k].pause();if(!on||!vidWA||!vidBuf||!AC||Progress.data.sound===0||state!=='video')return;if(AC.state!=='running')AC.resume().catch(()=>{});const s=AC.createBufferSource();s.buffer=vidBuf;s.connect(AC.destination);s.start(0,Math.min(vidEl.currentTime||0,vidBuf.duration-.05));vidSrc=s;}
 vidEl.addEventListener('playing',()=>{vidShow();vidAudio(true);});['pause','waiting','ended'].forEach(ev=>vidEl.addEventListener(ev,()=>vidAudio(false)));

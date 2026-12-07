@@ -94,7 +94,7 @@ modeSw=function(){var b=document.getElementById("bikeT");if(!b||typeof isBike!==
 setTimeout(function(){try{modeSw()}catch(e){}},0);setTimeout(function(){try{modeSw()}catch(e){}},1600);
 
 /* ---------- vídeo de cada modo al abrir la sección Camino ---------- */
-var MODE_VID={walk:{v:"media/pie.mp4?v=2",p:"media/camino1.jpg"},dog:{v:"media/perro.mp4?v=3",p:"media/perro.jpg"},bike:{v:"media/bici.mp4?v=3",p:"media/bici_video.jpg"}};
+var MODE_VID={walk:{v:"media/pie.mp4?v=5",p:"media/camino1.jpg"},dog:{v:"media/perro.mp4?v=6",p:"media/perro.jpg"},bike:{v:"media/bici.mp4?v=6",p:"media/bici_video.jpg"}};
 var MVHIDE={};
 function modeVideo(){if(S.tab!=="comp"||$("modeVid"))return;var m=curMode();if(MVHIDE[m])return;var v=$("view"),h=v&&v.querySelector("h2");if(!h)return;var c=MODE_VID[m],lab=t("dg_vid_"+m);
  var save=false;try{save=!!(navigator.connection&&navigator.connection.saveData)}catch(e){}
@@ -136,7 +136,7 @@ function vDog(arg){var d=S.me.dogInfo||{},ppp=isPPP(d.breed),v=$("view");
   '<button class="btn g full" id="dgSave" style="margin-top:12px">'+esc(t("dg_save"))+'</button>';
  var pppBox='<div class="dgppp"><b>⚠️ '+esc(t("dg_ppp_t"))+'</b><p>'+esc(t("dg_ppp"))+'</p>'+checkList("ppp",tlist("dg_ppp_l"))+'</div>';
  var h='<button class="back dgback" id="dgBack">‹ '+esc(t("dg_back"))+'</button>'+
-  '<div class="dghero"><video id="dgV" src="media/perro.mp4?v=3" poster="media/perro.jpg" muted playsinline loop autoplay preload="metadata"></video><div class="dght"><span class="dgi">'+PAW_SVG+'</span><div><h2>'+esc(t("dg_t"))+'</h2><p>'+esc(t("dg_s"))+'</p></div></div></div>'+
+  '<div class="dghero"><video id="dgV" src="media/perro.mp4?v=6" poster="media/perro.jpg" muted playsinline loop autoplay preload="metadata"></video><div class="dght"><span class="dgi">'+PAW_SVG+'</span><div><h2>'+esc(t("dg_t"))+'</h2><p>'+esc(t("dg_s"))+'</p></div></div></div>'+
   '<div class="dgmode"><button class="btn '+(isDog()?"g":"o")+' full" id="dgMode">'+PAW_SVG+' '+esc(isDog()?t("dg_on").replace(" 🐾",""):t("dg_dog"))+'</button></div>'+
   sec("dgMy","🐕",t("dg_my")+(d.name?" · "+d.name:""),my+(ppp?pppBox:""),arg==="my"||!d.name)+
   (ppp?"":"")+

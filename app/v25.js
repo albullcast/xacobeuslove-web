@@ -1,0 +1,98 @@
+/* v25 — Radio XACOBEUS: toda la música del autor dentro de la app.
+   Las canciones están en /musica y la lista en /musica/radio.json:
+   para añadir una canción basta con copiar el mp3 y añadir su línea en radio.json. */
+(function(){
+var RT={
+ es:{rd:"Radio XACOBEUS",rd_sub:"La música de XACOBEUSLOVE para tu Camino",rd_all:"Para el Camino",rd_dog:"Whitey 🐾",rd_mix:"Aleatorio",rd_play:"Reproducir",rd_pause:"Pausa",rd_next:"Siguiente",rd_prev:"Anterior",rd_close:"Cerrar",rd_err:"No se pudo cargar la radio. Revisa la conexión.",rd_open:"Abrir Radio XACOBEUS",rd_n:"canciones"},
+ gl:{rd_sub:"A música de XACOBEUSLOVE para o teu Camiño",rd_all:"Para o Camiño",rd_mix:"Ao chou",rd_play:"Reproducir",rd_pause:"Pausa",rd_next:"Seguinte",rd_prev:"Anterior",rd_close:"Pechar",rd_err:"Non se puido cargar a radio. Revisa a conexión.",rd_open:"Abrir Radio XACOBEUS",rd_n:"cancións"},
+ en:{rd:"Radio XACOBEUS",rd_sub:"XACOBEUSLOVE music for your Camino",rd_all:"For the Camino",rd_dog:"Whitey 🐾",rd_mix:"Shuffle",rd_play:"Play",rd_pause:"Pause",rd_next:"Next",rd_prev:"Previous",rd_close:"Close",rd_err:"Couldn't load the radio. Check your connection.",rd_open:"Open Radio XACOBEUS",rd_n:"songs"},
+ pt:{rd_sub:"A música de XACOBEUSLOVE para o teu Caminho",rd_all:"Para o Caminho",rd_mix:"Aleatório",rd_play:"Tocar",rd_pause:"Pausa",rd_next:"Seguinte",rd_prev:"Anterior",rd_close:"Fechar",rd_n:"músicas"},
+ fr:{rd_sub:"La musique de XACOBEUSLOVE pour ton Chemin",rd_all:"Pour le Chemin",rd_mix:"Aléatoire",rd_play:"Lecture",rd_pause:"Pause",rd_next:"Suivante",rd_prev:"Précédente",rd_close:"Fermer",rd_n:"chansons"},
+ it:{rd_sub:"La musica di XACOBEUSLOVE per il tuo Cammino",rd_all:"Per il Cammino",rd_mix:"Casuale",rd_play:"Riproduci",rd_pause:"Pausa",rd_next:"Successiva",rd_prev:"Precedente",rd_close:"Chiudi",rd_n:"canzoni"},
+ de:{rd_sub:"XACOBEUSLOVE-Musik für deinen Jakobsweg",rd_all:"Für den Weg",rd_mix:"Zufall",rd_play:"Abspielen",rd_pause:"Pause",rd_next:"Weiter",rd_prev:"Zurück",rd_close:"Schließen",rd_n:"Lieder"}};
+for(var l in RT){if(window.L&&L[l])for(var k in RT[l])if(!L[l][k])L[l][k]=RT[l][k];}
+function tt(k){try{return t(k)}catch(e){return(RT.es[k]||k)}}
+var BASE="../musica/",LIST=null,Q=[],qi=0,mix=false,wasOnBeforeGame=false,KEY="xl_radio_v1";
+var A=new Audio();A.preload="none";A.setAttribute("playsinline","");
+function st(){try{return JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){return{}}}
+function sv(o){try{var s=st();for(var k in o)s[k]=o[k];localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+function esc2(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function load(){if(LIST)return Promise.resolve(LIST);
+ return fetch(BASE+"radio.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){LIST=(j.canciones||[]).filter(function(c){return c&&c.f});return LIST})}
+function isDogMode(){try{return typeof curMode==="function"&&curMode()==="dog"}catch(e){return false}}
+function order(){var dog=LIST.filter(function(c){return c.dog}),gen=LIST.filter(function(c){return!c.dog});return isDogMode()?dog.concat(gen):gen.concat(dog)}
+function cur(){return Q[qi]}
+function playAt(i){if(!Q.length)return;qi=(i+Q.length)%Q.length;var c=cur();A.src=BASE+c.f;A.preload="auto";sv({id:c.id,pos:0});
+ var p=A.play();if(p&&p.catch)p.catch(function(){});meta();ui()}
+function toggle(){if(!Q.length)return;if(!A.src||A.src==="about:blank"){playAt(qi);return}if(A.paused){var p=A.play();if(p&&p.catch)p.catch(function(){})}else A.pause();ui()}
+function next(){if(mix&&Q.length>2){var j;do{j=Math.floor(Math.random()*Q.length)}while(j===qi);playAt(j)}else playAt(qi+1)}
+function prev(){if(A.currentTime>4){A.currentTime=0;return}playAt(qi-1)}
+A.addEventListener("ended",next);
+A.addEventListener("play",ui);A.addEventListener("pause",ui);
+A.addEventListener("error",function(){if(A.src&&Q.length>1)setTimeout(next,800)});
+var lastSave=0;A.addEventListener("timeupdate",function(){var n=Date.now();if(n-lastSave>4000&&cur()){lastSave=n;sv({id:cur().id,pos:Math.floor(A.currentTime)})}var b=document.getElementById("rdProg");if(b&&A.duration)b.style.width=(100*A.currentTime/A.duration).toFixed(1)+"%"});
+function meta(){var c=cur();if(!c||!("mediaSession" in navigator))return;try{
+ navigator.mediaSession.metadata=new MediaMetadata({title:c.t,artist:"XACOBEUSLOVE",album:tt("rd"),artwork:[{src:"icon-192.png",sizes:"192x192",type:"image/png"},{src:"icon-512.png",sizes:"512x512",type:"image/png"}]});
+ navigator.mediaSession.setActionHandler("play",toggle);navigator.mediaSession.setActionHandler("pause",toggle);
+ navigator.mediaSession.setActionHandler("nexttrack",next);navigator.mediaSession.setActionHandler("previoustrack",prev)}catch(e){}}
+/* ---------- estilos ---------- */
+var css=document.createElement("style");css.textContent=
+"#rdFab{position:fixed;right:12px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:30;width:52px;height:52px;border-radius:50%;border:0;background:#0F4C81;color:#fff;font-size:24px;box-shadow:0 0 0 2px #F5B800,0 6px 16px rgba(0,0,0,.35);cursor:pointer}"+
+"#rdFab.on{animation:rdP 1.6s ease-in-out infinite}@keyframes rdP{50%{box-shadow:0 0 0 5px #F5B800,0 6px 16px rgba(0,0,0,.35)}}"+
+"#rdBar{position:fixed;left:10px;right:74px;bottom:calc(98px + env(safe-area-inset-bottom));z-index:30;display:flex;align-items:center;gap:6px;background:rgba(7,17,31,.94);color:#fff;border-radius:26px;padding:4px 6px 4px 12px;box-shadow:0 6px 16px rgba(0,0,0,.35);overflow:hidden;backdrop-filter:blur(10px)}"+
+"#rdBar .tt{flex:1;min-width:0;font:700 13px system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}"+
+"#rdBar button{flex:none;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:16px;cursor:pointer}"+
+"#rdBar button.pp{background:#F5B800;color:#10202e}#rdBar .pg{position:absolute;left:0;bottom:0;height:3px;background:#F5B800;width:0}"+
+"#rdSheet{position:fixed;inset:0;z-index:2147482000;background:rgba(0,0,0,.5);display:flex;align-items:flex-end}"+
+"#rdSheet .box{width:100%;max-height:86vh;overflow:auto;background:#0b1a2b;color:#fff;border-radius:22px 22px 0 0;padding:16px 14px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px rgba(0,0,0,.4)}"+
+"#rdSheet h3{margin:0;font:900 20px system-ui,sans-serif;letter-spacing:.5px}#rdSheet .sub{opacity:.75;font-size:13px;margin:2px 0 12px}"+
+"#rdSheet .ctl{display:flex;gap:8px;align-items:center;margin:4px 0 12px}#rdSheet .ctl button{border:0;border-radius:22px;padding:10px 14px;font:800 14px system-ui,sans-serif;cursor:pointer;background:rgba(255,255,255,.12);color:#fff}"+
+"#rdSheet .ctl .pp{background:#F5B800;color:#10202e;min-width:120px}#rdSheet .ctl .mx.on{background:#1E7E58}#rdSheet .x{margin-left:auto}"+
+"#rdSheet .gh{font:800 12px system-ui,sans-serif;letter-spacing:1px;text-transform:uppercase;color:#F5B800;margin:14px 2px 6px}"+
+"#rdSheet .it{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:rgba(255,255,255,.05);color:#fff;border-radius:14px;padding:11px 12px;margin:0 0 6px;font:600 15px system-ui,sans-serif;cursor:pointer}"+
+"#rdSheet .it.cur{background:rgba(245,184,0,.18);box-shadow:inset 0 0 0 2px #F5B800}#rdSheet .it .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#rdSheet .it .d{opacity:.6;font-size:12px}"+
+"body.rdHide #rdFab,body.rdHide #rdBar{display:none}";
+document.head.appendChild(css);
+function fmt(s){s=Math.round(s||0);return Math.floor(s/60)+":"+("0"+s%60).slice(-2)}
+function ui(){var fab=document.getElementById("rdFab");if(!fab){fab=document.createElement("button");fab.id="rdFab";fab.type="button";fab.textContent="📻";fab.onclick=openSheet;document.body.appendChild(fab)}
+ fab.title=tt("rd_open");fab.setAttribute("aria-label",tt("rd_open"));
+ var playing=!A.paused&&!!A.src;fab.classList.toggle("on",playing);
+ var bar=document.getElementById("rdBar"),c=cur(),show=!!(c&&A.src&&A.src!=="about:blank");
+ if(show&&!bar){bar=document.createElement("div");bar.id="rdBar";bar.innerHTML='<span class="tt"></span><button class="pv" type="button">⏮</button><button class="pp" type="button"></button><button class="nx" type="button">⏭</button><div class="pg" id="rdProg"></div>';
+  bar.querySelector(".tt").onclick=openSheet;bar.querySelector(".pv").onclick=prev;bar.querySelector(".pp").onclick=toggle;bar.querySelector(".nx").onclick=next;document.body.appendChild(bar)}
+ if(bar){bar.style.display=show?"":"none";if(show){bar.querySelector(".tt").textContent="📻 "+c.t;var pp=bar.querySelector(".pp");pp.textContent=playing?"⏸":"▶";pp.setAttribute("aria-label",tt(playing?"rd_pause":"rd_play"));bar.querySelector(".pv").setAttribute("aria-label",tt("rd_prev"));bar.querySelector(".nx").setAttribute("aria-label",tt("rd_next"))}}
+ var sh=document.getElementById("rdSheet");if(sh)fillSheet(sh);
+ var hide=false;try{hide=!S.me||S.tab==="conv"||!!document.getElementById("xlGame")||!!document.getElementById("introV")}catch(e){}document.body.classList.toggle("rdHide",hide)}
+function fillSheet(sh){if(!LIST)return;var c=cur(),playing=!A.paused&&!!A.src;
+ var row=function(x){var i=Q.indexOf(x);return'<button type="button" class="it'+(c===x?" cur":"")+'" data-i="'+i+'"><span>'+(c===x&&playing?"🔊":"▶")+'</span><span class="n">'+esc2(x.t)+'</span><span class="d">'+fmt(x.d)+'</span></button>'};
+ var gen=Q.filter(function(x){return!x.dog}),dog=Q.filter(function(x){return x.dog});
+ var groups=isDogMode()?[["rd_dog",dog],["rd_all",gen]]:[["rd_all",gen],["rd_dog",dog]];
+ var h='<h3>📻 '+esc2(tt("rd"))+'</h3><div class="sub">'+esc2(tt("rd_sub"))+' · '+LIST.length+' '+esc2(tt("rd_n"))+'</div>'+
+  '<div class="ctl"><button type="button" class="pp">'+(playing?"⏸ "+esc2(tt("rd_pause")):"▶ "+esc2(tt("rd_play")))+'</button><button type="button" class="nx" aria-label="'+esc2(tt("rd_next"))+'">⏭</button><button type="button" class="mx'+(mix?" on":"")+'">🔀 '+esc2(tt("rd_mix"))+'</button><button type="button" class="x" aria-label="'+esc2(tt("rd_close"))+'">✕</button></div>';
+ groups.forEach(function(g){if(g[1].length)h+='<div class="gh">'+esc2(tt(g[0]))+'</div>'+g[1].map(row).join("")});
+ var box=sh.querySelector(".box"),y=box.scrollTop;box.innerHTML=h;box.scrollTop=y;
+ box.querySelector(".pp").onclick=toggle;box.querySelector(".nx").onclick=next;box.querySelector(".x").onclick=closeSheet;
+ box.querySelector(".mx").onclick=function(){mix=!mix;sv({mix:mix});fillSheet(sh)};
+ [].forEach.call(box.querySelectorAll(".it"),function(b){b.onclick=function(){var i=+b.dataset.i;if(i===qi&&A.src)toggle();else playAt(i)}})}
+function openSheet(){var sh=document.getElementById("rdSheet");if(sh)return;sh=document.createElement("div");sh.id="rdSheet";sh.innerHTML='<div class="box"><h3>📻 '+esc2(tt("rd"))+'</h3><div class="sub">…</div></div>';
+ sh.onclick=function(e){if(e.target===sh)closeSheet()};document.body.appendChild(sh);
+ try{history.pushState({rdSheet:1},"")}catch(e){}
+ load().then(function(){if(!Q.length)build();fillSheet(sh)}).catch(function(){sh.querySelector(".sub").textContent=tt("rd_err")})}
+function closeSheet(){var sh=document.getElementById("rdSheet");if(sh)sh.remove()}
+window.addEventListener("popstate",function(){if(document.getElementById("rdSheet"))closeSheet()});
+function build(){var id=cur()&&cur().id;Q=order();var s=st();mix=!!s.mix;var want=id||s.id;var j=-1;Q.forEach(function(c,i){if(c.id===want)j=i});qi=j>=0?j:0;
+ if(!A.src&&j>=0&&s.pos){A.src=BASE+Q[qi].f;A.preload="metadata";A.addEventListener("loadedmetadata",function f(){A.removeEventListener("loadedmetadata",f);try{A.currentTime=Math.min(s.pos,(A.duration||9999)-2)}catch(e){}})}}
+/* ---------- convivencia con vídeos con sonido y con los juegos ---------- */
+document.addEventListener("play",function(e){var v=e.target;if(v&&v.tagName==="VIDEO"&&!v.muted&&!A.paused)A.pause()},true);
+document.addEventListener("volumechange",function(e){var v=e.target;if(v&&v.tagName==="VIDEO"&&!v.muted&&!v.paused&&!A.paused)A.pause()},true);
+if(typeof openGame==="function"){var _og=openGame;openGame=function(){wasOnBeforeGame=!A.paused;A.pause();var r=_og.apply(this,arguments);ui();return r};var gb=document.getElementById("gameBtn");if(gb)gb.onclick=openGame}
+if(typeof closeGame==="function"){var _cg=closeGame;closeGame=function(){var r=_cg.apply(this,arguments);if(wasOnBeforeGame){wasOnBeforeGame=false;var p=A.play();if(p&&p.catch)p.catch(function(){})}ui();return r}}
+/* al cambiar de modo (a pie / perro / bici) la lista pone primero lo que toca */
+if(typeof setMode==="function"){var _sm=setMode;setMode=function(){var r=_sm.apply(this,arguments);if(LIST){var c=cur();Q=order();if(c)qi=Math.max(0,Q.indexOf(c))}ui();return r}}
+if(typeof drawNav==="function"){var _dn=drawNav;drawNav=function(){var r=_dn.apply(this,arguments);ui();return r}}
+if(typeof go==="function"){var _go25=go;go=function(){var r=_go25.apply(this,arguments);ui();return r}}
+window.xlRadio={open:openSheet,toggle:toggle,next:next,audio:A};
+function boot(){load().then(function(){build();ui()}).catch(function(){ui()})}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
+setInterval(function(){var sh=document.getElementById("rdSheet");if(sh){sh.dataset.k=1}var keep=sh;if(keep)keep.id="rdSheetX";ui();if(keep)keep.id="rdSheet"},3000);
+})();

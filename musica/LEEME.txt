@@ -1,0 +1,3 @@
+Radio XACOBEUS: música del autor.
+Para añadir canciones: copiar el mp3 aquí y añadir una línea en radio.json ({"id","t" título,"f" archivo,"d" segundos,"dog" true si es de Whitey}).
+La app la muestra sola en Radio XACOBEUS.

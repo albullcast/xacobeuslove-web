@@ -1,0 +1,146 @@
+{
+ "nombre": "Radio XACOBEUS",
+ "autor": "Alberto Buján Castiñeiras",
+ "canciones": [
+  {
+   "id": "xacobeuslove_original_43s",
+   "t": "XACOBEUSLOVE (Original Style)",
+   "f": "xacobeuslove_original_43s.mp3",
+   "d": 43,
+   "dog": false
+  },
+  {
+   "id": "xacobeus_love",
+   "t": "Xacobeus Love",
+   "f": "xacobeus_love.mp3",
+   "d": 50,
+   "dog": false
+  },
+  {
+   "id": "santiago_love",
+   "t": "Santiago Love",
+   "f": "santiago_love.mp3",
+   "d": 40,
+   "dog": false
+  },
+  {
+   "id": "santiago_in_my_blood",
+   "t": "Santiago in My Blood",
+   "f": "santiago_in_my_blood.mp3",
+   "d": 150,
+   "dog": false
+  },
+  {
+   "id": "i_run_my_own_route",
+   "t": "I Run My Own Route",
+   "f": "i_run_my_own_route.mp3",
+   "d": 142,
+   "dog": false
+  },
+  {
+   "id": "the_lane_knows_me",
+   "t": "The Lane Knows Me",
+   "f": "the_lane_knows_me.mp3",
+   "d": 185,
+   "dog": false
+  },
+  {
+   "id": "stay_in_my_lane",
+   "t": "Stay In My Lane",
+   "f": "stay_in_my_lane.mp3",
+   "d": 214,
+   "dog": false
+  },
+  {
+   "id": "super_warrior",
+   "t": "Super Warrior",
+   "f": "super_warrior.mp3",
+   "d": 154,
+   "dog": false
+  },
+  {
+   "id": "good_faith_eyes_open",
+   "t": "Good Faith, Eyes Open",
+   "f": "good_faith_eyes_open.mp3",
+   "d": 133,
+   "dog": false
+  },
+  {
+   "id": "look_at_both_sides",
+   "t": "Look at Both Sides",
+   "f": "look_at_both_sides.mp3",
+   "d": 206,
+   "dog": false
+  },
+  {
+   "id": "my_people_first",
+   "t": "My People First",
+   "f": "my_people_first.mp3",
+   "d": 184,
+   "dog": false
+  },
+  {
+   "id": "whole_block_one_voice",
+   "t": "Whole Block, One Voice",
+   "f": "whole_block_one_voice.mp3",
+   "d": 104,
+   "dog": false
+  },
+  {
+   "id": "nylon_whistle",
+   "t": "Nylon Whistle",
+   "f": "nylon_whistle.mp3",
+   "d": 161,
+   "dog": false
+  },
+  {
+   "id": "stay_a_little_closer",
+   "t": "Stay a Little Closer",
+   "f": "stay_a_little_closer.mp3",
+   "d": 278,
+   "dog": false
+  },
+  {
+   "id": "number_one_in_the_guettos",
+   "t": "Number One in the Guettos",
+   "f": "number_one_in_the_guettos.mp3",
+   "d": 123,
+   "dog": false
+  },
+  {
+   "id": "grabacion_30_nov_remix",
+   "t": "Grabación 30 nov (Remix)",
+   "f": "grabacion_30_nov_remix.mp3",
+   "d": 127,
+   "dog": false
+  },
+  {
+   "id": "grabacion_2_dic_remix",
+   "t": "Grabación 2 dic (Remix)",
+   "f": "grabacion_2_dic_remix.mp3",
+   "d": 48,
+   "dog": false
+  },
+  {
+   "id": "whitey_top_dogg_number_one",
+   "t": "WHITEY — Top Dogg Number One (Santiago City)",
+   "f": "whitey_top_dogg_number_one.mp3",
+   "d": 154,
+   "dog": true
+  },
+  {
+   "id": "top_dog_santiago",
+   "t": "Top Dog Santiago",
+   "f": "top_dog_santiago.mp3",
+   "d": 21,
+   "dog": true
+  },
+  {
+   "id": "scallop_shell_drill",
+   "t": "Scallop Shell Drill",
+   "f": "scallop_shell_drill.mp3",
+   "d": 177,
+   "dog": true
+  }
+ ]
+}
