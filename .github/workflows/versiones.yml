@@ -1,0 +1,51 @@
+# XACOBEUSLOVE · Versiones de las canciones en otros idiomas
+# Cuando se sube musica/versiones/pendientes.json (lista de {archivo, url} con enlaces de descarga de Suno del autor),
+# descarga cada canción, iguala el volumen como el resto (MP3 160 kbps, -14 LUFS), la guarda en musica/v/
+# y borra la lista. Los enlaces de Suno caducan en una hora: la lista se sube justo después de crearlos.
+name: Versiones de canciones
+on:
+  push:
+    branches: [main]
+    paths: ["musica/versiones/pendientes.json"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: versiones
+  cancel-in-progress: false
+jobs:
+  descargar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: ffmpeg
+        run: command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+      - name: Descargar y preparar las canciones
+        run: |
+          set -e
+          f=musica/versiones/pendientes.json
+          [ -f "$f" ] || { echo "No hay lista"; exit 0; }
+          mkdir -p musica/v /tmp/dl
+          python3 - <<'P' > /tmp/lista.tsv
+          import json
+          for x in json.load(open("musica/versiones/pendientes.json")):
+              print(x["archivo"] + "\t" + x["url"])
+          P
+          ok=0; mal=""
+          while IFS=$'\t' read -r archivo url; do
+            if curl -sSL --retry 3 --max-time 120 -o "/tmp/dl/$archivo" "$url" && [ -s "/tmp/dl/$archivo" ]; then
+              ffmpeg -nostdin -loglevel error -y -i "/tmp/dl/$archivo" -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 44100 -ac 2 -b:a 160k "musica/v/$archivo"
+              ok=$((ok+1))
+            else
+              mal="$mal $archivo"
+            fi
+          done < /tmp/lista.tsv
+          echo "Descargadas: $ok"; [ -z "$mal" ] || echo "Fallaron:$mal"
+          echo "$mal" > musica/versiones/fallos.txt
+          git rm -q "$f"
+          git add musica/v musica/versiones/fallos.txt
+          git config user.name "XACOBEUSLOVE versiones"
+          git config user.email "versiones@users.noreply.github.com"
+          git commit -m "Versiones de canciones: $ok descargadas" || exit 0
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
