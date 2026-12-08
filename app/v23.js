@@ -18,7 +18,7 @@ function openGame(){if(document.getElementById("xlGame"))return;
  f.style.cssText="border:0;width:100%;height:100%;display:block";
  var x=document.createElement("button");x.textContent="✕ "+jgT("jg_x");x.setAttribute("aria-label",jgT("jg_x"));
  x.style.cssText="position:absolute;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 6px);z-index:2;background:rgba(7,17,31,.82);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:20px;padding:6px 14px;font:700 12px system-ui,sans-serif";
- x.onclick=closeGame;d.appendChild(f);d.appendChild(x);document.body.appendChild(d);document.body.style.overflow="hidden";
+ x.onclick=function(){if(history.state&&history.state.xlGame)history.back();else closeGame()};d.appendChild(f);d.appendChild(x);document.body.appendChild(d);document.body.style.overflow="hidden";
  try{history.pushState({xlGame:1},"")}catch(e){}}
 function closeGame(){var d=document.getElementById("xlGame");if(!d)return;var f=d.querySelector("iframe");try{if(f)f.src="about:blank"}catch(e){}d.remove();document.body.style.overflow="";
  var ps=GAME_PAUSED;GAME_PAUSED=[];ps.forEach(function(v){if(document.body.contains(v)){var p=v.play();if(p&&p.catch)p.catch(function(){})}});}
