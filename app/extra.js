@@ -246,7 +246,7 @@ async function afterLogin(user){if(logging)return;logging=true;ME_ID=user.id;
 /* ========== INICIO ========== */
 var deferredInstall=null;
 window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferredInstall=e});
-$("sosBtn").onclick=sos;
+$("sosBtn").onclick=function(){sos()};
 (function(){var y0=null,dy=0,el=null;
  document.addEventListener("touchstart",function(e){if(window.scrollY>0||$("ov")||S.tab==="conv"||e.target.closest(".pc")){y0=null;return}y0=e.touches[0].clientY;dy=0},{passive:true});
  document.addEventListener("touchmove",function(e){if(y0==null)return;dy=e.touches[0].clientY-y0;if(dy>10){if(!el){el=document.createElement("div");el.className="ptr";el.textContent="🐚 ↓";document.body.appendChild(el)}el.style.transform="translate(-50%,"+(Math.min(dy,110)-60)+"px)";el.textContent=dy>80?"🐚 ↻":"🐚 ↓"}},{passive:true});

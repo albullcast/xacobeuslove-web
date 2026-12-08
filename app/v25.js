@@ -85,7 +85,7 @@ function fillSheet(sh){if(!LIST)return;var c=cur(),playing=!A.paused&&!!A.src;
  h+='<div class="gh">🌍 '+esc2(tt("rd_lang"))+'</div><div class="rl">'+RL.map(function(x){var ok=!!av[x[0]];return'<button type="button" data-l="'+x[0]+'" class="'+(x[0]===cl?"on":"")+(ok?"":" off")+'"'+(ok?"":' disabled title="'+esc2(tt("rd_soon"))+'"')+'>'+esc2(x[1])+(ok?"":' <i>'+esc2(tt("rd_soon"))+'</i>')+'</button>'}).join("")+'</div>';
  groups.forEach(function(g){if(g[1].length)h+='<div class="gh">'+esc2(tt(g[0]))+'</div>'+g[1].map(row).join("")});
  var box=sh.querySelector(".box"),y=box.scrollTop;box.innerHTML=h;box.scrollTop=y;
- box.querySelector(".pp").onclick=toggle;box.querySelector(".nx").onclick=next;box.querySelector(".x").onclick=closeSheet;
+ box.querySelector(".pp").onclick=toggle;box.querySelector(".nx").onclick=next;box.querySelector(".x").onclick=function(){closeSheet()};
  [].forEach.call(box.querySelectorAll(".rl button:not([disabled])"),function(b){b.onclick=function(){setRL(b.dataset.l)}});
  box.querySelector(".mx").onclick=function(){mix=!mix;sv({mix:mix});fillSheet(sh)};
  [].forEach.call(box.querySelectorAll(".it"),function(b){b.onclick=function(){var i=+b.dataset.i;if(i===qi&&A.src)toggle();else playAt(i)}})}
@@ -93,8 +93,8 @@ function openSheet(){var sh=document.getElementById("rdSheet");if(sh)return;sh=d
  sh.onclick=function(e){if(e.target===sh)closeSheet()};document.body.appendChild(sh);
  try{history.pushState({rdSheet:1},"")}catch(e){}
  load().then(function(){if(!Q.length)build();fillSheet(sh)}).catch(function(){sh.querySelector(".sub").textContent=tt("rd_err")})}
-function closeSheet(){var sh=document.getElementById("rdSheet");if(sh)sh.remove()}
-window.addEventListener("popstate",function(){if(document.getElementById("rdSheet"))closeSheet()});
+function closeSheet(fromPop){var sh=document.getElementById("rdSheet");if(!sh)return;sh.remove();if(fromPop!==true&&history.state&&history.state.rdSheet){try{history.back()}catch(e){}}}
+window.addEventListener("popstate",function(){if(document.getElementById("rdSheet"))closeSheet(true)});
 function build(){var id=cur()&&cur().id;Q=order();var s=st();mix=!!s.mix;var want=id||s.id;var j=-1;Q.forEach(function(c,i){if(c.id===want)j=i});qi=j>=0?j:0;
  if(!A.src&&j>=0&&s.pos){A.src=urlOf(Q[qi]);A.preload="metadata";A.addEventListener("loadedmetadata",function f(){A.removeEventListener("loadedmetadata",f);try{A.currentTime=Math.min(s.pos,(A.duration||9999)-2)}catch(e){}})}}
 /* ---------- convivencia con vídeos con sonido y con los juegos ---------- */
@@ -113,7 +113,7 @@ if(typeof go==="function"){var _go25=go;go=function(){var r=_go25.apply(this,arg
    todo lo demás que suene se para. Los vídeos sin sonido (fondos) no cuentan. */
 function audible(m){return m&&!m.paused&&!m.muted&&m.volume>0}
 function focusOn(src){var all=[].slice.call(document.querySelectorAll("video,audio"));if(all.indexOf(A)<0)all.push(A);
- all.forEach(function(m){if(m!==src&&audible(m)){try{if(m.tagName==="VIDEO"&&m.id!=="introVid"&&m.id!=="obVid"){m.muted=true}else m.pause()}catch(e){}}})}
+ all.forEach(function(m){if(m!==src&&audible(m)){try{if(m.tagName==="VIDEO"&&m.id!=="introVid"&&m.id!=="obrVid"){m.muted=true}else m.pause()}catch(e){}}})}
 document.addEventListener("play",function(e){var m=e.target;if(audible(m))focusOn(m)},true);
 document.addEventListener("volumechange",function(e){var m=e.target;if(audible(m))focusOn(m)},true);
 A.addEventListener("play",function(){focusOn(A)});

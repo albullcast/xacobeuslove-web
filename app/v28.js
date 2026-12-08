@@ -61,7 +61,7 @@ if(typeof wxModal==="function"){var _wm=wxModal;wxModal=function(town,d){var r=_
   var days=[];B.h.time.forEach(function(tm){var dd=tm.slice(0,10);if(days.indexOf(dd)<0)days.push(dd)});
   var today=new Date(),td=today.getFullYear()+"-"+("0"+(today.getMonth()+1)).slice(-2)+"-"+("0"+today.getDate()).slice(-2);days=days.filter(function(dd){return dd>=td});
   if(!days.length){box.innerHTML='<p class="sub">'+esc(t("wh_na"))+'</p>';return}
-  var di=(new Date().getHours()>=18&&days.length>1)?1:0;
+  var di=(new Date().getHours()>=15&&days.length>1)?1:0;
   var inner=document.createElement("div");box.innerHTML='<h3 style="margin:12px 0 2px">⏱️ '+esc(t("wh_t"))+'</h3>';box.appendChild(inner);
   render(inner,t0,town,A.h,B.h,days,di,(A.off||B.off))})
  return r}}
