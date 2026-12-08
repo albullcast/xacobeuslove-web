@@ -1,6 +1,6 @@
 /* XACOBEUSLOVE · v10: Camino Alerta — avisos de peligros y cortes en el Camino */
 var V10T={
-"al_tab":["⚠️ Avisos","⚠️ Alerts","⚠️ Avisos","⚠️ Alertes","⚠️ Warnungen","⚠️ Avvisi","⚠️ 注意","⚠️ 경고","⚠️ 警报","⚠️ Avisos"],
+"al_tab":["⚠️ Avisos","⚠️ Alerts","⚠️ Avisos","⚠️ Alertes","⚠️ Hinweise","⚠️ Avvisi","⚠️ 注意","⚠️ 경고","⚠️ 警报","⚠️ Avisos"],
 "al_t":["Camino Alerta","Camino Alert","Alerta do Caminho","Alerte Chemin","Camino-Warnung","Allerta Cammino","カミーノ警報","카미노 경고","朝圣路警报","Camiño Alerta"],
 "al_s":["Peligros y cortes que han visto otros peregrinos. Avisa tú también: ayudas a todos.","Hazards and blockages seen by other pilgrims. Report them too: you help everyone.","Perigos e cortes vistos por outros peregrinos. Avisa também: ajudas todos.","Dangers et obstacles vus par d'autres pèlerins. Signalez-les aussi : vous aidez tout le monde.","Gefahren und Sperrungen, die andere Pilger gesehen haben. Melde sie auch: du hilfst allen.","Pericoli e blocchi visti da altri pellegrini. Segnalali anche tu: aiuti tutti.","他の巡礼者が見た危険や通行止め。あなたも報告してみんなを助けましょう。","다른 순례자들이 본 위험과 통행 차단. 당신도 알려 주세요: 모두에게 도움이 됩니다.","其他朝圣者看到的危险和阻断。你也来报告：帮助大家。","Perigos e cortes que viron outros peregrinos. Avisa ti tamén: axudas a todos."],
 "al_new":["⚠️ Avisar de un peligro","⚠️ Report a hazard","⚠️ Avisar de um perigo","⚠️ Signaler un danger","⚠️ Gefahr melden","⚠️ Segnala un pericolo","⚠️ 危険を報告","⚠️ 위험 알리기","⚠️ 报告危险","⚠️ Avisar dun perigo"],
@@ -26,7 +26,7 @@ var V10T={
 "al_see":["Ver","View","Ver","Voir","Ansehen","Vedi","見る","보기","查看","Ver"],
 "al_still":["👍 Sigue ahí","👍 Still there","👍 Continua lá","👍 Toujours là","👍 Noch da","👍 Ancora lì","👍 まだある","👍 아직 있음","👍 仍在","👍 Segue aí"],
 "al_gone":["✓ Ya no está","✓ Gone","✓ Já não está","✓ N'est plus là","✓ Nicht mehr da","✓ Non c'è più","✓ もうない","✓ 없어짐","✓ 已消失","✓ Xa non está"],
-"al_voted":["Gracias, lo tenemos en cuenta.","Thanks, noted.","Obrigado, anotado.","Merci, c'est noté.","Danke, notiert.","Grazie, ne teniamo conto.","ありがとうございます。","고마워요, 반영할게요.","谢谢，已记录。","Grazas, temos en conta."],
+"al_voted":["Gracias, lo tenemos en cuenta.","Thanks, noted.","Obrigado, anotado.","Merci, c'est noté.","Danke, notiert.","Grazie, ne teniamo conto.","ありがとうございます。","고마워요, 반영할게요.","谢谢，已记录。","Grazas, tomámolo en conta."],
 "al_del":["Quitar mi aviso","Remove my alert","Remover o meu aviso","Retirer mon alerte","Meine Warnung entfernen","Rimuovi il mio avviso","自分の警報を削除","내 경고 삭제","删除我的警报","Quitar o meu aviso"],
 "al_err":["No se pudo enviar. Inténtalo de nuevo.","Couldn't send. Try again.","Não foi possível enviar. Tenta novamente.","Envoi impossible. Réessayez.","Senden fehlgeschlagen. Versuch es nochmal.","Invio non riuscito. Riprova.","送信できませんでした。もう一度お試しください。","보내지 못했어요. 다시 시도하세요.","发送失败，请重试。","Non se puido enviar. Téntao de novo."],
 "al_pick":["Elige qué has visto.","Choose what you saw.","Escolhe o que viste.","Choisissez ce que vous avez vu.","Wähle, was du gesehen hast.","Scegli cosa hai visto.","見たものを選んでください。","본 것을 선택하세요.","请选择你看到的情况。","Escolle que viches."],
