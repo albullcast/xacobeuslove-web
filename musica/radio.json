@@ -8,7 +8,9 @@
    "f": "el_bu_marca_el_rumbo.mp3",
    "d": 176,
    "dog": false,
-   "v": {}
+   "v": {
+    "es": "v/el_bu_marca_el_rumbo_es.mp3"
+   }
   },
   {
    "id": "xacobeuslove_original_43s",
