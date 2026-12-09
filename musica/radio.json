@@ -21,6 +21,21 @@
    }
   },
   {
+   "id": "el_bu_el_primero",
+   "t": "El Bu Comes First",
+   "f": "el_bu_el_primero.mp3",
+   "d": 183,
+   "dog": false,
+   "v": {
+    "es": "v/el_bu_el_primero_es.mp3",
+    "gl": "v/el_bu_el_primero_gl.mp3",
+    "pt": "v/el_bu_el_primero_pt.mp3",
+    "fr": "v/el_bu_el_primero_fr.mp3",
+    "de": "v/el_bu_el_primero_de.mp3",
+    "it": "v/el_bu_el_primero_it.mp3"
+   }
+  },
+  {
    "id": "xacobeuslove_original_43s",
    "t": "XACOBEUSLOVE (Original Style)",
    "f": "xacobeuslove_original_43s.mp3",
