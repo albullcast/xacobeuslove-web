@@ -3,6 +3,14 @@
  "autor": "Alberto Buján Castiñeiras",
  "canciones": [
   {
+   "id": "el_bu_marca_el_rumbo",
+   "t": "El Bu Sets the Path",
+   "f": "el_bu_marca_el_rumbo.mp3",
+   "d": 176,
+   "dog": false,
+   "v": {}
+  },
+  {
    "id": "xacobeuslove_original_43s",
    "t": "XACOBEUSLOVE (Original Style)",
    "f": "xacobeuslove_original_43s.mp3",
