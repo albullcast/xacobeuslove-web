@@ -435,11 +435,18 @@ try{if(typeof PEOPLE!=="undefined"&&!PEOPLE.some(function(p){return p.id==="dog1
 if(typeof walkSplash==="function"){var _walkSplash24=walkSplash;walkSplash=function(){if(window._xlNoWalkSplash)return;return _walkSplash24.apply(this,arguments)}}
 
 /* ---------- presentación con vídeo al cambiar de modo (igual que la bici): a pie y con perro ---------- */
-function modeSplashV(src,poster,label,sub,ms){if($("bkSplash"))return;var d=document.createElement("div");d.id="bkSplash";d.setAttribute("role","dialog");d.setAttribute("aria-label",label);
- d.innerHTML='<video src="'+src+'" poster="'+poster+'" muted playsinline webkit-playsinline autoplay loop preload="auto"></video><div><b>'+esc(label)+'</b><span>'+esc(sub)+'</span></div>';
- document.body.appendChild(d);var v=d.querySelector("video");try{var p=v.play();if(p&&p.catch)p.catch(function(e){try{console.error("[XACOBEUSLOVE vídeo]",src,e&&e.name)}catch(x){}})}catch(e){}
+function modeSplashV(src,poster,label,sub){var old=$("bkSplash");if(old)old.remove();var d=document.createElement("div");d.id="bkSplash";d.className="mvfull";d.setAttribute("role","dialog");d.setAttribute("aria-label",label);
+ d.innerHTML='<video src="'+src+'" poster="'+poster+'" playsinline webkit-playsinline controls disableremoteplayback preload="auto"></video><div><b>'+esc(label)+'</b><span>'+esc(sub)+'</span></div><button type="button" class="mvf-x">'+esc(({es:"Saltar",gl:"Saltar",en:"Skip",pt:"Saltar",fr:"Passer",de:"Überspringen",it:"Salta",ja:"スキップ",ko:"건너뛰기",zh:"跳过"})[S.lang]||"Skip")+' ›</button>';
+ document.body.appendChild(d);var v=d.querySelector("video");v.muted=false;v.volume=1;
+ var close=function(){try{v.pause()}catch(e){}d.classList.remove("in");setTimeout(function(){d.remove()},350)};
+ d.querySelector(".mvf-x").onclick=function(e){e.stopPropagation();close()};
+ v.addEventListener("ended",close);
  v.addEventListener("error",function(){try{console.error("[XACOBEUSLOVE vídeo] no carga",src)}catch(x){}});
- requestAnimationFrame(function(){d.classList.add("in")});var close=function(){d.classList.remove("in");setTimeout(function(){d.remove()},350)};d.onclick=close;setTimeout(close,ms||4500)}
+ /* con sonido; si el navegador no deja, empieza en silencio y se activa con los controles */
+ try{var p=v.play();if(p&&p.catch)p.catch(function(){v.muted=true;var q=v.play();if(q&&q.catch)q.catch(function(){})})}catch(e){}
+ requestAnimationFrame(function(){d.classList.add("in")})}
+(function(){var st=document.createElement("style");st.textContent="#bkSplash.mvfull video{width:min(96vw,720px);height:auto;max-height:70vh;aspect-ratio:auto;object-fit:contain}#bkSplash .mvf-x{position:absolute;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));border:0;border-radius:999px;padding:12px 22px;background:linear-gradient(#E3C27E,#C9A45C);color:#111;font:700 17px/1 inherit;cursor:pointer}";document.head.appendChild(st)})();
+if(typeof bikeSplash==="function"){bikeSplash=function(){modeSplashV("media/bici.mp4?v=6","media/bici_video.jpg","🚲 "+t("bk_bike"),(t("bk_on")||"").replace(/^\S+\s/,""))}}
 walkSplash=function(){if(window._xlNoWalkSplash)return;modeSplashV("media/pie.mp4?v=5","media/camino1.jpg","🥾 "+t("dg_vid_walk"),(t("bk_off")||"").replace(/^\S+\s/,""))};
 function dogSplash(){var n=(S.me&&S.me.dogInfo&&S.me.dogInfo.name)||"";modeSplashV("media/perro.mp4?v=6","media/perro.jpg","🐾 "+t("dg_vid_dog"),n?n+" 🐾":t("dg_on").replace(" 🐾",""))}
 var _setMode24s=setMode;setMode=function(m){var was=curMode();_setMode24s.apply(this,arguments);if(m==="dog"&&was!=="dog"&&curMode()==="dog"){document.querySelectorAll(".toast").forEach(function(x){x.remove()});try{dogSplash()}catch(e){}}};
