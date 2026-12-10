@@ -293,18 +293,38 @@ setTimeout(function(){try{modeSw()}catch(e){}},0);setTimeout(function(){try{mode
 /* ---------- vídeo de cada modo al abrir la sección Camino ---------- */
 var MODE_VID={walk:{v:"media/pie.mp4?v=5",p:"media/camino1.jpg"},dog:{v:"media/perro.mp4?v=6",p:"media/perro.jpg"},bike:{v:"media/bici.mp4?v=6",p:"media/bici_video.jpg"}};
 var MVHIDE={};
+/* textos del reproductor (play y errores visibles) */
+var MVT={es:{play:"Reproducir",err:"No se pudo cargar el vídeo",errp:"No se pudo reproducir el vídeo",retry:"Reintentar"},gl:{play:"Reproducir",err:"Non se puido cargar o vídeo",errp:"Non se puido reproducir o vídeo",retry:"Tentar de novo"},en:{play:"Play",err:"The video could not be loaded",errp:"The video could not be played",retry:"Try again"},pt:{play:"Reproduzir",err:"Não foi possível carregar o vídeo",errp:"Não foi possível reproduzir o vídeo",retry:"Tentar de novo"},fr:{play:"Lire",err:"Impossible de charger la vidéo",errp:"Impossible de lire la vidéo",retry:"Réessayer"},de:{play:"Abspielen",err:"Das Video konnte nicht geladen werden",errp:"Das Video konnte nicht abgespielt werden",retry:"Erneut versuchen"},it:{play:"Riproduci",err:"Impossibile caricare il video",errp:"Impossibile riprodurre il video",retry:"Riprova"},ja:{play:"再生",err:"動画を読み込めませんでした",errp:"動画を再生できませんでした",retry:"再試行"},ko:{play:"재생",err:"동영상을 불러올 수 없어요",errp:"동영상을 재생할 수 없어요",retry:"다시 시도"},zh:{play:"播放",err:"视频无法加载",errp:"视频无法播放",retry:"重试"}};
+function mvt(k){var l=(window.S&&S.lang)||"es";return((MVT[l]||MVT.en)[k])||MVT.en[k]}
+/* controles comunes: botón PLAY visible, controles nativos y errores visibles */
+function mvWire(vid,box,save){if(!vid||!box||vid._mvw)return;vid._mvw=1;vid.controls=true;vid.setAttribute("controls","");vid.setAttribute("playsinline","");vid.setAttribute("webkit-playsinline","");
+ box.insertAdjacentHTML("beforeend",'<button type="button" class="mv-play" aria-label="'+esc(mvt("play"))+'"><span>▶</span><b>'+esc(mvt("play"))+'</b></button><div class="mv-err" role="alert" hidden><span class="mv-et"></span><button type="button" class="mv-rt">'+esc(mvt("retry"))+'</button></div>');
+ var pb=box.querySelector(".mv-play"),eb=box.querySelector(".mv-err"),et=box.querySelector(".mv-et");
+ var showPlay=function(){pb.hidden=!vid.paused||!eb.hidden};
+ var showErr=function(msg,det){eb.hidden=false;pb.hidden=true;et.textContent=msg+(det?" ("+det+")":"");try{console.error("[XACOBEUSLOVE vídeo]",vid.currentSrc||vid.src,msg,det||"")}catch(e){}};
+ var codes={1:"abortado",2:"red",3:"decodificación",4:"formato o ruta no válidos"};
+ var go=function(){eb.hidden=true;var p;try{p=vid.play()}catch(e){showErr(mvt("errp"),e&&e.name);return}if(p&&p.then)p.then(showPlay,function(e){/* NotAllowedError = el navegador bloquea la reproducción automática: se muestra el botón PLAY */ if(e&&e.name==="NotAllowedError"){showPlay();return}if(e&&e.name==="AbortError"){showPlay();return}showErr(mvt("errp"),e&&(e.name||e.message))});else showPlay()};
+ vid._mvGo=go;
+ vid.addEventListener("play",showPlay);vid.addEventListener("playing",function(){eb.hidden=true;showPlay()});vid.addEventListener("pause",showPlay);vid.addEventListener("ended",showPlay);
+ vid.addEventListener("error",function(){var c=vid.error&&vid.error.code;showErr(mvt("err"),codes[c]||("código "+c))});
+ var srcs=vid.querySelectorAll("source");if(srcs.length)srcs[srcs.length-1].addEventListener("error",function(){showErr(mvt("err"),"404")});
+ pb.onclick=function(e){e.stopPropagation();go()};
+ box.querySelector(".mv-rt").onclick=function(e){e.stopPropagation();eb.hidden=true;try{vid.load()}catch(x){}go()};
+ if(!save)go();else showPlay()}
 function modeVideo(){if(S.tab!=="comp"||$("modeVid"))return;var m=curMode();if(MVHIDE[m])return;var v=$("view"),h=v&&v.querySelector("h2");if(!h)return;var c=MODE_VID[m],lab=t("dg_vid_"+m);
  var save=false;try{save=!!(navigator.connection&&navigator.connection.saveData)}catch(e){}
- var media=c.v?'<video id="mvV" src="'+c.v+'" poster="'+c.p+'" muted playsinline loop preload="'+(save?"none":"metadata")+'"'+(save?"":" autoplay")+'></video>':'<img src="'+c.p+'" alt="">';
- var fresh=!(typeof QUIET!=="undefined"&&QUIET);h.insertAdjacentHTML("afterend",'<div id="modeVid" class="mvid m-'+m+'">'+media+'<div class="mv-lab">'+(m==="dog"?PAW_SVG:m==="bike"?(typeof BK_SVG!=="undefined"?BK_SVG:""):(typeof WK_SVG!=="undefined"?WK_SVG:""))+'<span>'+esc(lab)+'</span></div>'+(c.v?'<button class="mv-snd" aria-label="'+esc(t("dg_sound"))+'">🔇</button>':'')+'<button class="mv-x" aria-label="✕">✕</button></div>');
+ var media=c.v?'<video id="mvV" src="'+c.v+'" poster="'+c.p+'" muted playsinline webkit-playsinline controls loop preload="'+(save?"none":"metadata")+'"'+(save?"":" autoplay")+'></video>':'<img src="'+c.p+'" alt="">';
+ var fresh=!(typeof QUIET!=="undefined"&&QUIET);h.insertAdjacentHTML("afterend",'<div id="modeVid" class="mvid m-'+m+'" data-mode="'+m+'">'+media+'<div class="mv-lab">'+(m==="dog"?PAW_SVG:m==="bike"?(typeof BK_SVG!=="undefined"?BK_SVG:""):(typeof WK_SVG!=="undefined"?WK_SVG:""))+'<span>'+esc(lab)+'</span></div>'+(c.v?'<button class="mv-snd" aria-label="'+esc(t("dg_sound"))+'">🔇</button>':'')+'<button class="mv-x" aria-label="✕">✕</button></div>');
  var box=$("modeVid"),vid=$("mvV");if(fresh&&S.tab==="comp")window.scrollTo(0,0);
  box.querySelector(".mv-x").onclick=function(e){e.stopPropagation();MVHIDE[m]=1;if(vid)vid.pause();box.remove()};
  if(vid){var snd=box.querySelector(".mv-snd");
-  var tog=function(e){if(e)e.stopPropagation();vid.muted=!vid.muted;snd.textContent=vid.muted?"🔇":"🔊";if(!vid.muted){vid.currentTime=vid.currentTime;var p=vid.play();if(p&&p.catch)p.catch(function(){})}};
-  snd.onclick=tog;vid.addEventListener("volumechange",function(){snd.textContent=vid.muted?"🔇":"🔊"});vid.onclick=function(){if(vid.paused){var p=vid.play();if(p&&p.catch)p.catch(function(){})}else tog()};
-  var p=vid.play&&!save?vid.play():null;if(p&&p.catch)p.catch(function(){});
+  mvWire(vid,box,save);
+  var tog=function(e){if(e)e.stopPropagation();vid.muted=!vid.muted;snd.textContent=vid.muted?"🔇":"🔊";if(!vid.muted&&vid._mvGo)vid._mvGo()};
+  snd.onclick=tog;vid.addEventListener("volumechange",function(){snd.textContent=vid.muted?"🔇":"🔊"});
   /* pausar cuando no se ve, para ahorrar batería */
-  try{if("IntersectionObserver"in window){var io=new IntersectionObserver(function(en){en.forEach(function(x){if(!document.body.contains(vid)){io.disconnect();return}if(x.isIntersecting){if(!save){var q=vid.play();if(q&&q.catch)q.catch(function(){})}}else vid.pause()})},{threshold:.2});io.observe(vid)}}catch(e){}}
+  try{if("IntersectionObserver"in window){var io=new IntersectionObserver(function(en){en.forEach(function(x){if(!document.body.contains(vid)){io.disconnect();return}if(x.isIntersecting){if(!save&&vid.paused&&!vid._mvUser&&vid._mvGo)vid._mvGo()}else if(!vid.paused)vid.pause()})},{threshold:.2});io.observe(vid)}}catch(e){}
+  /* si el usuario pausa a mano, no reanudar solo */
+  vid.addEventListener("pause",function(){if(document.body.contains(vid)&&!document.hidden){var r=vid.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)vid._mvUser=1}});vid.addEventListener("play",function(){vid._mvUser=0})}
 }
 document.addEventListener("visibilitychange",function(){var v=$("mvV");if(v&&document.hidden)v.pause()});
 
@@ -333,7 +353,7 @@ function vDog(arg){var d=S.me.dogInfo||{},ppp=isPPP(d.breed),v=$("view");
   '<button class="btn g full" id="dgSave" style="margin-top:12px">'+esc(t("dg_save"))+'</button>';
  var pppBox='<div class="dgppp"><b>⚠️ '+esc(t("dg_ppp_t"))+'</b><p>'+esc(t("dg_ppp"))+'</p>'+checkList("ppp",tlist("dg_ppp_l"))+'</div>';
  var h='<button class="back dgback" id="dgBack">‹ '+esc(t("dg_back"))+'</button>'+
-  '<div class="dghero"><video id="dgV" src="media/perro.mp4?v=6" poster="media/perro.jpg" muted playsinline loop autoplay preload="metadata"></video><div class="dght"><span class="dgi">'+PAW_SVG+'</span><div><h2>'+esc(t("dg_t"))+'</h2><p>'+esc(t("dg_s"))+'</p></div></div></div>'+
+  '<div class="dghero"><video id="dgV" src="media/perro.mp4?v=6" poster="media/perro.jpg" muted playsinline webkit-playsinline controls loop autoplay preload="metadata"></video><div class="dght"><span class="dgi">'+PAW_SVG+'</span><div><h2>'+esc(t("dg_t"))+'</h2><p>'+esc(t("dg_s"))+'</p></div></div></div>'+
   '<div class="dgmode"><button class="btn '+(isDog()?"g":"o")+' full" id="dgMode">'+PAW_SVG+' '+esc(isDog()?t("dg_on").replace(" 🐾",""):t("dg_dog"))+'</button></div>'+
   sec("dgMy","🐕",t("dg_my")+(d.name?" · "+d.name:""),my+(ppp?pppBox:""),arg==="my"||!d.name)+
   (ppp?"":"")+
@@ -359,7 +379,7 @@ function vDog(arg){var d=S.me.dogInfo||{},ppp=isPPP(d.breed),v=$("view");
    navigator.geolocation.getCurrentPosition(function(p){if(done)return;done=true;clearTimeout(tm);open(u+"/@"+p.coords.latitude.toFixed(5)+","+p.coords.longitude.toFixed(5)+",14z")},function(){if(done)return;done=true;clearTimeout(tm);open(u)},{timeout:3500,maximumAge:600000})}else open(u)};
  $("dgVetN").onclick=function(){maps("veterinario")};$("dgVet24").onclick=function(){maps("veterinario urgencias 24 horas")};
  [].forEach.call(v.querySelectorAll("[data-ck]"),function(c){c.onchange=function(){setCheck(c.dataset.ck,c.checked)}});
- var dv=$("dgV");if(dv){var p=dv.play();if(p&&p.catch)p.catch(function(){});dv.onclick=function(){dv.muted=!dv.muted;if(!dv.muted){var q=dv.play();if(q&&q.catch)q.catch(function(){})}}}
+ var dv=$("dgV");if(dv){var hb=dv.parentNode;hb.classList.add("mvid-h");mvWire(dv,hb,false)}
 }
 var _go24=go;go=function(tab,arg){
  if(tab==="dog"){var vw=$("view");if(!vw||!S.me)return;if(!isDog()){setMode("dog");vw=$("view")}vw.classList.remove("anim");void vw.offsetWidth;vw.classList.add("anim");S.tab="dog";save();var sb2=$("sendbar");if(sb2)sb2.classList.add("hide");window.scrollTo(0,0);document.body.classList.remove("adult");
@@ -393,7 +413,7 @@ try{if(typeof PEOPLE!=="undefined"&&!PEOPLE.some(function(p){return p.id==="dog1
  ".mvid video,.mvid img{width:100%;height:100%;object-fit:cover;display:block}"+
  ".mv-lab{position:absolute;left:10px;bottom:10px;display:flex;align-items:center;gap:6px;background:rgba(11,22,38,.72);color:#fff;font-weight:700;font-size:13px;padding:5px 10px;border-radius:999px}.mv-lab svg{width:16px;height:16px}"+
  ".mvid.m-dog .mv-lab{background:rgba(30,126,88,.88)}"+
- ".mv-snd,.mv-x{position:absolute;top:8px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(11,22,38,.6);color:#fff;font-size:15px;display:flex;align-items:center;justify-content:center}.mv-snd{right:48px}.mv-x{right:8px}"+
+ ".mv-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:12px 20px;background:rgba(11,22,38,.82);color:#fff;font:700 16px/1 inherit;cursor:pointer;z-index:3;box-shadow:0 4px 14px rgba(0,0,0,.3)}.mv-play span{font-size:20px}.mv-play[hidden]{display:none}"+ ".mv-err{position:absolute;left:8px;right:8px;top:50%;transform:translateY(-50%);background:rgba(160,20,20,.92);color:#fff;border-radius:12px;padding:10px 12px;font-size:13.5px;display:flex;align-items:center;gap:10px;z-index:4}.mv-err[hidden]{display:none}.mv-err .mv-et{flex:1}.mv-rt{border:0;border-radius:999px;background:#fff;color:#a01414;font:700 13px/1 inherit;padding:8px 12px;cursor:pointer}"+ ".mvid .mv-lab{bottom:46px}.dghero .dght{pointer-events:none;padding-bottom:44px}"+ ".mv-snd,.mv-x{position:absolute;top:8px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(11,22,38,.6);color:#fff;font-size:15px;display:flex;align-items:center;justify-content:center}.mv-snd{right:48px}.mv-x{right:8px}"+
  ".dgc{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;border:1.5px solid #2FBF71!important}"+
  ".dgc b{display:block}.dgc small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}.dga{font-size:26px;color:#1E7E58}"+
  ".dgi{width:40px;height:40px;flex:none;border-radius:12px;background:#1E7E58;color:#fff;display:flex;align-items:center;justify-content:center}.dgi svg{width:24px;height:24px}"+
