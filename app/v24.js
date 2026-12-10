@@ -443,3 +443,8 @@ function modeSplashV(src,poster,label,sub,ms){if($("bkSplash"))return;var d=docu
 walkSplash=function(){if(window._xlNoWalkSplash)return;modeSplashV("media/pie.mp4?v=5","media/camino1.jpg","🥾 "+t("dg_vid_walk"),(t("bk_off")||"").replace(/^\S+\s/,""))};
 function dogSplash(){var n=(S.me&&S.me.dogInfo&&S.me.dogInfo.name)||"";modeSplashV("media/perro.mp4?v=6","media/perro.jpg","🐾 "+t("dg_vid_dog"),n?n+" 🐾":t("dg_on").replace(" 🐾",""))}
 var _setMode24s=setMode;setMode=function(m){var was=curMode();_setMode24s.apply(this,arguments);if(m==="dog"&&was!=="dog"&&curMode()==="dog"){document.querySelectorAll(".toast").forEach(function(x){x.remove()});try{dogSplash()}catch(e){}}};
+/* ---------- quitar el botón de «enviar a TV» (Cast) que Chrome pone encima de los vídeos ---------- */
+(function(){var s=document.createElement("style");s.textContent="video::-internal-media-controls-overlay-cast-button{display:none!important}";document.head.appendChild(s);
+ var nc=function(v){try{v.disableRemotePlayback=true;v.setAttribute("disableremoteplayback","")}catch(e){}};
+ [].forEach.call(document.querySelectorAll("video"),nc);
+ try{new MutationObserver(function(ms){ms.forEach(function(m){[].forEach.call(m.addedNodes,function(n){if(n.nodeType!==1)return;if(n.tagName==="VIDEO")nc(n);else if(n.querySelectorAll)[].forEach.call(n.querySelectorAll("video"),nc)})})}).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}})();
