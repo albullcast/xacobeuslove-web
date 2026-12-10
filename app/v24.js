@@ -433,3 +433,13 @@ try{if(typeof PEOPLE!=="undefined"&&!PEOPLE.some(function(p){return p.id==="dog1
 
 /* al pasar de bici a perro no debe salir la presentación «a pie» */
 if(typeof walkSplash==="function"){var _walkSplash24=walkSplash;walkSplash=function(){if(window._xlNoWalkSplash)return;return _walkSplash24.apply(this,arguments)}}
+
+/* ---------- presentación con vídeo al cambiar de modo (igual que la bici): a pie y con perro ---------- */
+function modeSplashV(src,poster,label,sub,ms){if($("bkSplash"))return;var d=document.createElement("div");d.id="bkSplash";d.setAttribute("role","dialog");d.setAttribute("aria-label",label);
+ d.innerHTML='<video src="'+src+'" poster="'+poster+'" muted playsinline webkit-playsinline autoplay loop preload="auto"></video><div><b>'+esc(label)+'</b><span>'+esc(sub)+'</span></div>';
+ document.body.appendChild(d);var v=d.querySelector("video");try{var p=v.play();if(p&&p.catch)p.catch(function(e){try{console.error("[XACOBEUSLOVE vídeo]",src,e&&e.name)}catch(x){}})}catch(e){}
+ v.addEventListener("error",function(){try{console.error("[XACOBEUSLOVE vídeo] no carga",src)}catch(x){}});
+ requestAnimationFrame(function(){d.classList.add("in")});var close=function(){d.classList.remove("in");setTimeout(function(){d.remove()},350)};d.onclick=close;setTimeout(close,ms||4500)}
+walkSplash=function(){if(window._xlNoWalkSplash)return;modeSplashV("media/pie.mp4?v=5","media/camino1.jpg","🥾 "+t("dg_vid_walk"),(t("bk_off")||"").replace(/^\S+\s/,""))};
+function dogSplash(){var n=(S.me&&S.me.dogInfo&&S.me.dogInfo.name)||"";modeSplashV("media/perro.mp4?v=6","media/perro.jpg","🐾 "+t("dg_vid_dog"),n?n+" 🐾":t("dg_on").replace(" 🐾",""))}
+var _setMode24s=setMode;setMode=function(m){var was=curMode();_setMode24s.apply(this,arguments);if(m==="dog"&&was!=="dog"&&curMode()==="dog"){document.querySelectorAll(".toast").forEach(function(x){x.remove()});try{dogSplash()}catch(e){}}};
