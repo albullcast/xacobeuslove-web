@@ -37,7 +37,7 @@ var _lastL=null;setInterval(function(){try{var l=appL();if(_lastL===null){_lastL
 function setRL(l){sv({rl:l,rlFor:appL()});var c=cur();if(c&&A.src&&A.src!=="about:blank"){var was=!A.paused,t0=A.currentTime||0,nu=urlOf(c);if(A.src.indexOf(fileOf(c))<0){A.src=nu;A.addEventListener("loadedmetadata",function f(){A.removeEventListener("loadedmetadata",f);try{A.currentTime=Math.min(t0,(A.duration||9999)-1)}catch(e){}},{once:true});if(was){var p=A.play();if(p&&p.catch)p.catch(function(){})}}}var sh=document.getElementById("rdSheet");if(sh)fillSheet(sh)}
 function playAt(i){if(!Q.length)return;qi=(i+Q.length)%Q.length;var c=cur();A.src=urlOf(c);A.preload="auto";sv({id:c.id,pos:0});
  var p=A.play();if(p&&p.catch)p.catch(function(){});meta();ui()}
-function toggle(){if(!Q.length)return;if(!A.src||A.src==="about:blank"){playAt(qi);return}if(A.paused){var p=A.play();if(p&&p.catch)p.catch(function(){})}else A.pause();ui()}
+function toggle(){window._rdUsed=true;if(!Q.length)return;if(!A.src||A.src==="about:blank"){playAt(qi);return}if(A.paused){var p=A.play();if(p&&p.catch)p.catch(function(){})}else A.pause();ui()}
 function next(){if(mix&&Q.length>2){var j;do{j=Math.floor(Math.random()*Q.length)}while(j===qi);playAt(j)}else playAt(qi+1)}
 function prev(){if(A.currentTime>4){A.currentTime=0;return}playAt(qi-1)}
 A.addEventListener("ended",next);
@@ -71,7 +71,7 @@ function fmt(s){s=Math.round(s||0);return Math.floor(s/60)+":"+("0"+s%60).slice(
 function ui(){var fab=document.getElementById("rdFab");if(!fab){fab=document.createElement("button");fab.id="rdFab";fab.type="button";fab.textContent="📻";fab.onclick=openSheet;document.body.appendChild(fab)}
  fab.title=tt("rd_open");fab.setAttribute("aria-label",tt("rd_open"));
  var playing=!A.paused&&!!A.src;fab.classList.toggle("on",playing);
- var bar=document.getElementById("rdBar"),c=cur(),show=!!(c&&A.src&&A.src!=="about:blank");
+ var bar=document.getElementById("rdBar"),c=cur(),show=!!(c&&A.src&&A.src!=="about:blank")&&(window._rdUsed||(!A.paused&&!!A.src));/* la barra solo aparece si abres la radio o está sonando */
  if(show&&!bar){bar=document.createElement("div");bar.id="rdBar";bar.innerHTML='<span class="tt"></span><button class="pv" type="button">⏮</button><button class="pp" type="button"></button><button class="nx" type="button">⏭</button><div class="pg" id="rdProg"></div>';
   bar.querySelector(".tt").onclick=openSheet;bar.querySelector(".pv").onclick=prev;bar.querySelector(".pp").onclick=toggle;bar.querySelector(".nx").onclick=next;document.body.appendChild(bar)}
  if(bar){bar.style.display=show?"":"none";if(show){bar.querySelector(".tt").textContent="📻 "+c.t;var pp=bar.querySelector(".pp");pp.textContent=playing?"⏸":"▶";pp.setAttribute("aria-label",tt(playing?"rd_pause":"rd_play"));bar.querySelector(".pv").setAttribute("aria-label",tt("rd_prev"));bar.querySelector(".nx").setAttribute("aria-label",tt("rd_next"))}}
@@ -91,7 +91,7 @@ function fillSheet(sh){if(!LIST)return;var c=cur(),playing=!A.paused&&!!A.src;
  [].forEach.call(box.querySelectorAll(".rl button:not([disabled])"),function(b){b.onclick=function(){setRL(b.dataset.l)}});
  box.querySelector(".mx").onclick=function(){mix=!mix;sv({mix:mix});fillSheet(sh)};
  [].forEach.call(box.querySelectorAll(".it"),function(b){b.onclick=function(){var i=+b.dataset.i;if(i===qi&&A.src)toggle();else playAt(i)}})}
-function openSheet(){var sh=document.getElementById("rdSheet");if(sh)return;sh=document.createElement("div");sh.id="rdSheet";sh.innerHTML='<div class="box"><h3>📻 '+esc2(tt("rd"))+'</h3><div class="sub">…</div></div>';
+function openSheet(){window._rdUsed=true;var sh=document.getElementById("rdSheet");if(sh)return;sh=document.createElement("div");sh.id="rdSheet";sh.innerHTML='<div class="box"><h3>📻 '+esc2(tt("rd"))+'</h3><div class="sub">…</div></div>';
  sh.onclick=function(e){if(e.target===sh)closeSheet()};document.body.appendChild(sh);
  try{history.pushState({rdSheet:1},"")}catch(e){}
  load().then(function(){if(!Q.length)build();fillSheet(sh)}).catch(function(){sh.querySelector(".sub").textContent=tt("rd_err")})}
