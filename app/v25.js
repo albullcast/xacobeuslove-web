@@ -3,9 +3,9 @@
    para añadir una canción basta con copiar el mp3 y añadir su línea en radio.json. */
 (function(){
 var RT={
- es:{rd:"Radio XACOBEUS",rd_lang:"Idioma de las canciones",rd_soon:"pronto",rd_sub:"La música de XACOBEUSLOVE para tu Camino",rd_all:"Para el Camino",rd_dog:"Whitey 🐾",rd_mix:"Aleatorio",rd_play:"Reproducir",rd_pause:"Pausa",rd_next:"Siguiente",rd_prev:"Anterior",rd_close:"Cerrar",rd_err:"No se pudo cargar la radio. Revisa la conexión.",rd_open:"Abrir Radio XACOBEUS",rd_n:"canciones"},
- gl:{rd_lang:"Idioma das cancións",rd_soon:"axiña",rd_sub:"A música de XACOBEUSLOVE para o teu Camiño",rd_all:"Para o Camiño",rd_mix:"Ao chou",rd_play:"Reproducir",rd_pause:"Pausa",rd_next:"Seguinte",rd_prev:"Anterior",rd_close:"Pechar",rd_err:"Non se puido cargar a radio. Revisa a conexión.",rd_open:"Abrir Radio XACOBEUS",rd_n:"cancións"},
- en:{rd:"Radio XACOBEUS",rd_lang:"Song language",rd_soon:"soon",rd_sub:"XACOBEUSLOVE music for your Camino",rd_all:"For the Camino",rd_dog:"Whitey 🐾",rd_mix:"Shuffle",rd_play:"Play",rd_pause:"Pause",rd_next:"Next",rd_prev:"Previous",rd_close:"Close",rd_err:"Couldn't load the radio. Check your connection.",rd_open:"Open Radio XACOBEUS",rd_n:"songs"},
+ es:{rd:"Radio XACOBEUS",rd_lang:"Idioma de las canciones",rd_soon:"pronto",rd_sub:"La música de XACOBEUSLOVE para tu Camino",rd_all:"Para el Camino",rd_dog:"Whitey 🐾",rd_mix:"Aleatorio",rd_play:"Reproducir",rd_listen:"Escuchar radio",rd_pause:"Pausa",rd_next:"Siguiente",rd_prev:"Anterior",rd_close:"Cerrar",rd_err:"No se pudo cargar la radio. Revisa la conexión.",rd_open:"Abrir Radio XACOBEUS",rd_n:"canciones"},
+ gl:{rd_lang:"Idioma das cancións",rd_soon:"axiña",rd_sub:"A música de XACOBEUSLOVE para o teu Camiño",rd_all:"Para o Camiño",rd_mix:"Ao chou",rd_listen:"Escoitar a radio",rd_play:"Reproducir",rd_pause:"Pausa",rd_next:"Seguinte",rd_prev:"Anterior",rd_close:"Pechar",rd_err:"Non se puido cargar a radio. Revisa a conexión.",rd_open:"Abrir Radio XACOBEUS",rd_n:"cancións"},
+ en:{rd:"Radio XACOBEUS",rd_lang:"Song language",rd_soon:"soon",rd_sub:"XACOBEUSLOVE music for your Camino",rd_all:"For the Camino",rd_dog:"Whitey 🐾",rd_mix:"Shuffle",rd_play:"Play",rd_listen:"Listen to the radio",rd_pause:"Pause",rd_next:"Next",rd_prev:"Previous",rd_close:"Close",rd_err:"Couldn't load the radio. Check your connection.",rd_open:"Open Radio XACOBEUS",rd_n:"songs"},
  pt:{rd_lang:"Idioma das canções",rd_soon:"em breve",rd_sub:"A música de XACOBEUSLOVE para o teu Caminho",rd_all:"Para o Caminho",rd_mix:"Aleatório",rd_play:"Tocar",rd_pause:"Pausa",rd_next:"Seguinte",rd_prev:"Anterior",rd_close:"Fechar",rd_n:"músicas",rd_err:"Não foi possível carregar a rádio. Verifica a ligação.",rd_open:"Abrir Rádio XACOBEUS"},
  fr:{rd_lang:"Langue des chansons",rd_soon:"bientôt",rd_sub:"La musique de XACOBEUSLOVE pour votre Chemin",rd_all:"Pour le Chemin",rd_mix:"Aléatoire",rd_play:"Lecture",rd_pause:"Pause",rd_next:"Suivante",rd_prev:"Précédente",rd_close:"Fermer",rd_n:"chansons",rd_err:"Impossible de charger la radio. Vérifiez votre connexion.",rd_open:"Ouvrir Radio XACOBEUS"},
  it:{rd_lang:"Lingua delle canzoni",rd_soon:"presto",rd_sub:"La musica di XACOBEUSLOVE per il tuo Cammino",rd_all:"Per il Cammino",rd_mix:"Casuale",rd_play:"Riproduci",rd_pause:"Pausa",rd_next:"Successiva",rd_prev:"Precedente",rd_close:"Chiudi",rd_n:"canzoni",rd_err:"Impossibile caricare la radio. Controlla la connessione.",rd_open:"Apri Radio XACOBEUS"},
@@ -16,7 +16,7 @@ var RT={
 for(var l in RT){if(window.L&&L[l])for(var k in RT[l])if(!L[l][k])L[l][k]=RT[l][k];}
 function tt(k){try{return t(k)}catch(e){return(RT.es[k]||k)}}
 var BASE="../musica/",LIST=null,Q=[],qi=0,mix=false,wasOnBeforeGame=false,KEY="xl_radio_v1";
-var A=new Audio();A.preload="none";A.setAttribute("playsinline","");
+var A=new Audio();A.preload="none";try{var _v=JSON.parse(localStorage.getItem("xl_radio_v1")||"{}").vol;if(_v>=0&&_v<=1)A.volume=_v}catch(e){}A.setAttribute("playsinline","");
 function st(){try{return JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){return{}}}
 function sv(o){try{var s=st();for(var k in o)s[k]=o[k];localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
 function esc2(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
@@ -59,7 +59,7 @@ var css=document.createElement("style");css.textContent=
 "#rdSheet{position:fixed;inset:0;z-index:2147482000;background:rgba(0,0,0,.5);display:flex;align-items:flex-end}"+
 "#rdSheet .box{width:100%;max-height:86vh;overflow:auto;background:#0b1a2b;color:#fff;border-radius:22px 22px 0 0;padding:16px 14px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px rgba(0,0,0,.4)}"+
 "#rdSheet h3{margin:0;font:900 20px system-ui,sans-serif;letter-spacing:.5px}#rdSheet .sub{opacity:.75;font-size:13px;margin:2px 0 12px}"+
-"#rdSheet .ctl{display:flex;gap:8px;align-items:center;margin:4px 0 12px}#rdSheet .ctl button{border:0;border-radius:22px;padding:10px 14px;font:800 14px system-ui,sans-serif;cursor:pointer;background:rgba(255,255,255,.12);color:#fff}"+
+"#rdSheet .vol{display:flex;align-items:center;gap:8px;margin:0 0 12px;color:#fff}#rdSheet .vol input{flex:1;accent-color:#F5B800}#rdSheet .ctl{display:flex;gap:8px;align-items:center;margin:4px 0 12px}#rdSheet .ctl button{border:0;border-radius:22px;padding:10px 14px;font:800 14px system-ui,sans-serif;cursor:pointer;background:rgba(255,255,255,.12);color:#fff}"+
 "#rdSheet .ctl .pp{background:#F5B800;color:#10202e;min-width:120px}#rdSheet .ctl .mx.on{background:#1E7E58}#rdSheet .x{margin-left:auto}"+
 "#rdSheet .gh{font:800 12px system-ui,sans-serif;letter-spacing:1px;text-transform:uppercase;color:#F5B800;margin:14px 2px 6px}"+
 "#rdSheet .it{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:rgba(255,255,255,.05);color:#fff;border-radius:14px;padding:11px 12px;margin:0 0 6px;font:600 15px system-ui,sans-serif;cursor:pointer}"+
@@ -82,14 +82,14 @@ function fillSheet(sh){if(!LIST)return;var c=cur(),playing=!A.paused&&!!A.src;
  var gen=Q.filter(function(x){return!x.dog}),dog=Q.filter(function(x){return x.dog});
  var groups=isDogMode()?[["rd_dog",dog],["rd_all",gen]]:[["rd_all",gen],["rd_dog",dog]];
  var h='<h3>📻 '+esc2(tt("rd"))+'</h3><div class="sub">'+esc2(tt("rd_sub"))+' · '+LIST.length+' '+esc2(tt("rd_n"))+'</div>'+
-  '<div class="ctl"><button type="button" class="pp">'+(playing?"⏸ "+esc2(tt("rd_pause")):"▶ "+esc2(tt("rd_play")))+'</button><button type="button" class="nx" aria-label="'+esc2(tt("rd_next"))+'">⏭</button><button type="button" class="mx'+(mix?" on":"")+'">🔀 '+esc2(tt("rd_mix"))+'</button><button type="button" class="x" aria-label="'+esc2(tt("rd_close"))+'">✕</button></div>';
+  '<div class="ctl"><button type="button" class="pp">'+(playing?"⏸ "+esc2(tt("rd_pause")):"▶ "+esc2(tt("rd_listen")))+'</button><button type="button" class="nx" aria-label="'+esc2(tt("rd_next"))+'">⏭</button><button type="button" class="mx'+(mix?" on":"")+'">🔀 '+esc2(tt("rd_mix"))+'</button><button type="button" class="x" aria-label="'+esc2(tt("rd_close"))+'">✕</button></div>'+'<div class="vol"><span>🔉</span><input type="range" min="0" max="1" step="0.05" value="'+A.volume+'" aria-label="Volumen"><span>🔊</span></div>';
  var av=avail(),cl=rLang();if(cl!=="orig"&&!av[cl])cl="orig";
  h+='<div class="gh">🌍 '+esc2(tt("rd_lang"))+'</div><div class="rl">'+RL.map(function(x){var ok=!!av[x[0]];return'<button type="button" data-l="'+x[0]+'" class="'+(x[0]===cl?"on":"")+(ok?"":" off")+'"'+(ok?"":' disabled title="'+esc2(tt("rd_soon"))+'"')+'>'+esc2(x[1])+(ok?"":' <i>'+esc2(tt("rd_soon"))+'</i>')+'</button>'}).join("")+'</div>';
  groups.forEach(function(g){if(g[1].length)h+='<div class="gh">'+esc2(tt(g[0]))+'</div>'+g[1].map(row).join("")});
  var box=sh.querySelector(".box"),y=box.scrollTop;box.innerHTML=h;box.scrollTop=y;
  box.querySelector(".pp").onclick=toggle;box.querySelector(".nx").onclick=next;box.querySelector(".x").onclick=function(){closeSheet()};
  [].forEach.call(box.querySelectorAll(".rl button:not([disabled])"),function(b){b.onclick=function(){setRL(b.dataset.l)}});
- box.querySelector(".mx").onclick=function(){mix=!mix;sv({mix:mix});fillSheet(sh)};
+ var vr=box.querySelector(".vol input");if(vr)vr.oninput=function(){A.volume=+vr.value;sv({vol:A.volume})};box.querySelector(".mx").onclick=function(){mix=!mix;sv({mix:mix});fillSheet(sh)};
  [].forEach.call(box.querySelectorAll(".it"),function(b){b.onclick=function(){var i=+b.dataset.i;if(i===qi&&A.src)toggle();else playAt(i)}})}
 function openSheet(){window._rdUsed=true;var sh=document.getElementById("rdSheet");if(sh)return;sh=document.createElement("div");sh.id="rdSheet";sh.innerHTML='<div class="box"><h3>📻 '+esc2(tt("rd"))+'</h3><div class="sub">…</div></div>';
  sh.onclick=function(e){if(e.target===sh)closeSheet()};document.body.appendChild(sh);
