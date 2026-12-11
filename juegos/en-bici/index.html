@@ -1649,5 +1649,14 @@ function go(){node(document.body);if(document.title)document.title=tr(document.t
  new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='characterData'||m.type==='attributes')node(m.target);else m.addedNodes.forEach(node);});}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['label','title','aria-label','placeholder']});}
 if(document.body)go();else document.addEventListener('DOMContentLoaded',go);window.XL_TR=tr;})();</script>
 
+<script>/* XACOBEUSLOVE: si el móvil se bloquea o el navegador recarga la página, el juego vuelve a la etapa y al punto donde ibas */
+(function(){var K='xl_game_resume'+location.pathname,MAX=3*3600e3,restoring=false;
+function save(){try{if((state==='play'||state==='paused'||state==='intro')&&player&&typeof curC==='number'&&player.lives>0){var pz=Math.max(0,-player.z||0);sessionStorage.setItem(K,JSON.stringify({t:Date.now(),c:curC,s:curS,cp:{z:pz,meter:player.meter||0,score:player.score||0,shells:player.shells||0}}))}else if(!restoring&&(state==='menu'||state==='win'||state==='lose'))sessionStorage.removeItem(K)}catch(e){}}
+setInterval(save,1500);document.addEventListener('visibilitychange',function(){if(document.hidden)save()});addEventListener('pagehide',save);
+function restore(){var d;try{d=JSON.parse(sessionStorage.getItem(K)||'null')}catch(e){}if(!d||Date.now()-d.t>MAX||typeof startLevel!=='function')return;
+ restoring=true;var n=0;(function go(){n++;if(typeof state==='undefined'||(state!=='menu'&&state!=='title'&&n<40)){if(n<40)return setTimeout(go,250)}
+  try{player={cp:d.cp};startLevel(d.c,d.s,d.cp.z>0);setTimeout(function(){try{if(state==='intro'||state==='play')togglePause()}catch(e){}restoring=false},600)}catch(e){restoring=false}})()}
+if(document.readyState==='complete')setTimeout(restore,800);else addEventListener('load',function(){setTimeout(restore,800)});})();</script>
+
 </body>
 </html>

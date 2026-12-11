@@ -14,3 +14,10 @@
   var q=document.getElementById("qrS");if(q){var x=q.querySelector(".x");if(x)x.click();else q.remove();return}
   if(S.tab==="conv"){var b=document.getElementById("cb");if(b)b.click();else go("chat")}});
 })();
+/* juego: si el móvil se bloquea y el navegador recarga la app, el juego se vuelve a abrir solo (y continúa donde ibas) */
+(function(){var K="xlGameOpen";
+ if(typeof openGame==="function"){var _o=openGame;openGame=function(){try{sessionStorage.setItem(K,String(Date.now()))}catch(e){}return _o.apply(this,arguments)};var gb=document.getElementById("gameBtn");if(gb)gb.onclick=openGame}
+ if(typeof closeGame==="function"){var _c=closeGame;closeGame=function(){try{sessionStorage.removeItem(K)}catch(e){}return _c.apply(this,arguments)}}
+ var t0=0;try{t0=+sessionStorage.getItem(K)||0}catch(e){}
+ if(t0&&Date.now()-t0<3*3600e3){var n=0;(function re(){n++;if(window.S&&S.me&&!document.getElementById("introV")&&typeof openGame==="function"){if(!document.getElementById("xlGame"))openGame();return}if(n<40)setTimeout(re,250)})()}
+})();
