@@ -58,7 +58,7 @@ var _vComp18=vComp;vComp=function(){_vComp18.apply(this,arguments);
 
 /* ---------- quedadas ---------- */
 var BIKE_DEMO={id:"mb1",title:{es:"Rodada a Arzúa por pista",en:"Ride to Arzúa on gravel",gl:"Rodada a Arzúa por pista",pt:"Pedalada até Arzúa por pista",fr:"Sortie vélo vers Arzúa",de:"Radtour nach Arzúa",it:"Pedalata verso Arzúa",ja:"砂利道でアルスアまでライド",ko:"비포장길로 아르수아까지 라이딩",zh:"沿砂石路骑行到阿尔苏阿"},type:"bike",place:"Praza de Portomarín",when:"08:00",n:4,by:"Iker"};
-var _allMeets18=allMeets;allMeets=function(){var a=_allMeets18.apply(this,arguments);if(!cloud()&&a.indexOf(BIKE_DEMO)<0)a=a.concat([BIKE_DEMO]);
+var _allMeets18=allMeets;allMeets=function(){var a=_allMeets18.apply(this,arguments);if(a.indexOf(BIKE_DEMO)<0)a=a.concat([BIKE_DEMO]);
  return a.filter(function(m){return isBike()?m.type!=="walk":m.type!=="bike"})};
 function meetIcons(){var cards=document.querySelectorAll("#view .card"),ms=allMeets();ms.forEach(function(m,i){if(m.type!=="bike"||!cards[i])return;var av=cards[i].querySelector(".av");if(av){av.textContent="🚲";av.style.background="var(--panel2,#132B47)"}})}
 var _modal18=modal;modal=function(){var r=_modal18.apply(this,arguments);var q=$("qY");

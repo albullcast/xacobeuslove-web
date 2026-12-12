@@ -153,7 +153,7 @@ function matchWith(id){var p=person(id);buzz([30,60,30,60,60]);shells(30);
  $("mHi").onclick=function(){closeModal();go("conv",id)};$("mKeep").onclick=function(){closeModal();vComp()};}
 
 /* --- Quedadas --- */
-function allMeets(){if(cloud())return (R.meets&&R.meets.length)?R.meets:MEET0;return S.meet.concat(MEET0)}
+function allMeets(){if(cloud())return (R.meets||[]).concat(MEET0);return S.meet.concat(MEET0)}
 function vMeet(head){
  var h=(head||'<h2>'+t("meet_t")+'</h2>')+'<p class="sub">'+t("meet_s")+'</p><button class="btn g full" id="nm" style="margin-bottom:12px">'+t("new_meet")+'</button>';
  allMeets().forEach(function(m){var j=!!S.joined[m.id];

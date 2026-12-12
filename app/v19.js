@@ -67,7 +67,7 @@ if(typeof recordVisit==="function"){var _recordVisit19=recordVisit;recordVisit=f
 
 /* ---------- quedadas de familias ---------- */
 var FAM_DEMO={id:"mf1",title:{es:"Merienda y parque en Portomarín",en:"Snack and playground in Portomarín",gl:"Merenda e parque en Portomarín",pt:"Lanche e parque em Portomarín",fr:"Goûter et aire de jeux à Portomarín",de:"Picknick und Spielplatz in Portomarín",it:"Merenda e parco giochi a Portomarín",ja:"ポルトマリンでおやつと公園",ko:"포르토마린에서 간식과 놀이터",zh:"在波尔托马林吃点心和逛公园"},type:"fam",place:"Parque de Portomarín",when:"17:30",n:3,by:"Marta"};
-var _allMeets19=allMeets;allMeets=function(){var a=_allMeets19.apply(this,arguments);if(isFam()&&!cloud()&&a.indexOf(FAM_DEMO)<0)a=a.concat([FAM_DEMO]);
+var _allMeets19=allMeets;allMeets=function(){var a=_allMeets19.apply(this,arguments);if(isFam()&&a.indexOf(FAM_DEMO)<0)a=a.concat([FAM_DEMO]);
  return a.filter(function(m){return isFam()?m.type==="fam":m.type!=="fam"})};
 var _modal19=modal;modal=function(){var r=_modal19.apply(this,arguments);var q=$("qY");
  if(q&&isFam()&&!q.querySelector('[value="fam"]')){q.innerHTML='<option value="fam">'+esc(t("fm_meet"))+'</option>';q.value="fam"}return r};

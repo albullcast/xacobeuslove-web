@@ -96,7 +96,7 @@ function viewProtected(src,o){o=o||{};var left=o.secs||0,run=false,tick=null,clo
  function check(){if(busy||Date.now()-last<60000||!navigator.onLine)return;last=Date.now();busy=true;
   fetch("index.html?u="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(h){busy=false;if(!h)return;
    var nw=(h.match(/<script src="[^"]+\.js\?v=\d+"/g)||[]).map(function(x){return x.slice(13,-1)}).sort().join("|");
-   if(nw&&nw!==mine()){var inp=$("msgIn");if(inp&&inp.value)return;if($("introV")||$("pview")||document.querySelector(".tut"))return;location.reload()}}).catch(function(){busy=false})}
+   if(nw&&nw!==mine()){var inp=$("msgIn");if(inp&&inp.value)return;if($("introV")||$("pview")||document.querySelector(".tut"))return;if(document.hidden)return;try{if(window.xlRadio&&xlRadio.audio&&!xlRadio.audio.paused)return}catch(x){}location.reload()}}).catch(function(){busy=false})}
  document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")check()});
  setInterval(check,300000);setTimeout(check,8000)})();
 
