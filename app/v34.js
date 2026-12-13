@@ -21,4 +21,6 @@ function walkNow(){if(done)return;tries++;
  }catch(e){}
 }
 walkNow();
+/* seguridad: si alguna vez queda guardada una pestaña que ya no existe, se abre el Camino en vez de fallar */
+if(typeof go==="function"){var _go34=go;go=function(tab){try{return _go34.apply(this,arguments)}catch(e){try{if(window.S&&tab!=="comp"){S.tab="comp";if(typeof save==="function")save();return _go34.call(this,"comp")}}catch(e2){}}}}
 })();
