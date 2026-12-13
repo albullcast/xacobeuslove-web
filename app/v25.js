@@ -20,8 +20,18 @@ var A=new Audio();A.preload="none";try{var _v=JSON.parse(localStorage.getItem("x
 function st(){try{return JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){return{}}}
 function sv(o){try{var s=st();for(var k in o)s[k]=o[k];localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
 function esc2(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
-function load(){if(LIST)return Promise.resolve(LIST);
- return fetch(BASE+"radio.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){LIST=(j.canciones||[]).filter(function(c){return c&&c.f});return LIST})}
+var LT=0;
+function load(){if(LIST&&Date.now()-LT<5*3600e3)return Promise.resolve(LIST);
+ return fetch(BASE+"radio.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){var nl=(j.canciones||[]).filter(function(c){return c&&c.f});return addCloud(nl).then(function(){LIST=nl;LT=Date.now();return LIST})})}
+/* canciones subidas al almacén privado de Supabase (función radio-pistas, enlaces de 6 h):
+   se añaden a la lista junto a las de /musica, sin duplicar las que ya están por título */
+function addCloud(nl){try{if(typeof sb==="undefined"||!sb||!sb.functions)return Promise.resolve();
+ return Promise.race([sb.functions.invoke("radio-pistas",{body:{}}),new Promise(function(r){setTimeout(function(){r(null)},7000)})]).then(function(res){var ps=res&&res.data&&res.data.pistas;if(!ps||!ps.length)return;
+  var have={};nl.forEach(function(c){have[String(c.t||"").toLowerCase()]=1});var G={},order=[];
+  ps.forEach(function(p){if(!p||!p.url||!p.title)return;var lbl=String(p.version_label||"");var extra=(lbl&&!/^toma/i.test(lbl))?lbl.split("·").pop().trim():"";var key=p.track_number+"|"+extra;
+   var g=G[key];if(!g){g=G[key]={id:"nube_"+p.track_number+(extra?"_"+extra.toLowerCase().replace(/[^a-z0-9]+/g,"_"):""),t:p.title+(extra?" · "+extra:""),f:null,d:0,dog:/whitey|top dog/i.test(p.title),v:{},nube:1};order.push(key)}
+   g.v[p.language_code]=p.url;if(!g.f||p.language_code==="en")g.f=p.url});
+  order.forEach(function(k){var g=G[k];if(g.f&&!have[g.t.toLowerCase()])nl.push(g)})}).catch(function(){})}catch(e){return Promise.resolve()}}
 function isDogMode(){try{return typeof curMode==="function"&&curMode()==="dog"}catch(e){return false}}
 function order(){var dog=LIST.filter(function(c){return c.dog}),gen=LIST.filter(function(c){return!c.dog});return isDogMode()?dog.concat(gen):gen.concat(dog)}
 function cur(){return Q[qi]}
