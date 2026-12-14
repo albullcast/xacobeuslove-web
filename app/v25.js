@@ -142,7 +142,7 @@ function focusOn(src){var all=[].slice.call(document.querySelectorAll("video,aud
 document.addEventListener("play",function(e){var m=e.target;if(audible(m))focusOn(m)},true);
 document.addEventListener("volumechange",function(e){var m=e.target;if(audible(m))focusOn(m)},true);
 A.addEventListener("play",function(){focusOn(A)});
-window.xlRadio={open:openSheet,toggle:toggle,next:next,audio:A};
+window.xlRadio={open:openSheet,toggle:toggle,next:next,prev:prev,audio:A};
 function boot(){load().then(function(){build();ui()}).catch(function(){ui()})}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
 setInterval(function(){var sh=document.getElementById("rdSheet");if(sh){sh.dataset.k=1}var keep=sh;if(keep)keep.id="rdSheetX";ui();if(keep)keep.id="rdSheet"},3000);

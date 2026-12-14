@@ -158,7 +158,7 @@ function listen6(){if(!cloud()||listen6.on)return;listen6.on=1;
  sb.channel("xl6").on("postgres_changes",{event:"UPDATE",schema:"public",table:"messages"},function(p){var m=p.new;if(!m||(!m.read_at&&!m.viewed_at))return;for(var k in S.chats)S.chats[k].msgs.forEach(function(x){if(x.id===m.id){if(x.me&&m.read_at)x.rd=1;if(m.viewed_at){x.seen=1;if(!x.me)x.opened=1}}});save();if(S.tab==="conv")drawMsgs()})
  .on("postgres_changes",{event:"INSERT",schema:"public",table:"messages"},function(p){var m=p.new;setTimeout(function(){var oid=null;for(var k in S.chats){S.chats[k].msgs.forEach(function(x){if(x.id===m.id&&m.image){x.img=m.image;x.ik=m.img_kind||"normal"}});if(S.chats[k].mid===m.match_id)oid=k}
    if(!oid)return;if(m.sender_id===ME_ID){if(S.tab==="conv"&&curConv===oid)drawMsgs();return}if(S.tab==="conv"&&curConv===oid){showTyping(0);markRead(S.chats[oid]);drawMsgs()}
-   localNotify(t("nt_msg").replace("{n}",(person(oid)||{}).n||""),m.image?t("nt_photo"):"","m"+m.match_id)},60)})
+   localNotify(t("nt_msg").replace("{n}",(person(oid)||{}).n||""),m.image?t("nt_photo"):String(m.body||"").slice(0,90),"m"+m.match_id)},60)})
  .on("postgres_changes",{event:"INSERT",schema:"public",table:"meetup_messages"},function(p){var m=p.new;if(!m)return;var g=(S.gchat=S.gchat||{})[m.meetup_id];if(!g)return;
    if(g.some(function(x){return x.id===m.id}))return;if(m.sender_id===ME_ID){for(var i=0;i<g.length;i++)if(g[i].me&&!g[i].id&&g[i].t===m.body){g[i].id=m.id;return}}
    g.push({id:m.id,me:m.sender_id===ME_ID?1:0,u:m.sender_id,t:m.body,at:m.created_at});save();if(GCUR===m.meetup_id)drawGroup()})
