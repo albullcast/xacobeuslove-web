@@ -313,7 +313,7 @@ function mvWire(vid,box,save){if(!vid||!box||vid._mvw)return;vid._mvw=1;vid.cont
  if(!save)go();else showPlay()}
 function modeVideo(){if(S.tab!=="comp"||$("modeVid"))return;var m=curMode();if(MVHIDE[m])return;var v=$("view"),h=v&&v.querySelector("h2");if(!h)return;var c=MODE_VID[m],lab=t("dg_vid_"+m);
  var save=false;try{save=!!(navigator.connection&&navigator.connection.saveData)}catch(e){}
- var media=c.v?'<video id="mvV" src="'+c.v+'" poster="'+c.p+'" playsinline webkit-playsinline muted loop preload="'+(save?"none":"metadata")+'"'+(save?"":" autoplay")+'></video>':'<img src="'+c.p+'" alt="">';
+ var media=c.v?'<video id="mvV" src="'+c.v+'" poster="'+c.p+'" playsinline webkit-playsinline loop preload="'+(save?"none":"metadata")+'"'+(save?"":" autoplay")+'></video>':'<img src="'+c.p+'" alt="">';
  var fresh=!(typeof QUIET!=="undefined"&&QUIET);h.insertAdjacentHTML("afterend",'<div id="modeVid" class="mvid m-'+m+'" data-mode="'+m+'">'+media+'<div class="mv-lab">'+(m==="dog"?PAW_SVG:m==="bike"?(typeof BK_SVG!=="undefined"?BK_SVG:""):(typeof WK_SVG!=="undefined"?WK_SVG:""))+'<span>'+esc(lab)+'</span></div>'+(c.v?'<button class="mv-snd" aria-label="'+esc(t("dg_sound"))+'">🔇</button>':'')+'<button class="mv-x" aria-label="✕">✕</button></div>');
  var box=$("modeVid"),vid=$("mvV");if(fresh&&S.tab==="comp")window.scrollTo(0,0);
  box.querySelector(".mv-x").onclick=function(e){e.stopPropagation();MVHIDE[m]=1;if(vid)vid.pause();box.remove()};
