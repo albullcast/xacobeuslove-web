@@ -13,6 +13,7 @@ var RT={
  ja:{rd_lang:"曲の言語",rd_soon:"近日公開",rd_sub:"あなたの巡礼路のためのXACOBEUSLOVEの音楽",rd_all:"巡礼路のために",rd_mix:"シャッフル",rd_play:"再生",rd_pause:"一時停止",rd_next:"次へ",rd_prev:"前へ",rd_close:"閉じる",rd_n:"曲",rd_err:"ラジオを読み込めませんでした。接続を確認してください。",rd_open:"Radio XACOBEUSを開く"},
  ko:{rd_lang:"노래 언어",rd_soon:"곧 공개",rd_sub:"당신의 순례길을 위한 XACOBEUSLOVE 음악",rd_all:"순례길을 위해",rd_mix:"셔플",rd_play:"재생",rd_pause:"일시정지",rd_next:"다음",rd_prev:"이전",rd_close:"닫기",rd_n:"곡",rd_err:"라디오를 불러오지 못했어요. 연결을 확인하세요.",rd_open:"Radio XACOBEUS 열기"},
  zh:{rd_lang:"歌曲语言",rd_soon:"即将推出",rd_sub:"为你的朝圣之路准备的XACOBEUSLOVE音乐",rd_all:"为朝圣之路",rd_mix:"随机播放",rd_play:"播放",rd_pause:"暂停",rd_next:"下一首",rd_prev:"上一首",rd_close:"关闭",rd_n:"首歌",rd_err:"无法加载电台，请检查网络连接。",rd_open:"打开 Radio XACOBEUS"}};
+var NOWT={"es": "Sonando ahora", "gl": "Soando agora", "en": "Now playing", "pt": "A tocar agora", "fr": "En cours", "it": "In riproduzione", "de": "Läuft gerade", "ja": "再生中", "ko": "지금 재생 중", "zh": "正在播放"};for(var l in NOWT){if(RT[l])RT[l].rd_now=NOWT[l]}
 for(var l in RT){if(window.L&&L[l])for(var k in RT[l])if(!L[l][k])L[l][k]=RT[l][k];}
 function tt(k){try{return t(k)}catch(e){return(RT.es[k]||k)}}
 var BASE="../musica/",LIST=null,Q=[],qi=0,mix=false,wasOnBeforeGame=false,KEY="xl_radio_v1";
@@ -22,7 +23,7 @@ function sv(o){try{var s=st();for(var k in o)s[k]=o[k];localStorage.setItem(KEY,
 function esc2(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 var LT=0;
 function load(){if(LIST&&Date.now()-LT<5*3600e3)return Promise.resolve(LIST);
- return fetch(BASE+"radio.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){var nl=(j.canciones||[]).filter(function(c){return c&&c.f});return addCloud(nl).then(function(){LIST=nl;LT=Date.now();return LIST})})}
+ return fetch(BASE+"radio.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){var nl=(j.canciones||[]).filter(function(c){return c&&c.f});return addCloud(nl).then(function(){var had=!!LIST;LIST=nl;LT=Date.now();if(had&&Q.length){var id=cur()&&cur().id;Q=order();Q.forEach(function(x,i){if(x.id===id)qi=i})}return LIST})})}
 /* canciones subidas al almacén privado de Supabase (función radio-pistas, enlaces de 6 h):
    se añaden a la lista junto a las de /musica, sin duplicar las que ya están por título */
 function addCloud(nl){try{if(typeof sb==="undefined"||!sb||!sb.functions)return Promise.resolve();
@@ -50,15 +51,20 @@ function pickNext(){if(!Q.length)return 0;var j;if(mix&&Q.length>2){do{j=Math.fl
 function prefetch(){clearTimeout(pfT);pfT=setTimeout(function(){try{NX=pickNext();var u=urlOf(Q[NX]);if(PF.src.indexOf(fileOf(Q[NX]))<0){PF.src=u;PF.load()}}catch(e){}},6000)}
 function playAt(i){if(!Q.length)return;qi=(i+Q.length)%Q.length;NX=null;var c=cur();A.src=urlOf(c);A.preload="auto";sv({id:c.id,pos:0});
  var p=A.play();if(p&&p.catch)p.catch(function(){});meta();ui();prefetch()}
-function toggle(){window._rdUsed=true;if(!Q.length)return;if(!A.src||A.src==="about:blank"){playAt(qi);return}if(A.paused){var p=A.play();if(p&&p.catch)p.catch(function(){})}else A.pause();ui()}
+function toggle(){window._rdUsed=true;if(!Q.length)return;if(!A.src||A.src==="about:blank"||(A.error&&A.paused)){playAt(qi);return}if(A.paused){var p=A.play();if(p&&p.catch)p.catch(function(){})}else A.pause();ui()}
 function next(){playAt(NX!=null?NX:pickNext())}
 function prev(){if(A.currentTime>4){A.currentTime=0;return}playAt(qi-1)}
 A.addEventListener("ended",next);
 A.addEventListener("play",ui);A.addEventListener("pause",ui);
-A.addEventListener("error",function(){var c=cur();if(!A.src||A.src==="about:blank"||!c)return;
+var errN=0;A.addEventListener("playing",function(){errN=0});
+A.addEventListener("error",function(){var c=cur();if(!A.src||A.src==="about:blank"||!c)return;errN++;
+ if(errN>3){errN=0;try{A.pause()}catch(e){}LT=0;load().then(function(){var id=cur()&&cur().id;Q=order();Q.forEach(function(x,i){if(x.id===id)qi=i});ui()}).catch(function(){});try{if(typeof toast==="function")toast(tt("rd_err"))}catch(e){}return}
  if(c.f&&A.src.indexOf(c.f)<0){var was=true,t0=A.currentTime||0;A.src=urlOf({f:c.f});A.addEventListener("loadedmetadata",function(){try{if(t0)A.currentTime=Math.min(t0,(A.duration||9999)-1)}catch(e){}},{once:true});var p=A.play();if(p&&p.catch)p.catch(function(){});return}
- if(Q.length>1)setTimeout(next,document.hidden?0:800)});
-var lastSave=0;A.addEventListener("timeupdate",function(){var n=Date.now();if(n-lastSave>4000&&cur()){lastSave=n;sv({id:cur().id,pos:Math.floor(A.currentTime)})}var b=document.getElementById("rdProg");if(b&&A.duration)b.style.width=(100*A.currentTime/A.duration).toFixed(1)+"%"});
+ if(Q.length>1)setTimeout(next,document.hidden?300:800)});
+var lastSave=0;A.addEventListener("timeupdate",function(){var n=Date.now();if(n-lastSave>4000&&cur()){lastSave=n;sv({id:cur().id,pos:Math.floor(A.currentTime)})}var b=document.getElementById("rdProg");if(b&&A.duration)b.style.width=(100*A.currentTime/A.duration).toFixed(1)+"%";clock()});
+A.addEventListener("loadedmetadata",clock);A.addEventListener("durationchange",clock);
+function durOf(c){return(A.duration&&isFinite(A.duration)&&cur()===c)?A.duration:(c&&c.d)||0}
+function clock(){try{var c=cur(),d=durOf(c),t0=A.src&&A.src!=="about:blank"?(A.currentTime||0):0;var a=document.getElementById("rdCur"),z=document.getElementById("rdDur"),k=document.getElementById("rdSeek"),bt=document.getElementById("rdBarT");if(a)a.textContent=fmt(t0);if(z)z.textContent=d?fmt(d):"–:––";if(k&&!k._drag){k.max=Math.max(1,Math.floor(d||1));k.value=Math.floor(t0);k.style.setProperty("--p",(d?100*t0/d:0).toFixed(1)+"%")}if(bt)bt.textContent=fmt(t0)+(d?" / "+fmt(d):"")}catch(e){}}
 function meta(){var c=cur();if(!c||!("mediaSession" in navigator))return;try{
  navigator.mediaSession.metadata=new MediaMetadata({title:c.t,artist:"XACOBEUSLOVE",album:tt("rd"),artwork:[{src:"icon-192.png",sizes:"192x192",type:"image/png"},{src:"icon-512.png",sizes:"512x512",type:"image/png"}]});
  navigator.mediaSession.setActionHandler("play",toggle);navigator.mediaSession.setActionHandler("pause",toggle);
@@ -79,7 +85,7 @@ var css=document.createElement("style");css.textContent=
 "#rdSheet .gh{font:800 12px system-ui,sans-serif;letter-spacing:1px;text-transform:uppercase;color:#F5B800;margin:14px 2px 6px}"+
 "#rdSheet .it{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:rgba(255,255,255,.05);color:#fff;border-radius:14px;padding:11px 12px;margin:0 0 6px;font:600 15px system-ui,sans-serif;cursor:pointer}"+
 "#rdSheet .it.cur{background:rgba(245,184,0,.18);box-shadow:inset 0 0 0 2px #F5B800}#rdSheet .it .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#rdSheet .it .d{opacity:.6;font-size:12px}"+
-"body.rdHide #rdFab,body.rdHide #rdBar{display:none}"+
+"body.rdHide #rdFab,body.rdHide #rdBar{display:none}"+"#rdBar .bt{flex:none;font:600 11px system-ui,sans-serif;opacity:.8;font-variant-numeric:tabular-nums}"+"#rdSheet .np{background:linear-gradient(135deg,#0F4C81,#1E7E58);border-radius:18px;padding:14px 16px 12px;margin:0 0 12px}"+"#rdSheet .npk{font:800 11px system-ui,sans-serif;letter-spacing:1px;text-transform:uppercase;color:#F5B800}"+"#rdSheet .npt{font:800 18px system-ui,sans-serif;margin:4px 0 10px;line-height:1.25}"+"#rdSheet .sk{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:3px;background:linear-gradient(90deg,#F5B800 var(--p,0%),rgba(255,255,255,.25) var(--p,0%));outline:none;margin:0}"+"#rdSheet .sk::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px #F5B800}"+"#rdSheet .sk::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid #F5B800}"+"#rdSheet .tm{display:flex;justify-content:space-between;font:600 12px system-ui,sans-serif;opacity:.85;margin:6px 0 8px;font-variant-numeric:tabular-nums}"+"#rdSheet .npc{display:flex;justify-content:center;align-items:center;gap:18px}"+"#rdSheet .npc button{border:0;border-radius:50%;width:52px;height:52px;font-size:22px;background:rgba(255,255,255,.15);color:#fff;cursor:pointer}"+"#rdSheet .npc .pp{width:66px;height:66px;font-size:28px;background:#F5B800;color:#10202e}"+
 "#rdSheet .rl{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}#rdSheet .rl button{border:0;border-radius:18px;padding:8px 12px;font:700 13px system-ui,sans-serif;background:rgba(255,255,255,.1);color:#fff;cursor:pointer}#rdSheet .rl button.on{background:#F5B800;color:#10202e}#rdSheet .rl button.off{opacity:.45;cursor:default}#rdSheet .rl i{font-style:normal;font-size:10px;opacity:.8;margin-left:4px}";
 document.head.appendChild(css);
 function fmt(s){s=Math.round(s||0);return Math.floor(s/60)+":"+("0"+s%60).slice(-2)}
@@ -87,22 +93,24 @@ function ui(){var fab=document.getElementById("rdFab");if(!fab){fab=document.cre
  fab.title=tt("rd_open");fab.setAttribute("aria-label",tt("rd_open"));
  var playing=!A.paused&&!!A.src;fab.classList.toggle("on",playing);
  var bar=document.getElementById("rdBar"),c=cur(),show=!!(c&&A.src&&A.src!=="about:blank")&&(window._rdUsed||(!A.paused&&!!A.src));/* la barra solo aparece si abres la radio o está sonando */
- if(show&&!bar){bar=document.createElement("div");bar.id="rdBar";bar.innerHTML='<span class="tt"></span><button class="pv" type="button">⏮</button><button class="pp" type="button"></button><button class="nx" type="button">⏭</button><div class="pg" id="rdProg"></div>';
+ if(show&&!bar){bar=document.createElement("div");bar.id="rdBar";bar.innerHTML='<span class="tt"></span><span class="bt" id="rdBarT"></span><button class="pv" type="button">⏮</button><button class="pp" type="button"></button><button class="nx" type="button">⏭</button><div class="pg" id="rdProg"></div>';
   bar.querySelector(".tt").onclick=openSheet;bar.querySelector(".pv").onclick=prev;bar.querySelector(".pp").onclick=toggle;bar.querySelector(".nx").onclick=next;document.body.appendChild(bar)}
  if(bar){bar.style.display=show?"":"none";if(show){bar.querySelector(".tt").textContent="📻 "+c.t;var pp=bar.querySelector(".pp");pp.textContent=playing?"⏸":"▶";pp.setAttribute("aria-label",tt(playing?"rd_pause":"rd_play"));bar.querySelector(".pv").setAttribute("aria-label",tt("rd_prev"));bar.querySelector(".nx").setAttribute("aria-label",tt("rd_next"))}}
  var sh=document.getElementById("rdSheet");if(sh)fillSheet(sh);
  var hide=false;try{hide=!S.me||S.tab==="conv"||!!document.getElementById("xlGame")||!!document.getElementById("introV")}catch(e){}document.body.classList.toggle("rdHide",hide)}
 function fillSheet(sh){if(!LIST)return;var c=cur(),playing=!A.paused&&!!A.src;
- var row=function(x){var i=Q.indexOf(x);return'<button type="button" class="it'+(c===x?" cur":"")+'" data-i="'+i+'"><span>'+(c===x&&playing?"🔊":"▶")+'</span><span class="n">'+esc2(x.t)+'</span><span class="d">'+fmt(x.d)+'</span></button>'};
+ var row=function(x){var i=Q.indexOf(x);return'<button type="button" class="it'+(c===x?" cur":"")+'" data-i="'+i+'"><span>'+(c===x&&playing?"🔊":"▶")+'</span><span class="n">'+esc2(x.t)+'</span><span class="d">'+fmt(c===x&&A.duration&&isFinite(A.duration)?A.duration:x.d)+'</span></button>'};
  var gen=Q.filter(function(x){return!x.dog}),dog=Q.filter(function(x){return x.dog});
  var groups=isDogMode()?[["rd_dog",dog],["rd_all",gen]]:[["rd_all",gen],["rd_dog",dog]];
  var h='<h3>📻 '+esc2(tt("rd"))+'</h3><div class="sub">'+esc2(tt("rd_sub"))+' · '+LIST.length+' '+esc2(tt("rd_n"))+'</div>'+
-  '<div class="ctl"><button type="button" class="pp">'+(playing?"⏸ "+esc2(tt("rd_pause")):"▶ "+esc2(tt("rd_listen")))+'</button><button type="button" class="nx" aria-label="'+esc2(tt("rd_next"))+'">⏭</button><button type="button" class="mx'+(mix?" on":"")+'">🔀 '+esc2(tt("rd_mix"))+'</button><button type="button" class="x" aria-label="'+esc2(tt("rd_close"))+'">✕</button></div>'+'<div class="vol"><span>🔉</span><input type="range" min="0" max="1" step="0.05" value="'+A.volume+'" aria-label="Volumen"><span>🔊</span></div>';
+  '<div class="np"><div class="npk">'+esc2(playing?tt("rd_now"):tt("rd"))+'</div><div class="npt">'+esc2(c?c.t:"")+'</div>'+'<input type="range" id="rdSeek" class="sk" min="0" max="1" step="1" value="0" aria-label="Posición">'+'<div class="tm"><span id="rdCur">0:00</span><span id="rdDur">–:––</span></div>'+'<div class="npc"><button type="button" class="pv" aria-label="'+esc2(tt("rd_prev"))+'">⏮</button><button type="button" class="pp" aria-label="'+esc2(tt(playing?"rd_pause":"rd_play"))+'">'+(playing?"⏸":"▶")+'</button><button type="button" class="nx" aria-label="'+esc2(tt("rd_next"))+'">⏭</button></div></div>'+'<div class="ctl"><button type="button" class="mx'+(mix?" on":"")+'">🔀 '+esc2(tt("rd_mix"))+'</button><button type="button" class="x" aria-label="'+esc2(tt("rd_close"))+'">✕</button></div>'+'<div class="vol"><span>🔉</span><input type="range" min="0" max="1" step="0.05" value="'+A.volume+'" aria-label="Volumen"><span>🔊</span></div>';
  var av=avail(),cl=rLang();if(cl!=="orig"&&!av[cl])cl="orig";
  h+='<div class="gh">🌍 '+esc2(tt("rd_lang"))+'</div><div class="rl">'+RL.map(function(x){var ok=!!av[x[0]];return'<button type="button" data-l="'+x[0]+'" class="'+(x[0]===cl?"on":"")+(ok?"":" off")+'"'+(ok?"":' disabled title="'+esc2(tt("rd_soon"))+'"')+'>'+esc2(x[1])+(ok?"":' <i>'+esc2(tt("rd_soon"))+'</i>')+'</button>'}).join("")+'</div>';
  groups.forEach(function(g){if(g[1].length)h+='<div class="gh">'+esc2(tt(g[0]))+'</div>'+g[1].map(row).join("")});
  var box=sh.querySelector(".box"),y=box.scrollTop;box.innerHTML=h;box.scrollTop=y;
- box.querySelector(".pp").onclick=toggle;box.querySelector(".nx").onclick=next;box.querySelector(".x").onclick=function(){closeSheet()};
+ box.querySelector(".pp").onclick=toggle;box.querySelector(".nx").onclick=next;box.querySelector(".pv").onclick=prev;
+ var sk=box.querySelector("#rdSeek");if(sk){sk.oninput=function(){sk._drag=true;var a=document.getElementById("rdCur");if(a)a.textContent=fmt(+sk.value);sk.style.setProperty("--p",(100*sk.value/(sk.max||1)).toFixed(1)+"%")};sk.onchange=function(){sk._drag=false;if(!A.src||A.src==="about:blank"){playAt(qi)}else{try{A.currentTime=+sk.value}catch(e){}}clock()}}
+ clock();box.querySelector(".x").onclick=function(){closeSheet()};
  [].forEach.call(box.querySelectorAll(".rl button:not([disabled])"),function(b){b.onclick=function(){setRL(b.dataset.l)}});
  var vr=box.querySelector(".vol input");if(vr)vr.oninput=function(){A.volume=+vr.value;sv({vol:A.volume})};box.querySelector(".mx").onclick=function(){mix=!mix;NX=null;prefetch();sv({mix:mix});fillSheet(sh)};
  [].forEach.call(box.querySelectorAll(".it"),function(b){b.onclick=function(){var i=+b.dataset.i;if(i===qi&&A.src)toggle();else playAt(i)}})}
