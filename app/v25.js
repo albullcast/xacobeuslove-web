@@ -48,8 +48,8 @@ var _lastL=null;setInterval(function(){try{var l=appL();if(_lastL===null){_lastL
 function setRL(l){sv({rl:l,rlFor:appL()});NX=null;prefetch();var c=cur();if(c&&A.src&&A.src!=="about:blank"){var was=!A.paused,t0=A.currentTime||0,nu=urlOf(c);if(A.src.indexOf(fileOf(c))<0){A.src=nu;A.addEventListener("loadedmetadata",function f(){A.removeEventListener("loadedmetadata",f);try{A.currentTime=Math.min(t0,(A.duration||9999)-1)}catch(e){}},{once:true});if(was){var p=A.play();if(p&&p.catch)p.catch(function(){})}}}var sh=document.getElementById("rdSheet");if(sh)fillSheet(sh)}
 var NX=null,PF=new Audio();PF.preload="auto";PF.muted=true;var pfT=null;
 function pickNext(){if(!Q.length)return 0;var j;if(mix&&Q.length>2){do{j=Math.floor(Math.random()*Q.length)}while(j===qi)}else j=qi+1;return(j+Q.length)%Q.length}
-function prefetch(){clearTimeout(pfT);pfT=setTimeout(function(){try{NX=pickNext();var u=urlOf(Q[NX]);if(PF.src.indexOf(fileOf(Q[NX]))<0){PF.src=u;PF.load()}}catch(e){}},6000)}
-function playAt(i){if(!Q.length)return;qi=(i+Q.length)%Q.length;NX=null;var c=cur();A.src=urlOf(c);A.preload="auto";sv({id:c.id,pos:0});
+function prefetch(){clearTimeout(pfT);pfT=setTimeout(function(){try{if(A.duration&&isFinite(A.duration)&&A.duration-A.currentTime>40&&!A.paused){prefetch();return}NX=pickNext();var u=urlOf(Q[NX]);if(PF.src.indexOf(fileOf(Q[NX]))<0){PF.src=u;PF.load()}}catch(e){}},6000)}
+function playAt(i){if(!Q.length)return;lastT=0;rtry=0;qi=(i+Q.length)%Q.length;NX=null;var c=cur();A.src=urlOf(c);A.preload="auto";sv({id:c.id,pos:0});
  var p=A.play();if(p&&p.catch)p.catch(function(){});meta();ui();prefetch()}
 function toggle(){window._rdUsed=true;if(!Q.length)return;if(!A.src||A.src==="about:blank"||(A.error&&A.paused)){playAt(qi);return}if(A.paused){var p=A.play();if(p&&p.catch)p.catch(function(){})}else A.pause();ui()}
 function next(){playAt(NX!=null?NX:pickNext())}
@@ -57,7 +57,20 @@ function prev(){if(A.currentTime>4){A.currentTime=0;return}playAt(qi-1)}
 A.addEventListener("ended",next);
 A.addEventListener("play",ui);A.addEventListener("pause",ui);
 var errN=0;A.addEventListener("playing",function(){errN=0});
-A.addEventListener("error",function(){var c=cur();if(!A.src||A.src==="about:blank"||!c)return;errN++;
+/* recuperación: si una versión de la nube se corta (red lenta, móvil bloqueado), se reintenta en el mismo punto
+   y, si hace falta, con enlaces nuevos; solo después se pasa a la original o a la siguiente */
+var lastT=0,rtry=0,wdT=null;A.addEventListener("timeupdate",function(){if(A.currentTime>0.5)lastT=A.currentTime});
+function resume(u,t0){try{A.src=u;A.addEventListener("loadedmetadata",function(){try{if(t0>1)A.currentTime=Math.min(t0,(A.duration||9999)-1)}catch(e){}},{once:true});var p=A.play();if(p&&p.catch)p.catch(function(){})}catch(e){}}
+function isCloud(c){var f=c&&fileOf(c);return !!(f&&/^https?:/.test(f))}
+function recover(){var c=cur();if(!c)return false;var t0=lastT;
+ if(isCloud(c)&&rtry<2){rtry++;setTimeout(function(){if(cur()===c)resume(urlOf(c),t0)},1200*rtry);return true}
+ if(isCloud(c)&&rtry===2){rtry++;LT=0;load().then(function(){var c2=cur();resume(urlOf(c2||c),t0)}).catch(function(){resume(urlOf(c),t0)});return true}
+ return false}
+function wdClear(){clearTimeout(wdT);wdT=null}
+["waiting","stalled"].forEach(function(n){A.addEventListener(n,function(){if(wdT||A.paused)return;wdT=setTimeout(function(){wdT=null;if(!A.paused&&A.readyState<3&&cur())recover()},12000)})});
+["playing","pause","ended","emptied"].forEach(function(n){A.addEventListener(n,wdClear)});
+A.addEventListener("playing",function(){setTimeout(function(){if(!A.paused)rtry=0},8000)});
+A.addEventListener("error",function(){var c=cur();if(!A.src||A.src==="about:blank"||!c)return;wdClear();if(recover())return;errN++;
  if(errN>3){errN=0;try{A.pause()}catch(e){}LT=0;load().then(function(){var id=cur()&&cur().id;Q=order();Q.forEach(function(x,i){if(x.id===id)qi=i});ui()}).catch(function(){});try{if(typeof toast==="function")toast(tt("rd_err"))}catch(e){}return}
  if(c.f&&A.src.indexOf(c.f)<0){var was=true,t0=A.currentTime||0;A.src=urlOf({f:c.f});A.addEventListener("loadedmetadata",function(){try{if(t0)A.currentTime=Math.min(t0,(A.duration||9999)-1)}catch(e){}},{once:true});var p=A.play();if(p&&p.catch)p.catch(function(){});return}
  if(Q.length>1)setTimeout(next,document.hidden?300:800)});
