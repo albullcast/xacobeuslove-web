@@ -28,11 +28,11 @@ function load(){if(LIST&&Date.now()-LT<5*3600e3)return Promise.resolve(LIST);
    se añaden a la lista junto a las de /musica, sin duplicar las que ya están por título */
 function addCloud(nl){try{if(typeof sb==="undefined"||!sb||!sb.functions)return Promise.resolve();
  return Promise.race([sb.functions.invoke("radio-pistas",{body:{}}),new Promise(function(r){setTimeout(function(){r(null)},7000)})]).then(function(res){var ps=res&&res.data&&res.data.pistas;if(!ps||!ps.length)return;
-  var have={};nl.forEach(function(c){have[String(c.t||"").toLowerCase()]=1});var G={},order=[];
+  var nm=function(x){return String(x||"").toLowerCase().replace(/\([^)]*\)/g,"").replace(/\s+/g," ").trim()};var have={};nl.forEach(function(c){have[nm(c.t)]=c});var G={},order=[];
   ps.forEach(function(p){if(!p||!p.url||!p.title)return;var lbl=String(p.version_label||"");var extra=(lbl&&!/^toma/i.test(lbl))?lbl.split("·").pop().trim():"";var key=p.track_number+"|"+extra;
    var g=G[key];if(!g){g=G[key]={id:"nube_"+p.track_number+(extra?"_"+extra.toLowerCase().replace(/[^a-z0-9]+/g,"_"):""),t:p.title+(extra?" · "+extra:""),f:null,d:0,dog:/whitey|top dog/i.test(p.title),v:{},nube:1};order.push(key)}
    g.v[p.language_code]=p.url;if(!g.f||p.language_code==="en")g.f=p.url});
-  order.forEach(function(k){var g=G[k];if(g.f&&!have[g.t.toLowerCase()])nl.push(g)})}).catch(function(){})}catch(e){return Promise.resolve()}}
+  order.forEach(function(k){var g=G[k],ex=have[nm(g.t)];if(ex){if(!ex.v)ex.v={};for(var l in g.v)if(!ex.v[l])ex.v[l]=g.v[l]}else if(g.f)nl.push(g)})}).catch(function(){})}catch(e){return Promise.resolve()}}
 function isDogMode(){try{return typeof curMode==="function"&&curMode()==="dog"}catch(e){return false}}
 function order(){var dog=LIST.filter(function(c){return c.dog}),gen=LIST.filter(function(c){return!c.dog});return isDogMode()?dog.concat(gen):gen.concat(dog)}
 function cur(){return Q[qi]}
