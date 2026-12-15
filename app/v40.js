@@ -1,4 +1,4 @@
-/* XACOBEUSLOVE · v40: MTX — Música Televisión Xacobeus.
+/* XACOBEUSLOVE · v40: MTX — Music Televisión Xacobeus.
    Reproductor de videoclips de Radio XACOBEUS. Botón «MTX» encima de la radio.
    Los vídeos salen de la tabla mtx_videos (solo los marcados como activos).
    Mientras no haya ninguno publicado, muestra «muy pronto». */
@@ -38,7 +38,7 @@ async function load(){if(LIST)return LIST;
 function pauseRadio(){try{if(window.xlRadio&&xlRadio.audio&&!xlRadio.audio.paused)xlRadio.audio.pause()}catch(e){}}
 var warm=null;
 function preloadNext(){try{if(!LIST||LIST.length<2)return;var n=LIST[(idx+1)%LIST.length];if(!warm){warm=document.createElement("video");warm.preload="auto";warm.muted=true;warm.setAttribute("playsinline","");warm.style.display="none";document.body.appendChild(warm)}if(warm.getAttribute("src")!==n.video_url){warm.src=n.video_url;warm.load()}}catch(e){}}
-function meta(it){try{if("mediaSession" in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:it.title,artist:it.artist||"Radio XACOBEUS",album:"MTX · Música Televisión Xacobeus",artwork:it.poster_url?[{src:it.poster_url,sizes:"512x512"}]:[{src:"icon-192.png",sizes:"192x192",type:"image/png"}]});
+function meta(it){try{if("mediaSession" in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:it.title,artist:it.artist||"Radio XACOBEUS",album:"MTX · Music Televisión Xacobeus",artwork:it.poster_url?[{src:it.poster_url,sizes:"512x512"}]:[{src:"icon-192.png",sizes:"192x192",type:"image/png"}]});
  navigator.mediaSession.setActionHandler("nexttrack",function(){play(idx+1)});navigator.mediaSession.setActionHandler("previoustrack",function(){play(idx-1)})}}catch(e){}}
 var errRun=0,swapT=null;
 function play(i,first){var v=document.getElementById("mtxVid");if(!v||!LIST||!LIST.length)return;idx=(i+LIST.length)%LIST.length;var it=LIST[idx];
@@ -50,7 +50,7 @@ function close(fromPop){var o=document.getElementById("mtxV");if(!o)return;try{v
  if(fromPop!==true&&history.state&&history.state.mtx){try{history.back()}catch(e){}}}
 window.addEventListener("popstate",function(){if(document.getElementById("mtxV"))close(true)});
 function open(){if(document.getElementById("mtxV"))return;var o=document.createElement("div");o.id="mtxV";
- o.innerHTML='<div class="hd"><div class="lg">MTX</div><div class="tt"><b>Música Televisión Xacobeus</b><span>'+esc(t("sub"))+'</span></div><button class="x" aria-label="'+esc(t("close"))+'">✕</button></div><div class="ls"><div class="em">…</div></div>';
+ o.innerHTML='<div class="hd"><div class="lg">MTX</div><div class="tt"><b>Music Televisión Xacobeus</b><span>'+esc(t("sub"))+'</span></div><button class="x" aria-label="'+esc(t("close"))+'">✕</button></div><div class="ls"><div class="em">…</div></div>';
  document.body.appendChild(o);try{history.pushState({mtx:1},"")}catch(e){}
  o.querySelector(".x").onclick=function(){close()};
  load().then(function(a){var ls=o.querySelector(".ls");
@@ -65,6 +65,6 @@ function open(){if(document.getElementById("mtxV"))return;var o=document.createE
   pl.addEventListener("touchend",function(e){if(sx==null)return;var dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>70)play(idx+(dx<0?1:-1))},{passive:true});
   play(0,true)}).catch(function(){o.querySelector(".ls").innerHTML='<div class="em">'+esc(t("err"))+'</div>'})}
 window.xlMTX={open:open,close:close};
-function fab(){if(document.getElementById("mtxFab")||!document.body)return;var b=document.createElement("button");b.id="mtxFab";b.type="button";b.textContent="MTX";b.title="MTX · Música Televisión Xacobeus";b.setAttribute("aria-label",b.title);b.onclick=open;document.body.appendChild(b)}
+function fab(){if(document.getElementById("mtxFab")||!document.body)return;var b=document.createElement("button");b.id="mtxFab";b.type="button";b.textContent="MTX";b.title="MTX · Music Televisión Xacobeus";b.setAttribute("aria-label",b.title);b.onclick=open;document.body.appendChild(b)}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",fab);else fab();
 })();
