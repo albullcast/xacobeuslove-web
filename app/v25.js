@@ -63,7 +63,7 @@ A.addEventListener("error",function(){var c=cur();if(!A.src||A.src==="about:blan
  if(Q.length>1)setTimeout(next,document.hidden?300:800)});
 var lastSave=0;A.addEventListener("timeupdate",function(){var n=Date.now();if(n-lastSave>4000&&cur()){lastSave=n;sv({id:cur().id,pos:Math.floor(A.currentTime)})}var b=document.getElementById("rdProg");if(b&&A.duration)b.style.width=(100*A.currentTime/A.duration).toFixed(1)+"%";clock()});
 A.addEventListener("loadedmetadata",clock);A.addEventListener("durationchange",clock);
-function durOf(c){return(A.duration&&isFinite(A.duration)&&cur()===c)?A.duration:(c&&c.d)||0}
+function durOf(c){return(A.duration&&isFinite(A.duration)&&cur()===c)?A.duration:(c&&fileOf(c)===c.f&&c.d)||0}
 function clock(){try{var c=cur(),d=durOf(c),t0=A.src&&A.src!=="about:blank"?(A.currentTime||0):0;var a=document.getElementById("rdCur"),z=document.getElementById("rdDur"),k=document.getElementById("rdSeek"),bt=document.getElementById("rdBarT");if(a)a.textContent=fmt(t0);if(z)z.textContent=d?fmt(d):"–:––";if(k&&!k._drag){k.max=Math.max(1,Math.floor(d||1));k.value=Math.floor(t0);k.style.setProperty("--p",(d?100*t0/d:0).toFixed(1)+"%")}if(bt)bt.textContent=fmt(t0)+(d?" / "+fmt(d):"")}catch(e){}}
 function meta(){var c=cur();if(!c||!("mediaSession" in navigator))return;try{
  navigator.mediaSession.metadata=new MediaMetadata({title:c.t,artist:"XACOBEUSLOVE",album:tt("rd"),artwork:[{src:"icon-192.png",sizes:"192x192",type:"image/png"},{src:"icon-512.png",sizes:"512x512",type:"image/png"}]});
@@ -99,7 +99,7 @@ function ui(){var fab=document.getElementById("rdFab");if(!fab){fab=document.cre
  var sh=document.getElementById("rdSheet");if(sh)fillSheet(sh);
  var hide=false;try{hide=!S.me||S.tab==="conv"||!!document.getElementById("xlGame")||!!document.getElementById("introV")}catch(e){}document.body.classList.toggle("rdHide",hide)}
 function fillSheet(sh){if(!LIST)return;var c=cur(),playing=!A.paused&&!!A.src;
- var row=function(x){var i=Q.indexOf(x);return'<button type="button" class="it'+(c===x?" cur":"")+'" data-i="'+i+'"><span>'+(c===x&&playing?"🔊":"▶")+'</span><span class="n">'+esc2(x.t)+'</span><span class="d">'+fmt(c===x&&A.duration&&isFinite(A.duration)?A.duration:x.d)+'</span></button>'};
+ var row=function(x){var i=Q.indexOf(x);return'<button type="button" class="it'+(c===x?" cur":"")+'" data-i="'+i+'"><span>'+(c===x&&playing?"🔊":"▶")+'</span><span class="n">'+esc2(x.t)+'</span><span class="d">'+(c===x&&A.duration&&isFinite(A.duration)?fmt(A.duration):(fileOf(x)===x.f&&x.d?fmt(x.d):""))+'</span></button>'};
  var gen=Q.filter(function(x){return!x.dog}),dog=Q.filter(function(x){return x.dog});
  var groups=isDogMode()?[["rd_dog",dog],["rd_all",gen]]:[["rd_all",gen],["rd_dog",dog]];
  var h='<h3>📻 '+esc2(tt("rd"))+'</h3><div class="sub">'+esc2(tt("rd_sub"))+' · '+LIST.length+' '+esc2(tt("rd_n"))+'</div>'+
