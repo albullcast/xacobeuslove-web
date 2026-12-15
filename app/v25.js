@@ -22,12 +22,13 @@ function st(){try{return JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){re
 function sv(o){try{var s=st();for(var k in o)s[k]=o[k];localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
 function esc2(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 var LT=0;
-function load(){if(LIST&&Date.now()-LT<5*3600e3)return Promise.resolve(LIST);
+var CLOK=false;function cloudReady(){return typeof sb!=="undefined"&&!!sb&&!!sb.functions}
+function load(){if(LIST&&Date.now()-LT<5*3600e3&&(CLOK||!cloudReady()))return Promise.resolve(LIST);
  return fetch(BASE+"radio.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){var nl=(j.canciones||[]).filter(function(c){return c&&c.f});return addCloud(nl).then(function(){var had=!!LIST;LIST=nl;LT=Date.now();if(had&&Q.length){var id=cur()&&cur().id;Q=order();Q.forEach(function(x,i){if(x.id===id)qi=i})}return LIST})})}
 /* canciones subidas al almacén privado de Supabase (función radio-pistas, enlaces de 6 h):
    se añaden a la lista junto a las de /musica, sin duplicar las que ya están por título */
 function addCloud(nl){try{if(typeof sb==="undefined"||!sb||!sb.functions)return Promise.resolve();
- return Promise.race([sb.functions.invoke("radio-pistas",{body:{}}),new Promise(function(r){setTimeout(function(){r(null)},7000)})]).then(function(res){var ps=res&&res.data&&res.data.pistas;if(!ps||!ps.length)return;
+ return Promise.race([sb.functions.invoke("radio-pistas",{body:{}}),new Promise(function(r){setTimeout(function(){r(null)},12000)})]).then(function(res){var ps=res&&res.data&&res.data.pistas;if(!ps||!ps.length)return;CLOK=true;
   var nm=function(x){return String(x||"").toLowerCase().replace(/\([^)]*\)/g,"").replace(/\s+/g," ").trim()};var have={};nl.forEach(function(c){have[nm(c.t)]=c});var G={},order=[];
   ps.forEach(function(p){if(!p||!p.url||!p.title)return;var lbl=String(p.version_label||"");var extra=(lbl&&!/^toma/i.test(lbl))?lbl.split("·").pop().trim():"";var key=p.track_number+"|"+extra;
    var g=G[key];if(!g){g=G[key]={id:"nube_"+p.track_number+(extra?"_"+extra.toLowerCase().replace(/[^a-z0-9]+/g,"_"):""),t:p.title+(extra?" · "+extra:""),f:null,d:0,dog:/whitey|top dog/i.test(p.title),v:{},nube:1};order.push(key)}
@@ -157,6 +158,8 @@ document.addEventListener("volumechange",function(e){var m=e.target;if(audible(m
 A.addEventListener("play",function(){focusOn(A)});
 window.xlRadio={open:openSheet,toggle:toggle,next:next,prev:prev,audio:A};
 function boot(){load().then(function(){build();ui()}).catch(function(){ui()})}
+/* si la conexión con el servidor llega después que la lista, se vuelve a cargar con las traducciones */
+var clN=0,clI=setInterval(function(){if(CLOK||++clN>40){clearInterval(clI);return}if(cloudReady()&&LIST)load().then(function(){ui();var sh=document.getElementById("rdSheet");if(sh)fillSheet(sh)}).catch(function(){})},3000);
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
 setInterval(function(){var sh=document.getElementById("rdSheet");if(sh){sh.dataset.k=1}var keep=sh;if(keep)keep.id="rdSheetX";ui();if(keep)keep.id="rdSheet"},3000);
 })();
