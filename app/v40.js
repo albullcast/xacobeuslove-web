@@ -45,7 +45,7 @@ async function load(){if(LIST)return LIST;
 function urlOf(it){var l=getLang();return it.v[l]||it.v.orig||it.v[Object.keys(it.v)[0]]}
 function chips(){var cl=getLang();if(cl!=="orig"&&!AV[cl])cl="orig";
  return'<div class="gh">🌍 '+esc(t("lang"))+'</div><div class="rl">'+RL.map(function(x){var ok=!!AV[x[0]]||x[0]==="orig";return'<button type="button" data-l="'+x[0]+'" class="'+(x[0]===cl?"on":"")+(ok?"":" off")+'"'+(ok?"":" disabled")+'>'+esc(x[1])+(ok?"":' <i>'+esc(t("soon2"))+'</i>')+'</button>'}).join("")+'</div>'}
-function pauseRadio(){try{if(window.xlRadio&&xlRadio.audio&&!xlRadio.audio.paused)xlRadio.audio.pause()}catch(e){}}
+var radioWasOn=false;function pauseRadio(){try{if(window.xlRadio&&xlRadio.audio&&!xlRadio.audio.paused){radioWasOn=true;xlRadio.audio.pause()}}catch(e){}}function resumeRadio(){try{if(radioWasOn&&window.xlRadio&&xlRadio.audio&&xlRadio.audio.paused){var pr=xlRadio.audio.play();if(pr&&pr.catch)pr.catch(function(){})}}catch(e){}radioWasOn=false}
 var warm=null;
 function preloadNext(){try{if(!LIST||LIST.length<2)return;var n={video_url:urlOf(LIST[(idx+1)%LIST.length])};if(!warm){warm=document.createElement("video");warm.preload="auto";warm.muted=true;warm.setAttribute("playsinline","");warm.style.display="none";document.body.appendChild(warm)}if(warm.getAttribute("src")!==n.video_url){warm.src=n.video_url;warm.load()}}catch(e){}}
 function meta(it){try{if("mediaSession" in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:it.title,artist:it.artist||"Radio XACOBEUS",album:"MTX · Music Televisión Xacobeus",artwork:it.poster_url?[{src:it.poster_url,sizes:"512x512"}]:[{src:"icon-192.png",sizes:"192x192",type:"image/png"}]});
@@ -56,7 +56,7 @@ function play(i,first){var v=document.getElementById("mtxVid");if(!v||!LIST||!LI
  clearTimeout(swapT);if(first){go()}else{v.classList.add("fd");try{v.volume=1}catch(e){}swapT=setTimeout(go,180)}
  var nb=document.querySelector("#mtxV .now b");if(nb)nb.textContent=it.title;
  document.querySelectorAll("#mtxV .it").forEach(function(e,k){e.classList.toggle("on",k===idx);if(k===idx&&e.scrollIntoView)try{e.scrollIntoView({block:"nearest",behavior:"smooth"})}catch(x){}})}
-function close(fromPop){var o=document.getElementById("mtxV");if(!o)return;try{var v=document.getElementById("mtxVid");v.pause();v.removeAttribute("src");v.load()}catch(e){}o.remove();try{if(warm){warm.removeAttribute("src");warm.load();warm.remove();warm=null}if("mediaSession" in navigator){navigator.mediaSession.setActionHandler("nexttrack",null);navigator.mediaSession.setActionHandler("previoustrack",null)}}catch(e){}
+function close(fromPop){var o=document.getElementById("mtxV");if(!o)return;setTimeout(resumeRadio,0);try{var v=document.getElementById("mtxVid");v.pause();v.removeAttribute("src");v.load()}catch(e){}o.remove();try{if(warm){warm.removeAttribute("src");warm.load();warm.remove();warm=null}if("mediaSession" in navigator){navigator.mediaSession.setActionHandler("nexttrack",null);navigator.mediaSession.setActionHandler("previoustrack",null)}}catch(e){}
  if(fromPop!==true&&history.state&&history.state.mtx){try{history.back()}catch(e){}}}
 window.addEventListener("popstate",function(){if(document.getElementById("mtxV"))close(true)});
 function open(){if(document.getElementById("mtxV"))return;var o=document.createElement("div");o.id="mtxV";
