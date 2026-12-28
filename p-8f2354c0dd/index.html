@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>XACOBEUSLOVE</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#07111F"><link rel="icon" href="/app/icon-192.png">
+<style>html,body{height:100%;margin:0;background:#07111F;color:#F4EEE1;font:16px/1.5 system-ui,sans-serif}body{display:grid;place-items:center;text-align:center}img{width:96px;border-radius:24px}p{margin:18px 24px 0}</style></head>
+<body><main><img src="/app/icon-192.png" alt="XACOBEUSLOVE"><p id="m">…</p></main>
+<script>
+(async function(){var K="xl_p_k",m=document.getElementById("m"),k="",h=location.hash.slice(1);
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__inst=e});
+try{if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){})}catch(e){}
+if(/^[\w-]{43}$/.test(h)){k=h;try{localStorage.setItem(K,h)}catch(e){}history.replaceState(null,"",location.pathname)}else try{k=localStorage.getItem(K)||""}catch(e){}
+if(!k){m.textContent="Página privada.";return}
+var t;try{var d=new Uint8Array(await(await fetch("p.bin",{cache:"no-cache"})).arrayBuffer()),q=atob(k.replace(/-/g,"+").replace(/_/g,"/")+"="),r=new Uint8Array(q.length);for(var i=0;i<q.length;i++)r[i]=q.charCodeAt(i);
+var c=await crypto.subtle.importKey("raw",r,"AES-GCM",false,["decrypt"]);var z=await crypto.subtle.decrypt({name:"AES-GCM",iv:d.slice(0,12)},c,d.slice(12));
+t=await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream("gzip"))).text()}catch(e){m.textContent=navigator.onLine===false?"Sin conexión. Vuelve a intentarlo.":"El enlace no es válido.";return}
+try{await(0,eval)(t)}catch(e){m.textContent="No se ha podido abrir. Vuelve a intentarlo."}})();
+</script></body></html>
