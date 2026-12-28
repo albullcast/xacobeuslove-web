@@ -148,7 +148,7 @@ function msgMenu(i){var c=S.chats[curConv],m=c&&c.msgs[i];if(!m||m.del)return;if
  modal('<div class="mprev">'+esc(m.t)+'</div><button class="btn full" id="xT">🌐 '+t("translate")+'</button><br><br><button class="btn o full" id="xC">📋 '+t("copy")+'</button>'+(m.me?'<br><br><button class="btn r full" id="xD">🗑️ '+t("del_msg")+'</button>':'')+'<br><br><button class="btn o full" id="xX">'+t("close")+'</button>');
  $("xX").onclick=closeModal;
  $("xC").onclick=function(){try{navigator.clipboard.writeText(m.t)}catch(e){}closeModal();toast(t("copied"))};
- $("xT").onclick=function(){closeModal();translateText(m.t,function(r){m.tr=r;save();if(S.tab==="conv")drawMsgs()})};
+ $("xT").onclick=function(){closeModal();var cid=curConv;translateText(m.t,function(r){trLive(cid,m).tr=r;save();if(S.tab==="conv")drawMsgs()})};
  if($("xD"))$("xD").onclick=async function(){if(!confirm(t("del_msg_q")))return;closeModal();
   if(m.id&&cloud()){var r=await sb.from("messages").update({deleted:true,body:"·"}).eq("id",m.id);if(r.error){toast(t("err_net"));return}}
   m.del=1;m.t="";m.tr=null;save();drawMsgs()}}

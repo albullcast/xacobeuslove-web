@@ -22,6 +22,8 @@ var V15T={
 "wx_sun":["Amanece","Sunrise","Nascer do sol","Lever du soleil","Sonnenaufgang","Alba","日の出","일출","日出","Amencer"],
 "fit_st":["🤝 Tu etapa","🤝 Your stage","🤝 A tua etapa","🤝 Votre étape","🤝 Deine Etappe","🤝 La tua tappa","🤝 同じ区間","🤝 같은 구간","🤝 同一路段","🤝 A túa etapa"],
 "fit_pc":["👣 Tu ritmo","👣 Your pace","👣 O teu ritmo","👣 Votre rythme","👣 Dein Tempo","👣 Il tuo ritmo","👣 同じペース","👣 같은 속도","👣 同样步速","👣 O teu ritmo"],
+"tr_err":["No se pudo traducir ahora mismo. Puedes verlo en Google Translate.","Couldn't translate right now. You can view it in Google Translate.","Não foi possível traduzir agora. Podes vê-lo no Google Translate.","Traduction impossible pour le moment. Vous pouvez la voir dans Google Translate.","Übersetzung gerade nicht möglich. Du kannst sie in Google Translate ansehen.","Impossibile tradurre ora. Puoi vederlo in Google Translate.","今は翻訳できません。Google Translateで確認できます。","지금은 번역할 수 없어요. Google Translate에서 볼 수 있어요.","暂时无法翻译。可以在 Google Translate 中查看。","Non se puido traducir agora. Podes velo en Google Translate."],
+"tr_same":["Este mensaje ya está en tu idioma","This message is already in your language","Esta mensagem já está no teu idioma","Ce message est déjà dans votre langue","Diese Nachricht ist schon in deiner Sprache","Questo messaggio è già nella tua lingua","このメッセージはすでにあなたの言語です","이미 내 언어로 된 메시지예요","这条消息已经是你的语言","Esta mensaxe xa está no teu idioma"],
 "tr_auto":["🌐 Traducir el chat automáticamente","🌐 Translate this chat automatically","🌐 Traduzir o chat automaticamente","🌐 Traduire le chat automatiquement","🌐 Chat automatisch übersetzen","🌐 Traduci la chat automaticamente","🌐 チャットを自動翻訳","🌐 채팅 자동 번역","🌐 自动翻译聊天","🌐 Traducir o chat automaticamente"],
 "cd_btn":["🏅 Mi tarjeta del peregrino","🏅 My pilgrim card","🏅 O meu cartão de peregrino","🏅 Ma carte de pèlerin","🏅 Meine Pilgerkarte","🏅 La mia tessera del pellegrino","🏅 巡礼者カード","🏅 내 순례자 카드","🏅 我的朝圣者卡片","🏅 A miña tarxeta de peregrino"],
 "cd_t":["Tarjeta del peregrino","Pilgrim card","Cartão de peregrino","Carte de pèlerin","Pilgerkarte","Tessera del pellegrino","巡礼者カード","순례자 카드","朝圣者卡片","Tarxeta de peregrino"],
@@ -152,29 +154,61 @@ var _vComp15=vComp;vComp=function(){_vComp15.apply(this,arguments);fitBadges();i
 /* =================== 4. TRADUCCIÓN DENTRO DEL CHAT =================== */
 var MMLANG={zh:"zh-CN",gl:"gl-ES"};
 function unent(s){try{return new DOMParser().parseFromString(s,"text/html").documentElement.textContent}catch(e){return s}}
-async function mmTranslate(txt,to){var r=await fetch("https://api.mymemory.translated.net/get?q="+encodeURIComponent(txt.slice(0,480))+"&langpair=autodetect|"+(MMLANG[to]||to)+"&de=soporte%40xacobeuslove.com");
- var j=await r.json(),d=j&&j.responseData;if(!d||+j.responseStatus!==200)throw new Error("tr");
+/* MyMemory admite 500 bytes por consulta: los mensajes largos (o en japonés, coreano, chino…) van por trozos, cortando por frases o espacios */
+function trBytes(s){return new Blob([s]).size}
+function trParts(txt){var out=[],cur="";(txt.match(/[^.!?。！？\n]*[.!?。！？\n]+\s*|[^.!?。！？\n]+$/g)||[txt]).forEach(function(f){
+ if(trBytes(cur+f)<=450){cur+=f;return}if(cur){out.push(cur);cur=""}
+ if(trBytes(f)<=450){cur=f;return}
+ (f.match(/\S+\s*|\s+/g)||[]).forEach(function(w){if(trBytes(cur+w)<=450){cur+=w;return}if(cur){out.push(cur);cur=""}
+  if(trBytes(w)<=450){cur=w;return}
+  Array.from(w).forEach(function(ch){if(trBytes(cur+ch)>450){out.push(cur);cur=""}cur+=ch})})});
+ if(cur)out.push(cur);return out}
+/* devuelve la traducción, o null si el texto ya está en ese idioma; si el servicio falla, lanza error */
+async function mmPart(txt,to){var ac=window.AbortController?new AbortController():null,tm=ac&&setTimeout(function(){ac.abort()},12000),j;
+ try{var r=await fetch("https://api.mymemory.translated.net/get?q="+encodeURIComponent(txt)+"&langpair=autodetect|"+(MMLANG[to]||to)+"&de=soporte%40xacobeuslove.com",ac?{signal:ac.signal}:{});j=await r.json()}finally{if(tm)clearTimeout(tm)}
+ var d=j&&j.responseData,s=unent(d&&d.translatedText||"");
+ if(/DISTINCT LANGUAGES/i.test(s+" "+(j&&j.responseDetails||"")))return null;
+ if(!d||+j.responseStatus!==200)throw new Error("tr");
  var from=String(d.detectedLanguage||"").slice(0,2).toLowerCase();if(from&&from===to.slice(0,2))return null;
- var s=unent(d.translatedText||"");if(!s||/MYMEMORY WARNING|QUERY LENGTH|INVALID LANGUAGE/i.test(s))throw new Error("tr");
+ if(!s||/MYMEMORY WARNING|QUERY LENGTH|INVALID LANGUAGE|NO QUERY SPECIFIED/i.test(s))throw new Error("tr");
  return s.trim().toLowerCase()===txt.trim().toLowerCase()?null:s}
-translateText=async function(txt,cb){var to=S.lang;
- try{if(window.Translator&&Translator.create&&window.LanguageDetector){var dt=await (await LanguageDetector.create()).detect(txt),from=dt&&dt[0]?dt[0].detectedLanguage:"";
-  if(from&&from!=="und"){if(from===to){cb(txt);return}var tr=await Translator.create({sourceLanguage:from,targetLanguage:to});cb(await tr.translate(txt));return}}}catch(e){}
- try{var r=await mmTranslate(txt,to);cb(r==null?txt:r);return}catch(e){}
- window.open("https://translate.google.com/?sl=auto&tl="+to+"&text="+encodeURIComponent(txt)+"&op=translate","_blank","noopener")};
-var TRQ={busy:0};
-function autoTr(){var id=curConv,c=id&&S.chats[id];if(!c||!(S.trAuto||{})[id]||TRQ.busy||!navigator.onLine)return;
- var todo=c.msgs.slice(-20).filter(function(m){return!m.me&&!m.del&&!m.img&&m.t&&!m.tr&&!m.trd&&m.t!=="📷"});if(!todo.length)return;
- TRQ.busy=1;var m=todo[todo.length-1];
- mmTranslate(m.t,S.lang).then(function(r){if(r)m.tr=r;m.trd=1},function(){m.trd=1}).then(function(){TRQ.busy=0;save();if(S.tab==="conv"&&curConv===id){drawMsgs(1);setTimeout(autoTr,250)}})}
-var _drawMsgs15=drawMsgs;drawMsgs=function(keep){var ae=keep===1&&$("msgs")&&$("msgs").querySelector(".m"),ai=ae&&ae.dataset.i,at=ae&&ae.getBoundingClientRect().top;
+async function mmTranslate(txt,to){var ps=trParts(txt),out="",any=false;
+ for(var i=0;i<ps.length;i++){var p=ps[i],r=p.trim()?await mmPart(p.trim(),to):null;if(r!=null)any=true;out+=(r==null?p.trim():r.trim())+(p.match(/\s*$/)[0]||" ")}
+ return any?out.trim():null}
+/* primero el traductor del propio navegador, solo si ya está listo (no se queda esperando una descarga); si no, MyMemory */
+async function trText(txt,to){
+ try{if(window.Translator&&Translator.availability&&window.LanguageDetector&&LanguageDetector.availability&&await LanguageDetector.availability()==="available"){
+  var dt=(await (await LanguageDetector.create()).detect(txt))[0],from=dt&&dt.confidence>=.6?dt.detectedLanguage:"";
+  if(from&&from!=="und"){if(from.slice(0,2)===to.slice(0,2))return null;
+   if(await Translator.availability({sourceLanguage:from,targetLanguage:to})==="available")return await (await Translator.create({sourceLanguage:from,targetLanguage:to})).translate(txt)}}}catch(e){}
+ return mmTranslate(txt,to)}
+translateText=async function(txt,cb){var to=S.lang,r;
+ try{r=await trText(txt,to)}catch(e){
+  /* el navegador bloquea las ventanas que no abre un toque: se ofrece un botón */
+  modal('<p>⚠️ '+t("tr_err")+'</p><a class="btn full" style="display:block;text-align:center;text-decoration:none" target="_blank" rel="noopener" href="https://translate.google.com/?sl=auto&tl='+(MMLANG[to]&&to==="zh"?"zh-CN":to)+'&text='+encodeURIComponent(txt)+'&op=translate">🌐 Google Translate</a><br><button class="btn o full" id="trX">'+t("close")+'</button>');
+  $("trX").onclick=closeModal;return}
+ if(S.lang!==to)return;if(r==null){toast(t("tr_same"));return}cb(r)};
+/* al recargar el chat los mensajes son objetos nuevos: la traducción se guarda en el que está a la vista */
+function trLive(id,m){var c=S.chats[id];return m.id&&c&&c.msgs.filter(function(x){return x.id===m.id})[0]||m}
+/* si cambias el idioma de la app, las traducciones hechas al idioma anterior ya no sirven */
+function trLang(){if(S.trLang===S.lang)return;if(S.trLang)for(var k in S.chats)(S.chats[k].msgs||[]).forEach(function(m){delete m.tr;delete m.trd});S.trLang=S.lang;TRQ.fail={};save()}
+var TRQ={busy:0,fail:{},wait:0};
+function autoTr(){var id=curConv,c=id&&S.chats[id];if(!c||!(S.trAuto||{})[id]||TRQ.busy||TRQ.wait||!navigator.onLine)return;
+ function key(m){return m.id||(id+"|"+m.at)}
+ var todo=c.msgs.slice(-20).filter(function(m){return!m.me&&!m.del&&!m.img&&m.t&&!m.tr&&!m.trd&&m.t!=="📷"&&(TRQ.fail[key(m)]||0)<3});if(!todo.length)return;
+ TRQ.busy=1;var m=todo[todo.length-1],to=S.lang,bad=false;
+ trText(m.t,to).then(function(r){if(S.lang!==to)return;var x=trLive(id,m);if(x.del)return;if(r)x.tr=r;x.trd=1},function(){bad=true;TRQ.fail[key(m)]=(TRQ.fail[key(m)]||0)+1}).then(function(){TRQ.busy=0;
+  /* si el servicio falla se vuelve a intentar al rato, en vez de dejar el mensaje sin traducir para siempre */
+  if(bad){TRQ.wait=setTimeout(function(){TRQ.wait=0;autoTr()},20000);return}
+  save();if(S.tab==="conv"&&curConv===id)drawMsgs(1);setTimeout(autoTr,250)})}
+var _drawMsgs15=drawMsgs;drawMsgs=function(keep){trLang();var ae=keep===1&&$("msgs")&&$("msgs").querySelector(".m"),ai=ae&&ae.dataset.i,at=ae&&ae.getBoundingClientRect().top;
  var r=_drawMsgs15.apply(this,arguments);trChip();
  /* tras cargar mensajes antiguos, el que estabas leyendo se queda exactamente donde estaba */
  if(ae){var ne=$("msgs")&&$("msgs").querySelector('.m[data-i="'+ai+'"]');if(ne){var d=ne.getBoundingClientRect().top-at;if(Math.abs(d)>1)window.scrollBy(0,d)}}
  autoTr();return r};
 function trChip(){if(S.tab!=="conv"||!curConv||$("trAuto"))return;var dm=document.querySelector("#view .demo");if(!dm)return;var on=!!(S.trAuto||{})[curConv];
  dm.insertAdjacentHTML("afterend",'<button class="chip trch'+(on?" on":"")+'" id="trAuto" aria-pressed="'+on+'">'+t("tr_auto")+'</button>');
- $("trAuto").onclick=function(){S.trAuto=S.trAuto||{};var id=curConv;if(S.trAuto[id])delete S.trAuto[id];else{S.trAuto[id]=1;S.chats[id].msgs.forEach(function(m){if(!m.tr)delete m.trd})}save();
+ $("trAuto").onclick=function(){S.trAuto=S.trAuto||{};var id=curConv;if(S.trAuto[id])delete S.trAuto[id];else{S.trAuto[id]=1;TRQ.fail={};if(TRQ.wait){clearTimeout(TRQ.wait);TRQ.wait=0}S.chats[id].msgs.forEach(function(m){if(!m.tr)delete m.trd})}save();
   this.classList.toggle("on",!!S.trAuto[id]);this.setAttribute("aria-pressed",!!S.trAuto[id]);buzz(8);autoTr()}}
 
 /* =================== 5. TARJETA DEL PEREGRINO / COMPOSTELA =================== */
