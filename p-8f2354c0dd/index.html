@@ -6,6 +6,7 @@
 <script>
 (async function(){var K="xl_p_k",m=document.getElementById("m"),k="",h=location.hash.slice(1);
 window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__inst=e});
+window.addEventListener("hashchange",function(){if(/^#[\w-]{43}$/.test(location.hash))location.reload()});
 try{if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){})}catch(e){}
 if(/^[\w-]{43}$/.test(h)){k=h;try{localStorage.setItem(K,h)}catch(e){}history.replaceState(null,"",location.pathname)}else try{k=localStorage.getItem(K)||""}catch(e){}
 if(!k){m.textContent="Página privada.";return}
