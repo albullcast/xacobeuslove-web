@@ -1,5 +1,6 @@
 /* XACOBEUSLOVE · v17: piel «Noche y oro» (iconos de trazo fino, letra de joyería) */
-(function(){var l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@500;600;700;800&display=swap";document.head.appendChild(l)})();
+/* las letras van dentro de la app: se ve igual sin cobertura y no se pide nada fuera */
+(function(){var s=document.createElement("style");s.textContent='@font-face{font-family:"Cormorant Garamond";font-weight:600 700;font-display:swap;src:url(letras/cormorant.woff2) format("woff2")}@font-face{font-family:Manrope;font-weight:500 800;font-display:swap;src:url(letras/manrope.woff2) format("woff2")}';document.head.appendChild(s)})();
 var NAVI={
  comp:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
  map:'<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/>',
