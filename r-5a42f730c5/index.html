@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>XACOBEUSLOVE</title><meta name="theme-color" content="#07111F"><link rel="icon" href="/app/icon-192.png">
+<style>html,body{height:100%;margin:0;background:#07111F;color:#F4EEE1;font:17px/1.5 system-ui,sans-serif}body{display:grid;place-items:center;text-align:center}img{width:96px;height:96px;border-radius:24px}p{margin:18px 24px 0}button{margin-top:16px;min-height:48px;padding:10px 22px;border-radius:24px;border:1px solid rgba(255,255,255,.4);background:#0F4C81;color:#fff;font:700 16px system-ui,sans-serif}</style></head>
+<body><main><img src="/app/icon-192.png" alt=""><p id="m" role="status">…</p></main>
+<script>
+/* Página privada: lo que hay en el servidor está cifrado. La clave viene en el enlace (detrás de #k=) y se guarda solo en este móvil. */
+(async function(){
+  var K = "wr_clave", m = document.getElementById("m"), k = "";
+  var h = new URLSearchParams(location.hash.replace(/^#/, ""));
+  function dice(t, boton){ m.textContent = t; if(boton && !document.getElementById("otra")){ var b = document.createElement("button"); b.id = "otra"; b.type = "button"; b.textContent = "Reintentar · Retry"; b.onclick = function(){ location.reload(); }; m.parentNode.appendChild(b); } }
+  window.addEventListener("hashchange", function(){ if(/(^|[#&])k=[\w-]{43}(&|$)/.test(location.hash)) location.reload(); });      /* si pegan el enlace completo con la página ya abierta */
+  if(/^[\w-]{43}$/.test(h.get("k") || "")){ k = h.get("k"); try{ localStorage.setItem(K, k); }catch(e){} h.delete("k"); var resto = h.toString(); try{ history.replaceState(null, "", location.pathname + location.search + (resto ? "#" + resto : "")); }catch(e){} }
+  else try{ k = localStorage.getItem(K) || ""; }catch(e){}
+  if(!k){ dice("Escanea otra vez el código QR · Scan the QR code again"); return; }
+  var html;
+  try{
+    var r = await fetch("r.bin", {cache:"no-cache"}); if(!r.ok) throw new Error("red");
+    var d = new Uint8Array(await r.arrayBuffer()), q = atob(k.replace(/-/g, "+").replace(/_/g, "/") + "="), c = new Uint8Array(q.length);
+    for(var i = 0; i < q.length; i++) c[i] = q.charCodeAt(i);
+    var llave = await crypto.subtle.importKey("raw", c, "AES-GCM", false, ["decrypt"]), z;
+    try{ z = await crypto.subtle.decrypt({name:"AES-GCM", iv:d.slice(0, 12)}, llave, d.slice(12)); }
+    catch(e){ try{ localStorage.removeItem(K); }catch(x){} dice("Pide un código QR nuevo · Ask for a new QR code"); return; }
+    html = await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
+  }catch(e){ dice(navigator.onLine === false ? "Sin conexión · No connection" : "No se ha podido abrir · Could not open", true); return; }
+  document.open(); document.write(html); document.close();
+})();
+</script></body></html>
