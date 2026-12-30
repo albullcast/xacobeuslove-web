@@ -1,5 +1,5 @@
 /* Página privada: copia para usarla sin cobertura. No toca la app de /app/ ni guarda nada de otros sitios. */
-var C = "wt-ffbd9547f932", F = ["./", "t.bin", "manifest.webmanifest"];
+var C = "wt-e434b29ce457", F = ["./", "t.bin", "manifest.webmanifest"];
 self.addEventListener("install", function(e){ e.waitUntil(caches.open(C).then(function(c){ return c.addAll(F).then(function(){ return c.add("/app/icon-192.png").catch(function(){}); }); })); self.skipWaiting(); });
 self.addEventListener("activate", function(e){ e.waitUntil(caches.keys().then(function(k){ return Promise.all(k.filter(function(x){ return x.indexOf("wt-") === 0 && x !== C; }).map(function(x){ return caches.delete(x); })); }).then(function(){ return self.clients.claim(); })); });
 self.addEventListener("fetch", function(e){

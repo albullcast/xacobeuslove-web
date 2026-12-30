@@ -11,6 +11,7 @@
   var h = new URLSearchParams(location.hash.replace(/^#/, ""));
   function dice(t, boton){ m.textContent = t; if(boton && !document.getElementById("otra")){ var b = document.createElement("button"); b.id = "otra"; b.type = "button"; b.textContent = "Reintentar"; b.onclick = function(){ location.reload(); }; m.parentNode.appendChild(b); } }
   try{ if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function(){}); }catch(e){}
+  window.addEventListener("hashchange", function(){ if(/(^|[#&])k=[\w-]{43}(&|$)/.test(location.hash)) location.reload(); });      /* si pegan el enlace completo con la página ya abierta */
   if(/^[\w-]{43}$/.test(h.get("k") || "")){ k = h.get("k"); try{ localStorage.setItem(K, k); }catch(e){} h.delete("k"); var resto = h.toString(); try{ history.replaceState(null, "", location.pathname + location.search + (resto ? "#" + resto : "")); }catch(e){} }
   else try{ k = localStorage.getItem(K) || ""; }catch(e){}
   if(!k){ dice("Página privada. Ábrela con el enlace completo que te dieron."); return; }
