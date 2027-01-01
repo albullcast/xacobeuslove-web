@@ -1,0 +1,4 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><style>body{margin:0;background:#07111F;color:#EAF2FF;font:16px system-ui;padding:20px}</style></head><body>Abriendo…<script>
+(async function(){try{var k=Uint8Array.from(atob(location.hash.slice(1).replace(/-/g,"+").replace(/_/g,"/")),function(c){return c.charCodeAt(0)}),r=await fetch("neg.bin",{cache:"no-cache"}),b=new Uint8Array(await r.arrayBuffer()),c=await crypto.subtle.importKey("raw",k,"AES-GCM",false,["decrypt"]),z=await crypto.subtle.decrypt({name:"AES-GCM",iv:b.slice(0,12)},c,b.slice(12)),h=await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream("gzip"))).text();document.open();document.write(h);document.close()}catch(e){document.body.textContent="No se ha podido abrir. Usa el enlace completo."}})()
+</script></body></html>
