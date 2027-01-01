@@ -1,9 +1,10 @@
 Voz de reserva para los móviles sin voz instalada en un idioma.
-
-eSpeak NG, sintetizador de voz. Copyright (C) Jonathan Duddington, Reece H. Dunn y colaboradores.
-Licencia: GNU GPL versión 3 o posterior (COPYING.txt).
 Se ejecuta aparte, en el móvil de cada persona, y no envía nada a ningún sitio.
 
-Versión: paquete npm @echogarden/espeak-ng-emscripten 0.3.5.
-Código fuente: https://github.com/echogarden-project/espeak-ng (rama «fork») y https://github.com/espeak-ng/espeak-ng
-Cambios (1 de enero de 2027): espeak-ng.data y la lista de archivos de espeak-ng.js recortados a estos idiomas: chino, inglés, portugués, francés, alemán, italiano, coreano, neerlandés, polaco y español. trabajador.js añadido.
+1) eSpeak NG, sintetizador de voz. Copyright (C) Jonathan Duddington, Reece H. Dunn y colaboradores.
+   Licencia: GNU GPL versión 3 o posterior (COPYING.txt).
+   Versión: paquete npm @echogarden/espeak-ng-emscripten 0.3.5.
+   Código fuente: https://github.com/echogarden-project/espeak-ng (rama «fork») y https://github.com/espeak-ng/espeak-ng
+   Cambios (1 de enero de 2027): los datos se han repartido en un archivo por idioma (idiomas/*.gz, con lista.json) y espeak-ng.js toma esa lista de VOZ_PAQUETE. trabajador.js añadido, misma licencia.
+
+2) kuromoji.js 0.1.2, para leer los kanji. Licencia Apache 2.0 (japones/LICENSE-2.0.txt). Diccionario mecab-ipadic: japones/NOTICE.txt.
